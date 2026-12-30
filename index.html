@@ -109,6 +109,19 @@ function ligarAudio(){
     if(audio.state!=='running')audio.resume();
   }catch(e){}
 }
+/* voz do avô: um ficheiro por passo, em voz/<sala>-<lição>-<passo>.mp3 */
+const falas={}; let fala=null, vez=0;
+function calar(){vez++;if(fala){fala.onended=null;try{fala.stop()}catch(e){}fala=null}}
+async function dizer(url,fim){
+  calar(); const minha=vez;
+  if(!save.som||!audio)return fim(false);
+  try{
+    falas[url]=falas[url]||fetch(url).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>audio.decodeAudioData(b,ok,no)));
+    const buf=await falas[url]; if(minha!==vez)return;
+    fala=audio.createBufferSource();fala.buffer=buf;fala.connect(audio.destination);
+    fala.onended=()=>{fala=null;fim(true)};fala.start();
+  }catch(e){delete falas[url];if(minha===vez)fim(false)}
+}
 function nota(f,t,dur,vol,tipo){
   const o=audio.createOscillator(),g=audio.createGain();
   o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
@@ -129,8 +142,9 @@ setInterval(()=>{
   if(quando<audio.currentTime)quando=audio.currentTime+.05;
   while(quando<audio.currentTime+.4){
     const m=MELODIA[passo%32];
-    if(m)nota(hz(m),quando,rapido*.9,.05,'square');
-    if(passo%2===0)nota(hz(BAIXO[(passo/2)%16]),quando,rapido*1.6,.09,'triangle');
+    const v=fala?.25:1; /* baixa a música enquanto o avô fala */
+    if(m)nota(hz(m),quando,rapido*.9,.05*v,'square');
+    if(passo%2===0)nota(hz(BAIXO[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
     passo++;quando+=rapido;
   }
 },100);
@@ -171,10 +185,11 @@ function quadro(j){
   A.el.querySelector('[data-a=antes]').disabled=!j;
   A.el.querySelector('[data-a=depois]').disabled=j===f.length-1;
   A.el.querySelectorAll('[data-a=tema]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===A.i));
-  if(A.auto&&j<f.length-1)A.t=setTimeout(()=>{if(A&&A.el.isConnected)quadro(j+1)},4000);
+  const eu=A, seguir=espera=>{if(eu.auto&&j<f.length-1)eu.t=setTimeout(()=>{if(A===eu&&eu.el.isConnected&&eu.j===j)quadro(j+1)},espera)};
+  dizer(`voz/${mission().id}-${A.i}-${j}.mp3`,ouviu=>{if(A===eu&&eu.j===j)seguir(ouviu?900:4000)});
 }
 const modal=document.body.appendChild(Object.assign(document.createElement('div'),{id:'modal'}));
-function fecharAula(){if(A)clearTimeout(A.t);A=null;modal.style.display='none';modal.innerHTML=''}
+function fecharAula(){calar();if(A)clearTimeout(A.t);A=null;modal.style.display='none';modal.innerHTML=''}
 
 /* ---- Einstein desenhado. humor: ola, ideia, feliz, medo, zanga ---- */
 function einstein(h,cortado){
@@ -299,7 +314,7 @@ function next(){
   persist();S.view='end';render();
 }
 
-const som=()=>`<div class="bar"><button class="pill" data-a="musica" aria-pressed="${save.musica}">${save.musica?'♫ Música ligada':'♫ Música desligada'}</button><button class="pill" data-a="som" aria-pressed="${save.som}">${save.som?'Efeitos ligados':'Efeitos desligados'}</button></div>`;
+const som=()=>`<div class="bar"><button class="pill" data-a="musica" aria-pressed="${save.musica}">${save.musica?'♫ Música ligada':'♫ Música desligada'}</button><button class="pill" data-a="som" aria-pressed="${save.som}">${save.som?'Voz e efeitos ligados':'Voz e efeitos desligados'}</button></div>`;
 const topbar=()=>`<div class="bar"><button class="pill" data-a="home">← Salas</button>${som()}</div>`;
 const tira=(h,t,m)=>`<div class="tira"><div class="balao">${fmt(t)}${m?`<div class="math">${fmt(m)}</div>`:''}</div>${retrato(h)}</div>`;
 
@@ -367,8 +382,8 @@ document.addEventListener('click',e=>{
   if(a==='som'||a==='musica'){
     const k=a==='som'?'som':'musica';save[k]=!save[k];persist();
     b.setAttribute('aria-pressed',save[k]);
-    b.textContent=k==='som'?(save.som?'Efeitos ligados':'Efeitos desligados'):(save.musica?'♫ Música ligada':'♫ Música desligada');
-    if(k==='som')beep([659,880]);
+    b.textContent=k==='som'?(save.som?'Voz e efeitos ligados':'Voz e efeitos desligados'):(save.musica?'♫ Música ligada':'♫ Música desligada');
+    if(k==='som'){if(save.som)beep([659,880]);else calar()}
     return;
   }
   fecharAula();
