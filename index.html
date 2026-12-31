@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Desafio 8.º Ano PT</title>
-<meta name="claude:search" content="Jogo de fuga, tipo escape room com perguntas, para praticar números racionais do 8.º ano: propriedades da multiplicação, prioridades das operações e expressões numéricas. Um Einstein em banda desenhada explica a matéria e tem de escapar de cinco salas antes que uma guilhotina de desenho animado lhe corte o bigode. Há taças, medalhas, modo treino e modo desafio.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
@@ -66,6 +66,26 @@ svg{display:block;width:100%;height:auto}
 @media(prefers-reduced-motion:no-preference){.lamina{animation:cai .5s cubic-bezier(.6,0,1,1) both}@keyframes cai{from{transform:translateY(var(--from))}}
 .corte{animation:voa .7s .5s both}@keyframes voa{from{transform:translate(0,-48px) rotate(0)}}
 .zanga{animation:treme .15s .6s 8 alternate}@keyframes treme{to{transform:translateX(5px)}}}
+/* matérias */
+body.curie{--bg:#173f3d}
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.banners{grid-template-columns:1fr}}
+.banner{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;text-align:left;color:#fff;padding:16px;box-shadow:0 6px 0 #0007;border:3px solid #fff3}
+.banner b{font:800 30px/1.1 var(--display);display:block}.banner small{font-size:16px;display:block}
+.banner.einstein{background:#3440a8}.banner.curie{background:#17655a}
+.faixa{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;border-radius:18px;padding:12px 16px;color:#fff;background:#3440a8}.curie .faixa{background:#17655a}
+.quadro{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.quadro td,.quadro th{padding:8px;border-bottom:1px solid #1a1c3a22}.quadro td:last-child,.quadro th:last-child{text-align:right}
+.quadro tr.eu{background:#ffd23f66;font-weight:700}
+.form{display:grid;gap:10px;text-align:left}.form input{border:2px solid #b9bde0;width:100%}.form .erro{color:#b3001b;font-weight:700}
+.bola{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;vertical-align:middle;font:800 .5em/2.1em var(--body);text-align:center;color:#fff;border:2px solid #0006;margin:0 -.04em}
+sub,sup{font-size:.6em;line-height:0}
+.sangue{position:fixed;inset:0;z-index:9;pointer-events:none;display:grid;place-items:center;animation:some .6s 2s forwards}
+.sangue svg{position:absolute;inset:0;width:100%;height:100%}.sangue b{position:relative;font:800 clamp(60px,18vw,170px) var(--display);color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill}
+@keyframes some{to{opacity:0}}
+.muda{display:grid;width:220px}.muda>div{grid-area:1/1}.muda .antes{animation:some 1.4s 1.2s forwards}.muda .depois{opacity:0;animation:vem 1.4s 1.2s forwards}@keyframes vem{to{opacity:1}}
+.frasco{width:54px}
+@media(prefers-reduced-motion:no-preference){.sangue svg circle,.sangue b{animation:pop .25s ease-out}.pinga{transform:translateY(-60px);animation:escorre 1.1s ease-in forwards}@keyframes escorre{to{transform:translateY(0)}}
+.treme{animation:treme .12s 8 alternate}.ataque{transform-origin:100px 130px;animation:ataca .9s .2s ease-in}@keyframes ataca{60%,80%{transform:scale(2.4)}}
+.brilho{animation:pulsa 1.4s ease-in-out infinite alternate}@keyframes pulsa{to{opacity:.35}}.frasco{animation:treme .2s 6 alternate}}
 /* animações */
 .aula{background:#fff;color:var(--ink);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .temas{display:flex;gap:8px;flex-wrap:wrap}.temas button{background:#e9eaf6;color:var(--ink);padding:8px 14px;min-height:44px;font-weight:700}.temas button[aria-pressed=true]{background:var(--bg);color:#fff}
@@ -77,29 +97,65 @@ svg{display:block;width:100%;height:auto}
 .ver{background:var(--bg);color:#fff;padding:12px;font-weight:700}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.nums .card{text-align:center}.nums b{display:block;font:800 40px/1.1 var(--display);font-variant-numeric:tabular-nums}
 .linha{display:grid;gap:4px;padding:10px 0;border-bottom:1px solid #1a1c3a22}.linha .track{background:#1a1c3a1f}.linha .track i{background:var(--g)}
+.pill:disabled{opacity:.4}
 input{font:inherit;padding:10px 14px;min-height:48px;border-radius:12px;border:0;max-width:100%}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="materias.js"></script>
+<script src="quimica.js"></script>
+<script src="curie.js"></script>
+<script src="conta.js"></script>
 <script>
-const app=document.getElementById('app'), KEY='desafio-8ano-v1';
+const app=document.getElementById('app');
 const SHAPES=['▲','◆','●','■'], TEMPO=45, VIDAS=3;
-let save={cups:{},medals:{},mode:'treino',som:true,musica:true};
-try{save={...save,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
-const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(e){}};
-let S={view:'home'}, timer=null, audio=null;
+let save={...novo(),...ler(chave())};
+let S={view:'home'}, timer=null, audio=null, envio=null, ligado=true;
+const pontos=M=>M.missoes.reduce((a,x)=>a+(save.best[x.id]||0),0);
+const total=()=>MATERIAS.reduce((a,M)=>a+pontos(M),0);
+function persist(){save.t=Date.now();escrever(chave(),save);if(conta&&conta.token){clearTimeout(envio);envio=setTimeout(enviar,800)}}
+async function enviar(){
+  if(!conta||!conta.token)return;
+  try{const r=await rpc('guardar',{p_token:conta.token,p_estado:save,p_mat:pontos(MATERIAS[0]),p_fq:pontos(MATERIAS[1])});ligado=true;if(r.erro==='sessao')sair()}
+  catch(e){ligado=false}
+}
+addEventListener('online',enviar);
+/* traz do servidor o que foi feito noutro dia ou noutro aparelho */
+async function sincronizar(){
+  if(!conta||!conta.token)return;
+  const eu=conta.token;
+  try{const r=await rpc('carregar',{p_token:eu});if(!conta||conta.token!==eu)return;
+    if(r.erro)return sair();
+    save=juntar(save,r.estado);ligado=true;persist();if(S.view==='home'||S.view==='materia')render()}
+  catch(e){ligado=false}
+}
+function entrou(r){
+  const local=ler(KEY+':'+r.alcunha.toLowerCase()), convidado=S.criar?ler(KEY):null;
+  conta={token:r.token,alcunha:r.alcunha};escrever(SESSAO,conta);
+  save=juntar(juntar(local||{},convidado||{}),r.estado);
+  if(S.criar)escrever(KEY,null); /* o que foi jogado sem conta passa para esta */
+  persist();S={view:'home'};render();
+}
+function sair(){
+  if(conta&&conta.token)rpc('sair',{p_token:conta.token}).catch(()=>{});
+  conta=null;escrever(SESSAO,null);save={...novo(),...ler(KEY)};S={view:'home'};render();
+}
 
 const CUPS=[null,['Bronze','#c9803f'],['Prata','#c3ccd6'],['Ouro','#ffc61a']];
-const MEDALS={primeira:['Primeira fuga','Escapaste de uma sala'],limpa:['Bigode intacto','Sala sem um único erro'],
+const MEDALS={primeira:['Primeira fuga','Escapaste de uma sala'],limpa:['Sem um deslize','Sala sem um único erro'],
   fogo:['Cérebro em chamas','5 certas seguidas'],relogio:['Contra o relógio','Fuga no modo desafio'],
-  teima:['Nunca desisto','Escapaste depois de perder'],mestre:['Mestre da fuga','Todas as salas abertas']};
+  teima:['Nunca desisto','Escapaste depois de perder'],mestre:['Mestre da fuga','Saíste da casa do Einstein'],cientista:['Cristal encontrado','Tiraste a Curie da masmorra']};
 
 const esc=t=>String(t).replace(/[&<>"{}*]/g,'');
-const fmt=t=>String(t).replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="f" role="img" aria-label="$1 sobre $2"><i>$1</i><i>$2</i></span>');
+const CORES={H:'#8d93a3',C:'#33343c',N:'#1763c6',O:'#c8243f',S:'#a67c00',Na:'#7a4fc0',Cl:'#1d7a3c',p:'#c8243f',n:'#777c90',e:'#1d7a3c'};
+const fmt=t=>String(t).replace(/\{([^{}\/]+)\/([^{}\/]+)\}/g,'<span class="f" role="img" aria-label="$1 sobre $2"><i>$1</i><i>$2</i></span>')
+  .replace(/_\{([^}]*)\}/g,'<sub>$1</sub>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>')
+  .replace(/°(Na|Cl|H|C|N|O|S|p|n|e)/g,(m,a)=>`<span class="bola" style="background:${CORES[a]}">${a==='p'?'+':a==='e'?'−':a}</span>`);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const mission=()=>MATERIAS[S.m].missoes[S.k];
+const ehCurie=()=>S.m!=null&&MATERIAS[S.m].personagem==='curie';
+const cara=(h,c)=>ehCurie()?retratoCurie(h,c?3:0):retrato(h,c);
 
 /* Som gerado no próprio iPad. O Safari só o deixa arrancar depois de um toque. */
 function ligarAudio(){
@@ -134,6 +190,9 @@ function beep(notes){
 /* música original, estilo videojogo antigo (notas MIDI, 0 = pausa) */
 const MELODIA=[72,0,76,79,0,76,81,79, 77,0,81,84,0,81,79,0, 76,0,79,83,0,79,84,83, 81,79,77,76,74,0,79,0];
 const BAIXO=[48,55,48,55,53,60,53,60,52,59,52,59,55,62,55,62];
+/* masmorra: tom menor */
+const MELODIA_C=[69,0,72,76,0,74,72,0, 71,0,74,77,0,76,74,0, 72,0,76,81,0,79,76,0, 74,72,71,68,69,0,0,0];
+const BAIXO_C=[45,52,45,52,50,57,50,57,48,55,48,55,52,59,52,59];
 const hz=n=>440*Math.pow(2,(n-69)/12);
 let passo=0, quando=0;
 setInterval(()=>{
@@ -141,10 +200,10 @@ setInterval(()=>{
   const rapido=S.view==='play'&&S.erros>=2?.13:.17; /* acelera quando só resta uma vida */
   if(quando<audio.currentTime)quando=audio.currentTime+.05;
   while(quando<audio.currentTime+.4){
-    const m=MELODIA[passo%32];
-    const v=fala?.25:1; /* baixa a música enquanto o avô fala */
+    const lab=ehCurie(), m=(lab?MELODIA_C:MELODIA)[passo%32];
+    const v=fala?.25:1; /* baixa a música enquanto há voz */
     if(m)nota(hz(m),quando,rapido*.9,.05*v,'square');
-    if(passo%2===0)nota(hz(BAIXO[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
+    if(passo%2===0)nota(hz((lab?BAIXO_C:BAIXO)[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
     passo++;quando+=rapido;
   }
 },100);
@@ -162,7 +221,7 @@ function fichas(txt){
 }
 function abrirAula(el,licoes,i){A={el,licoes,i,j:0,auto:true};
   el.innerHTML=`<div class="aula"><div class="temas">${licoes.map((l,n)=>`<button data-a="tema" data-n="${n}">${l[1]}</button>`).join('')}</div>
-  <div class="palco" aria-hidden="true"></div><div class="prof">${retrato('ideia')}<p aria-live="polite"></p></div>
+  <div class="palco" aria-hidden="true"></div><div class="prof">${cara('ideia')}<p aria-live="polite"></p></div>
   <div class="ctl"><button data-a="antes">◀ Atrás</button><span class="conta"></span><button data-a="depois">Passo seguinte ▶</button><button data-a="repetir">↻ Repetir</button></div></div>`;
   quadro(0);
 }
@@ -263,7 +322,7 @@ function painel(){
   <div class="card"><b>${log.filter(x=>x.f).length}</b>fugas</div><div class="card"><b>${pct(log)}%</b>respostas certas</div></div>
   <div class="card">${fraca.p<90?`<b>A treinar a seguir:</b> ${fraca.s.nome} (${fraca.p}% nas últimas vezes).`:'<b>Está tudo acima de 90%.</b> Experimenta o modo desafio.'}</div>
   <div class="card"><h3>Sala a sala</h3>${porSala.map(({s,l})=>`<div class="linha"><b>${s.sala}</b><span>Primeira vez ${pct(l.slice(0,1))}% · última ${pct(l.slice(-1))}% · ${l.length} ${l.length>1?'tentativas':'tentativa'}</span><div class="track"><i style="width:${pct(l.slice(-1))}%"></i></div></div>`).join('')}</div>
-  <div class="card"><h3>Últimos jogos</h3>${log.slice(-12).reverse().map(x=>`<div class="linha"><b>${new Date(x.d).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})} · ${salas.find(s=>s.id===x.id)?.sala||x.id}</b><span>${x.c} de ${x.n} certas · ${x.f?'escapou':'ficou sem bigode'} · ${x.m}</span></div>`).join('')}</div>`;
+  <div class="card"><h3>Últimos jogos</h3>${log.slice(-12).reverse().map(x=>`<div class="linha"><b>${new Date(x.d).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})} · ${salas.find(s=>s.id===x.id)?.sala||x.id}</b><span>${x.c} de ${x.n} certas · ${x.f?'escapou':x.id.startsWith('fq-')?'virou vampira':'ficou sem bigode'} · ${x.m}</span></div>`).join('')}</div>`;
 }
 
 /* ---- jogo ---- */
@@ -273,10 +332,10 @@ function prep(p){
   else opts=shuffle(p.o.map((t,i)=>({t,ok:i===0})));
   return {p,opts};
 }
-function start(m,k){S={view:'intro',m,k};render()}
+function start(m,k){S={view:'intro',m,k};S.soro=ehCurie()&&save.vampira;if(S.soro){save.vampira=false;persist()}render()}
 function play(){
   const ms=mission();
-  Object.assign(S,{view:'play',i:0,score:0,right:0,erros:0,antes:0,streak:0,wrong:[],novas:[],qs:(ms.ordem?ms.perguntas:shuffle(ms.perguntas).slice(0,8)).map(prep)});
+  Object.assign(S,{view:'play',i:0,score:0,right:0,erros:0,antes:0,streak:0,erradas:[],novas:[],qs:(ms.ordem?ms.perguntas:shuffle(ms.perguntas).slice(0,8)).map(prep)});
   ask();
 }
 function ask(){S.picked=null;S.left=TEMPO;S.antes=S.erros;render();tick()}
@@ -292,8 +351,9 @@ function answer(n){
   S.picked=n;S.antes=S.erros;
   const q=S.qs[S.i], ok=n>=0&&q.opts[n].ok;
   if(ok){S.right++;S.streak++;S.gain=100+(save.mode==='desafio'?S.left*2:0)+Math.min(S.streak-1,5)*20;S.score+=S.gain;if(S.streak===5){medal('fogo');persist()}beep([523,659,784])}
-  else{S.streak=0;S.gain=0;S.erros++;S.wrong.push(q.p);beep(S.erros>=VIDAS?[392,294,196,110]:[220,165])}
+  else{S.streak=0;S.gain=0;S.erros++;S.erradas.push(q.p);beep(S.erros>=VIDAS?[392,294,196,110]:[220,165])}
   render();
+  if(!ok&&S.erros>=VIDAS&&ehCurie()){save.vampira=true;persist();setTimeout(sangue,900)}
 }
 function next(){
   if(S.erros<VIDAS&&++S.i<S.qs.length)return ask();
@@ -306,60 +366,86 @@ function next(){
     if(!S.erros)medal('limpa');
     if(save.mode==='desafio')medal('relogio');
     if(save.lost&&save.lost[id])medal('teima');
-    if(MATERIAS[S.m].missoes.every(x=>save.cups[x.id]))medal('mestre');
+    if(MATERIAS[S.m].missoes.every(x=>save.cups[x.id]))medal(ehCurie()?'cientista':'mestre');
     beep([523,659,784,1047]);
   }else save.lost={...save.lost,[id]:true};
+  S.antigo=save.best[id]||0;save.best[id]=Math.max(S.antigo,S.score);
   const resp=S.right+S.erros;
   save.log=[...(save.log||[]),{d:Date.now(),id,c:S.right,n:resp,f:S.fugiu,m:save.mode}].slice(-300);
   persist();S.view='end';render();
 }
 
 const som=()=>`<div class="bar"><button class="pill" data-a="musica" aria-pressed="${save.musica}">${save.musica?'♫ Música ligada':'♫ Música desligada'}</button><button class="pill" data-a="som" aria-pressed="${save.som}">${save.som?'Voz e efeitos ligados':'Voz e efeitos desligados'}</button></div>`;
-const topbar=()=>`<div class="bar"><button class="pill" data-a="home">← Salas</button>${som()}</div>`;
-const tira=(h,t,m)=>`<div class="tira"><div class="balao">${fmt(t)}${m?`<div class="math">${fmt(m)}</div>`:''}</div>${retrato(h)}</div>`;
+const topbar=()=>`<div class="bar"><button class="pill" data-a="${S.m!=null&&S.view!=='materia'?'materia':'home'}" data-m="${S.m}">← ${S.m!=null&&S.view!=='materia'?'Salas':'Início'}</button>${som()}</div>`;
+const tira=(h,t,m)=>`<div class="tira"><div class="balao">${fmt(t)}${m?`<div class="math">${fmt(m)}</div>`:''}</div>${cara(h)}</div>`;
 
+const quadroPontos=()=>`<table class="quadro">${MATERIAS.map(M=>`<tr><td>${M.curto||'Matemática'}</td><td>${pontos(M)}</td></tr>`).join('')}<tr><th>Pontuação geral</th><th>${total()}</th></tr></table>`;
+function entrada(){
+  const c=S.criar;
+  return `<h1>Desafio <span>8.º Ano</span></h1><p>Entra com a tua alcunha para guardar os pontos e o progresso.</p>
+  <form class="card form" id="entrar"><div class="temas"><button type="button" data-a="separador" data-v="" aria-pressed="${!c}">Já tenho conta</button><button type="button" data-a="separador" data-v="1" aria-pressed="${!!c}">Criar conta</button></div>
+  <label for="alc">Alcunha (não uses o nome completo)</label><input id="alc" maxlength="16" autocomplete="username" autocapitalize="off" required value="${esc(S.alc||'')}">
+  <label for="pin">PIN (4 a 8 números)</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="${c?'new-password':'current-password'}" required>
+  ${c?'<label for="conv">Código de convite</label><input id="conv" autocapitalize="characters" autocomplete="off" required>':''}
+  <p class="erro" role="alert">${S.erro||''}</p><button class="go">${c?'Criar conta':'Entrar'}</button></form>
+  <button class="pill" data-a="convidado">Jogar sem conta (só fica neste iPad, sem ranking)</button>`;
+}
 function render(){
   let h='';
+  document.body.classList.toggle('curie',ehCurie());
+  if(!conta){app.innerHTML=entrada();return}
   if(S.view==='home'){
-    h=`<h1>A grande fuga do <span>Einstein</span></h1><p>Desafio 8.º Ano PT</p>
-    ${save.nome?`<div class="bar"><span>Jogador: <b>${esc(save.nome)}</b></span><button class="pill" data-a="trocar">Mudar nome</button></div>`
-    :'<form class="bar" id="quem" style="justify-content:flex-start"><label for="nome">Como te chamas?</label><input id="nome" maxlength="20" autocomplete="off"><button class="go">Guardar</button></form>'}
-    <div class="tiras">${tira('medo',(save.nome?esc(save.nome)+', socorro':'Socorro')+'! Fiquei fechado numa casa cheia de enigmas!','')}${tira('ideia','Cada resposta certa abre um cadeado. Três erros e a guilhotina leva-me o bigode. O MEU bigode!','')}</div>
-    <div class="bar"><div class="bar" role="group" aria-label="Modo de jogo">
-    <button class="pill" data-a="mode" data-v="treino" aria-pressed="${save.mode==='treino'}">Treino, sem relógio</button>
-    <button class="pill" data-a="mode" data-v="desafio" aria-pressed="${save.mode==='desafio'}">Desafio, ${TEMPO} s</button></div>
-    <div class="bar"><button class="pill" data-a="painel">📈 O meu painel</button><button class="pill" data-a="premios">🏆 Taças e medalhas</button>${som()}</div></div>`
-    +MATERIAS.map((M,m)=>`<h2>${M.nome}</h2><p>${M.info}</p><div class="missoes">`+M.missoes.map((s,k)=>{
-      const aberta=k===0||save.cups[M.missoes[k-1].id], c=save.cups[s.id];
-      return `<button class="missao" data-a="start" data-m="${m}" data-k="${k}" ${aberta?'':'disabled'}><span class="num">${aberta?k+1:'🔒'}</span><span><b>${s.sala}</b><small>${s.nome} · ${aberta?s.desc:'escapa da sala anterior'}</small></span><span class="stars">${c?'🏆 '+CUPS[c][0]:''}</span></button>`}).join('')+'</div>').join('');
+    h=`<h1>Desafio <span>8.º Ano</span></h1>
+    <div class="bar"><span>Olá, <b>${esc(conta.alcunha||'visitante')}</b> · <b>${total()}</b> pontos${ligado?'':' · sem ligação, guardo neste iPad'}</span><button class="pill" data-a="sair">${conta.token?'Sair':'Entrar numa conta'}</button></div>
+    <h2>Escolhe a matéria</h2><div class="banners">${MATERIAS.map((M,m)=>`<button class="banner ${M.personagem||'einstein'}" data-a="materia" data-m="${m}">${M.personagem==='curie'?retratoCurie('ideia',save.vampira?3:0):retrato('ideia')}<span><b>${M.curto||'Matemática'}</b><small>${M.personagem==='curie'?'com a Madame Curie':'com o Einstein'}</small><small>${M.missoes.filter(x=>save.cups[x.id]).length} de ${M.missoes.length} salas · ${pontos(M)} pontos</small></span></button>`).join('')}</div>
+    <div class="bar"><button class="pill" data-a="pontos">⭐ Pontos</button><button class="pill" data-a="ranking">🥇 Ranking</button><button class="pill" data-a="painel">📈 O meu painel</button><button class="pill" data-a="premios">🏆 Taças e medalhas</button></div>${som()}`;
   }
+  if(S.view==='materia'){
+    const M=MATERIAS[S.m], c=ehCurie(), nome=conta.alcunha?esc(conta.alcunha)+', ':'';
+    h=topbar()+`<div class="faixa">${cara('ola')}<div><h2>${c?'Físico-Química: a masmorra da Madame Curie':'Matemática: a grande fuga do Einstein'}</h2><p>${M.info}</p></div></div>
+    <div class="tiras">${c?tira('medo',nome+'fecharam-me numa masmorra! Ajudas-me a sair daqui?','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e transformo-me em vampira.','')
+      :tira('medo',nome+'socorro! Fiquei fechado numa casa cheia de enigmas!','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e a guilhotina leva-me o bigode. O MEU bigode!','')}</div>
+    <div class="bar" role="group" aria-label="Modo de jogo"><button class="pill" data-a="mode" data-v="treino" aria-pressed="${save.mode==='treino'}">Treino, sem relógio</button>
+    <button class="pill" data-a="mode" data-v="desafio" aria-pressed="${save.mode==='desafio'}">Desafio, ${TEMPO} s (mais pontos)</button></div>
+    <div class="missoes">`+M.missoes.map((s,k)=>{
+      const aberta=k===0||save.cups[M.missoes[k-1].id], cup=save.cups[s.id];
+      return `<button class="missao" data-a="start" data-m="${S.m}" data-k="${k}" ${aberta?'':'disabled'}><span class="num">${aberta?k+1:'🔒'}</span><span><b>${s.sala}</b><small>${s.nome} · ${aberta?s.desc:'escapa da sala anterior'}</small></span><span class="stars">${cup?'🏆 '+CUPS[cup][0]:''}</span></button>`}).join('')+'</div>';
+  }
+  if(S.view==='pontos')h=topbar()+`<h2>O meu quadro de pontos</h2><div class="card">${quadroPontos()}</div>`+MATERIAS.map(M=>`<div class="card"><h3>${M.curto||'Matemática'}</h3><table class="quadro">${M.missoes.map(x=>`<tr><td>${x.sala}</td><td>${save.best[x.id]||0}</td></tr>`).join('')}<tr><th>Total</th><th>${pontos(M)}</th></tr></table></div>`).join('')+'<p>Conta a tua melhor pontuação em cada sala.</p>';
+  if(S.view==='ranking')h=topbar()+`<h2>Ranking</h2><div class="card">${!conta.token?'Para entrar no ranking precisas de uma conta.':S.lista?`<table class="quadro"><tr><th>Jogador</th><th>Mat.</th><th>Quím.</th><th>Total</th></tr>${S.lista.map((x,i)=>`<tr class="${x.eu?'eu':''}"><td>${i+1}.º ${esc(x.alcunha)}</td><td>${x.mat}</td><td>${x.fq}</td><td>${x.total}</td></tr>`).join('')}</table>`:S.falhou?'Não consegui falar com o servidor. Tenta mais tarde.':'A carregar…'}</div>`;
   if(S.view==='painel')h=topbar()+painel();
   if(S.view==='premios'){
-    h=topbar()+`<h2>Taças</h2><div class="tacas">${MATERIAS.flatMap(M=>M.missoes).map(s=>taca(save.cups[s.id],s.sala)).join('')}</div><h2>Medalhas</h2><div class="tacas">${Object.keys(MEDALS).map(medalha).join('')}</div>`;
+    h=topbar()+MATERIAS.map(M=>`<h2>Taças de ${M.curto||'Matemática'}</h2><div class="tacas">${M.missoes.map(s=>taca(save.cups[s.id],s.sala)).join('')}</div>`).join('')+`<h2>Medalhas</h2><div class="tacas">${Object.keys(MEDALS).map(medalha).join('')}</div>`;
   }
   if(S.view==='intro'){
     const s=mission();
-    h=topbar()+`<h2>${s.sala}</h2><p>${fmt(s.historia[0][1])} Vê as animações antes de entrar.</p><div id="aula"></div><button class="go" data-a="play">Entrar na sala</button>`;
+    h=topbar()+`<h2>${s.sala}</h2>${S.soro?soro():''}<p>${fmt(s.historia[0][1])} Vê as animações antes de entrar.</p><div id="aula"></div><button class="go" data-a="play">Entrar na sala</button>`;
   }
   if(S.view==='play'){
     const s=mission(), {p,opts}=S.qs[S.i], done=S.picked!==null, ok=done&&S.picked>=0&&opts[S.picked].ok, caiu=S.erros>=VIDAS;
     const humor=caiu?'zanga':done?(ok?'feliz':'medo'):S.erros?'medo':'ola';
     h=topbar()+`<div class="bar"><b>${s.sala} · ${S.i+1} de ${S.qs.length}</b>${save.mode==='desafio'?`<b id="clock">⏱ ${S.left} s</b>`:''}<b>${S.score} pontos</b></div>
-    <div class="jogo">${cena(S.k,S.erros,S.antes,S.right,S.qs.length,humor)}<div class="missoes">
+    <div class="jogo">${ehCurie()?cenaCurie(S.k,S.erros,S.right,S.qs.length,humor,VIDAS):cena(S.k,S.erros,S.antes,S.right,S.qs.length,humor)}<div class="missoes">
     <div class="card q"><p>${p.q||(p.p?'Que propriedade foi usada?':'Quanto dá?')}</p>${p.m?`<div class="math">${fmt(p.m)}</div>`:''}</div>
-    ${done?`<div class="card fb" role="status"><h3>${caiu?'ZÁS! Lá se foi o bigode!':ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
+    ${done?`<div class="card fb" role="status"><h3>${caiu?(ehCurie()?'NHAC! Virou vampira!':'ZÁS! Lá se foi o bigode!'):ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':ehCurie()?'Está a mudar… Vê porquê:':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
     <div class="answers">${opts.map((o,n)=>`<button class="ans ${done?(o.ok?'ok':n===S.picked?'no':''):''}" data-a="ans" data-n="${n}" ${done?'disabled':''}><span class="s" aria-hidden="true">${done&&o.ok?'✓':SHAPES[n]}</span><span>${fmt(o.t)}</span></button>`).join('')}</div></div></div>`;
   }
   if(S.view==='end'){
-    const ult=S.k===MATERIAS[S.m].missoes.length-1;
-    h=topbar()+`<div class="center">${S.fugiu?`<h2>${ult?'LIBERDADE! O Einstein saiu da casa!':'Escapou! Para a próxima sala!'}</h2>
-      <div class="tiras" style="width:100%">${tira('feliz','Conseguimos! E o meu bigode continua lindo. Obrigado'+(save.nome?', '+esc(save.nome):'')+'!','')}<div>${taca(S.cup,'Taça de '+mission().sala)}</div></div>
-      ${S.novas.length?`<h3>Medalhas novas</h3><div class="tacas" style="width:100%">${S.novas.map(medalha).join('')}</div>`:''}`
-     :`<h2>O bigode foi à vida!</h2><div class="tiras" style="width:100%"><div class="tira"><div class="balao">GRRR! O meu bigode! Cresceu durante 40 anos! Outra vez, e agora com calma.</div>${retrato('zanga',true)}</div>${tira('ideia','Por sorte o bigode cresce depressa. Lê as explicações em baixo e voltamos.','')}</div>`}
-     <div class="big">${S.score}</div><p>pontos · ${S.right} cadeados abertos</p>
-     ${S.wrong.length?`<div class="card falhas"><h3>Para rever</h3>${S.wrong.map(p=>`<div>${p.m?`<b>${fmt(p.m)}</b><br>`:''}${fmt(p.e)}</div>`).join('')}</div>`:''}
+    const ult=S.k===MATERIAS[S.m].missoes.length-1, c=ehCurie(), nome=conta.alcunha?', '+esc(conta.alcunha):'';
+    const titulo=S.fugiu?(ult?(c?'LIBERDADE! E um cristal que brilha!':'LIBERDADE! O Einstein saiu da casa!'):'Escapou! Para a próxima sala!'):(c?'A Madame Curie virou vampira!':'O bigode foi à vida!');
+    let meio;
+    if(S.fugiu){
+      meio=(c&&ult?cristal()+'<div class="card">Fora da masmorra, a Madame Curie encontrou um cristal radioativo para começar a sua experiência. A verdadeira Marie Curie descobriu o polónio e o rádio, ganhou dois prémios Nobel e o seu trabalho ajudou a tratar doentes.</div>':'')
+      +`<div class="tiras" style="width:100%">${tira('feliz',c?'Conseguimos! A ciência agradece'+nome+'.':'Conseguimos! E o meu bigode continua lindo. Obrigado'+nome+'!','')}<div>${taca(S.cup,'Taça de '+mission().sala)}</div></div>
+      ${S.novas.length?`<h3>Medalhas novas</h3><div class="tacas" style="width:100%">${S.novas.map(medalha).join('')}</div>`:''}`;
+    }else meio=c?`<div class="tiras" style="width:100%"><div class="tira"><div class="balao">GRRRR… Preciso do soro! Carrega no botão e voltamos a tentar.</div>${retratoCurie('medo',3)}</div></div>`
+      :`<div class="tiras" style="width:100%"><div class="tira"><div class="balao">GRRR! O meu bigode! Cresceu durante 40 anos! Outra vez, e agora com calma.</div>${retrato('zanga',true)}</div>${tira('ideia','Por sorte o bigode cresce depressa. Lê as explicações em baixo e voltamos.','')}</div>`;
+    h=topbar()+`<div class="center"><h2>${titulo}</h2>${meio}
+     <div class="big">${S.score}</div><p>pontos · ${S.right} cadeados abertos ${S.score>S.antigo?'· novo recorde nesta sala!':'· o teu recorde aqui: '+S.antigo}</p>
+     <div class="card" style="width:100%"><h3>Quadro de pontos</h3>${quadroPontos()}<button class="ver" data-a="ranking">🥇 Ver o ranking</button></div>
+     ${S.erradas.length?`<div class="card falhas"><h3>Para rever</h3>${S.erradas.map(p=>`<div>${p.q?fmt(p.q)+'<br>':''}${p.m?`<b>${fmt(p.m)}</b><br>`:''}${p.o?'<b>Certo: '+fmt(p.o[0])+'</b><br>':''}${fmt(p.e)}</div>`).join('')}</div>`:''}
      ${S.fugiu&&!ult?`<button class="go" data-a="start" data-m="${S.m}" data-k="${S.k+1}">Próxima sala</button>`:''}
-     <button class="${S.fugiu?'pill':'go'}" data-a="start" data-m="${S.m}" data-k="${S.k}">${S.fugiu?'Repetir esta sala':'Tentar outra vez'}</button></div>`;
+     <button class="${S.fugiu?'pill':'go'}" data-a="start" data-m="${S.m}" data-k="${S.k}">${S.fugiu?'Repetir esta sala':c?'💉 Dar o soro e recomeçar':'Tentar outra vez'}</button></div>`;
   }
   app.innerHTML=h;
   if(S.view==='intro')abrirAula(document.getElementById('aula'),mission().licoes,0);
@@ -368,6 +454,9 @@ document.addEventListener('click',e=>{
   ligarAudio();
   const b=e.target.closest('button');if(!b)return;
   const d=b.dataset, a=d.a;
+  if(!a)return; /* botões de formulário */
+  if(a==='separador'){S.alc=document.getElementById('alc').value;S.criar=!!d.v;S.erro='';return render()}
+  if(a==='convidado'){conta={convidado:true};escrever(SESSAO,conta);S={view:'home'};return render()}
   if(a==='tema'){A.i=+d.n;A.auto=true;return quadro(0)}
   if(a==='antes'||a==='depois'){A.auto=false;return quadro(A.j+(a==='antes'?-1:1))}
   if(a==='repetir'){A.auto=true;return quadro(0)}
@@ -387,7 +476,13 @@ document.addEventListener('click',e=>{
     return;
   }
   fecharAula();
-  if(a==='trocar'){save.nome='';persist();render()}
+  if(a==='sair')sair();
+  if(a==='materia'){clearInterval(timer);S={view:'materia',m:+d.m};render()}
+  if(a==='pontos'){S={view:'pontos'};render()}
+  if(a==='ranking'){
+    clearInterval(timer);const v=S={view:'ranking'};render();
+    if(conta.token)enviar().then(()=>rpc('ranking',{p_token:conta.token})).then(r=>{if(r.erro)return sair();v.lista=r.lista}).catch(()=>{v.falhou=true}).then(()=>{if(S===v)render()});
+  }
   if(a==='home'){clearInterval(timer);S={view:'home'};render()}
   if(a==='painel'){S={view:'painel'};render()}
   if(a==='premios'){S={view:'premios'};render()}
@@ -398,10 +493,21 @@ document.addEventListener('click',e=>{
   if(a==='next')next();
   if(a!=='ans'&&a!=='mode')scrollTo(0,0);
 });
-app.addEventListener('submit',e=>{e.preventDefault();save.nome=document.getElementById('nome').value.trim();persist();render()});
+app.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const val=id=>(document.getElementById(id)||{}).value||'', botao=e.target.querySelector('.go');
+  const v=S; v.alc=val('alc').trim(); botao.disabled=true;
+  try{
+    const r=await rpc(v.criar?'criar_conta':'entrar',{p_alcunha:v.alc,p_pin:val('pin'),...(v.criar?{p_convite:val('conv')}:{})});
+    if(!r.erro)return entrou(r);
+    v.erro=r.erro;
+  }catch(err){v.erro='Não consegui ligar ao servidor. Tenta outra vez ou joga sem conta.'}
+  if(S===v&&!conta)render();
+});
 function boot(d){if(d&&d.view){S=d;render();if(S.view==='play')tick()}else render()}
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+sincronizar();
 </script>
 </body>
 </html>
