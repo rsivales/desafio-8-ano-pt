@@ -2,6 +2,7 @@
   Desafios além das perguntas. Tipos:
   pares  — toca num de cada lado para os ligar
   grupos — toca num cartão e depois na caixa certa
+  toca   — toca em todas as palavras certas da frase (marcadas com *)
   ordem  — toca pela ordem correta (a lista está escrita na ordem certa)
   Um engano dá aviso; o segundo conta como erro. Cada peça certa do puzzle vale um cadeado.
 */
@@ -55,6 +56,7 @@ function prepararDesafio(p) {
   const dz = { falhas: 0, sel: null, feitos: [] };
   if (p.t === 'pares') { dz.esq = baralhar(p.pares.length); dz.dir = baralhar(p.pares.length) }
   if (p.t === 'ordem') dz.cartas = baralhar(p.itens.length);
+  if (p.t === 'toca') { dz.palavras = p.frase.split(' ').map(x => [x.replace(/^\*/, ''), x.startsWith('*')]) }
   if (p.t === 'grupos') { dz.lista = Object.entries(p.grupos).flatMap(([g, l]) => l.map(x => [x, g])); dz.cartas = baralhar(dz.lista.length) }
   return { p, opts: [], dz };
 }
@@ -71,6 +73,7 @@ function verDesafio({ p, dz }, done) {
     return `${aviso}<div class="desafio"><div class="linha">${feitos.map(x => `<span class="carta feita">${fmt(x)}</span>`).join('') || '<span class="vazio">Toca na primeira…</span>'}</div>
     ${done ? '' : `<div class="monte">${dz.cartas.filter(i => !dz.feitos.includes(i)).map(i => c('dzO', i, p.itens[i])).join('')}</div>`}</div>`;
   }
+  if (p.t === 'toca') return `${aviso}<div class="desafio"><div class="monte">${dz.palavras.map(([x, certa], i) => { const f = dz.feitos.includes(i) || (done && certa); return c('dzT', i, x, f ? 'feita' : '', f) }).join('')}</div></div>`;
   const nomes = Object.keys(p.grupos);
   return `${aviso}<div class="desafio"><div class="monte">${dz.cartas.filter(i => !done && !dz.feitos.includes(i)).map(i => c('dzC', i, dz.lista[i][0], dz.sel === i ? 'sel' : '')).join('')}</div>
   <div class="caixas">${nomes.map((g, n) => `<div class="caixa"><button data-a="dzG" data-n="${n}" ${done ? 'disabled' : ''}>${fmt(g)}</button>${(done ? p.grupos[g] : dz.feitos.filter(i => dz.lista[i][1] === g).map(i => dz.lista[i][0])).map(x => `<span class="carta feita">${fmt(x)}</span>`).join('')}</div>`).join('')}</div></div>`;
@@ -84,11 +87,12 @@ function tocarDesafio(q, acao, n) {
   if (acao === 'dzE' || acao === 'dzC') { dz.sel = n; return null }
   if (acao === 'dzD') return dz.sel === null ? null : p.pares[dz.sel][1] === p.pares[n][1] ? certo(dz.sel, p.pares.length) : falha();
   if (acao === 'dzG') return dz.sel === null ? null : dz.lista[dz.sel][1] === Object.keys(p.grupos)[n] ? certo(dz.sel, dz.lista.length) : falha();
+  if (acao === 'dzT') return dz.palavras[n][1] ? certo(n, dz.palavras.filter(x => x[1]).length) : falha();
   if (acao === 'dzO') return p.itens[n] === p.itens[dz.feitos.length] ? certo(n, p.itens.length) : falha();
   return null;
 }
 
-/* puzzle: cada cadeado aberto descobre uma peça do cristal */
-function puzzle(abertas, total) {
-  return `<div class="puzzle" role="img" aria-label="Puzzle: ${abertas} de ${total} peças descobertas">${cristal()}<div class="pecas">${Array.from({ length: total }, (_, i) => `<i class="${i < abertas ? 'aberta' : ''}">?</i>`).join('')}</div></div>`;
+/* puzzle: cada cadeado aberto descobre uma peça do prémio (cristal ou taça) */
+function puzzle(abertas, total, desenho = cristal) {
+  return `<div class="puzzle" role="img" aria-label="Puzzle: ${abertas} de ${total} peças descobertas">${desenho()}<div class="pecas">${Array.from({ length: total }, (_, i) => `<i class="${i < abertas ? 'aberta' : ''}">?</i>`).join('')}</div></div>`;
 }
