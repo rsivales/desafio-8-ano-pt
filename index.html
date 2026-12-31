@@ -86,6 +86,20 @@ sub,sup{font-size:.6em;line-height:0}
 @media(prefers-reduced-motion:no-preference){.sangue svg circle,.sangue b{animation:pop .25s ease-out}.pinga{transform:translateY(-60px);animation:escorre 1.1s ease-in forwards}@keyframes escorre{to{transform:translateY(0)}}
 .treme{animation:treme .12s 8 alternate}.ataque{transform-origin:100px 130px;animation:ataca .9s .2s ease-in}@keyframes ataca{60%,80%{transform:scale(2.4)}}
 .brilho{animation:pulsa 1.4s ease-in-out infinite alternate}@keyframes pulsa{to{opacity:.35}}.frasco{animation:treme .2s 6 alternate}}
+/* desafios */
+.desafio{display:grid;gap:12px}.desafio.pares{grid-template-columns:1fr 1fr}.desafio.pares>div{display:grid;gap:10px;align-content:start}
+.carta{background:#fff;color:#1a1c3a;border-radius:14px;padding:12px 14px;min-height:52px;font-weight:700;box-shadow:0 4px 0 #0005;border:3px solid transparent}
+.carta:disabled{opacity:1;cursor:default}.carta.sel{border-color:#1a1c3a;background:#ffd23f}
+.carta.feita{background:#d9f5e1;box-shadow:none}span.carta{display:inline-block;min-height:0;padding:8px 12px}
+.carta.cor1{background:#dbe8ff}.carta.cor2{background:#ffe6c7}.carta.cor3{background:#f0dcff}
+.monte,.linha{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.linha{background:#0003;border-radius:14px;padding:12px;min-height:64px;align-items:center;color:#fff}
+.caixas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.caixa{display:flex;flex-direction:column;gap:8px;align-items:center;border:3px dashed #fff8;border-radius:14px;padding:10px;min-height:120px}
+.caixa>button{width:100%;min-height:52px;border-radius:10px;background:#ffd23f;color:#1a1c3a;font-weight:800}
+.aviso{background:#ffd23f;color:#1a1c3a;border-radius:10px;padding:8px 12px;font-weight:700;text-align:center}
+.puzzle{position:relative;max-width:320px;width:100%;margin:8px auto}.puzzle .cena{border-width:2px;margin:0}.puzzle svg{display:block;width:100%}
+.pecas{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr}.pecas i{background:#2b2f42;border:1px solid #fff6;display:grid;place-items:center;color:#fff;font:800 22px var(--display);transition:opacity .6s,transform .6s}
+.pecas i.aberta{opacity:0;transform:scale(.3) rotate(25deg)}
+.jogo:has(.desafio) .cena svg{max-height:230px}
 /* animações */
 .aula{background:#fff;color:var(--ink);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .temas{display:flex;gap:8px;flex-wrap:wrap}.temas button{background:#e9eaf6;color:var(--ink);padding:8px 14px;min-height:44px;font-weight:700}.temas button[aria-pressed=true]{background:var(--bg);color:#fff}
@@ -106,6 +120,7 @@ input{font:inherit;padding:10px 14px;min-height:48px;border-radius:12px;border:0
 <script src="materias.js"></script>
 <script src="quimica.js"></script>
 <script src="curie.js"></script>
+<script src="desafios.js"></script>
 <script src="conta.js"></script>
 <script>
 const app=document.getElementById('app');
@@ -327,6 +342,7 @@ function painel(){
 
 /* ---- jogo ---- */
 function prep(p){
+  if(p.t)return prepararDesafio(p);
   let opts;
   if(p.p){const others=shuffle(Object.keys(PROPS).filter(k=>k!==p.p)).slice(0,3);opts=shuffle([p.p,...others]).map(k=>({t:PROPS[k],ok:k===p.p}))}
   else opts=shuffle(p.o.map((t,i)=>({t,ok:i===0})));
@@ -335,22 +351,23 @@ function prep(p){
 function start(m,k){S={view:'intro',m,k};S.soro=ehCurie()&&save.vampira;if(S.soro){save.vampira=false;persist()}render()}
 function play(){
   const ms=mission();
-  Object.assign(S,{view:'play',i:0,score:0,right:0,erros:0,antes:0,streak:0,erradas:[],novas:[],qs:(ms.ordem?ms.perguntas:shuffle(ms.perguntas).slice(0,8)).map(prep)});
+  Object.assign(S,{view:'play',i:0,score:0,right:0,erros:0,antes:0,streak:0,erradas:[],novas:[],qs:sortear(ms).map(prep)});
   ask();
 }
-function ask(){S.picked=null;S.left=TEMPO;S.antes=S.erros;render();tick()}
+function ask(){S.picked=null;S.left=S.qs[S.i].dz?TEMPO*2:TEMPO;S.antes=S.erros;render();tick()}
 function tick(){
   clearInterval(timer);
   if(save.mode!=='desafio'||S.picked!==null)return;
   timer=setInterval(()=>{S.left--;const el=document.getElementById('clock');if(el)el.textContent='⏱ '+S.left+' s';if(S.left<=0)answer(-1)},1000);
 }
 function medal(id){if(!save.medals[id]){save.medals[id]=true;S.novas.push(id)}}
-function answer(n){
+function answer(n,ganhou){
   if(S.view!=='play'||S.picked!==null)return;
   clearInterval(timer);
   S.picked=n;S.antes=S.erros;
-  const q=S.qs[S.i], ok=n>=0&&q.opts[n].ok;
-  if(ok){S.right++;S.streak++;S.gain=100+(save.mode==='desafio'?S.left*2:0)+Math.min(S.streak-1,5)*20;S.score+=S.gain;if(S.streak===5){medal('fogo');persist()}beep([523,659,784])}
+  const q=S.qs[S.i], ok=q.dz?!!ganhou:n>=0&&q.opts[n].ok;
+  S.res=ok;
+  if(ok){S.right++;S.streak++;S.gain=100+(save.mode==='desafio'?Math.min(S.left,TEMPO)*2:0)+Math.min(S.streak-1,5)*20;S.score+=S.gain;if(S.streak===5){medal('fogo');persist()}beep([523,659,784])}
   else{S.streak=0;S.gain=0;S.erros++;S.erradas.push(q.p);beep(S.erros>=VIDAS?[392,294,196,110]:[220,165])}
   render();
   if(!ok&&S.erros>=VIDAS&&ehCurie()){save.vampira=true;persist();setTimeout(sangue,900)}
@@ -422,13 +439,13 @@ function render(){
     h=topbar()+`<h2>${s.sala}</h2>${S.soro?soro():''}<p>${fmt(s.historia[0][1])} Vê as animações antes de entrar.</p><div id="aula"></div><button class="go" data-a="play">Entrar na sala</button>`;
   }
   if(S.view==='play'){
-    const s=mission(), {p,opts}=S.qs[S.i], done=S.picked!==null, ok=done&&S.picked>=0&&opts[S.picked].ok, caiu=S.erros>=VIDAS;
+    const s=mission(), {p,opts}=S.qs[S.i], dz=S.qs[S.i].dz, done=S.picked!==null, ok=done&&S.res, caiu=S.erros>=VIDAS;
     const humor=caiu?'zanga':done?(ok?'feliz':'medo'):S.erros?'medo':'ola';
     h=topbar()+`<div class="bar"><b>${s.sala} · ${S.i+1} de ${S.qs.length}</b>${save.mode==='desafio'?`<b id="clock">⏱ ${S.left} s</b>`:''}<b>${S.score} pontos</b></div>
     <div class="jogo">${ehCurie()?cenaCurie(S.k,S.erros,S.right,S.qs.length,humor,VIDAS):cena(S.k,S.erros,S.antes,S.right,S.qs.length,humor)}<div class="missoes">
     <div class="card q"><p>${p.q||(p.p?'Que propriedade foi usada?':'Quanto dá?')}</p>${p.m?`<div class="math">${fmt(p.m)}</div>`:''}</div>
-    ${done?`<div class="card fb" role="status"><h3>${caiu?(ehCurie()?'NHAC! Virou vampira!':'ZÁS! Lá se foi o bigode!'):ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':ehCurie()?'Está a mudar… Vê porquê:':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
-    <div class="answers">${opts.map((o,n)=>`<button class="ans ${done?(o.ok?'ok':n===S.picked?'no':''):''}" data-a="ans" data-n="${n}" ${done?'disabled':''}><span class="s" aria-hidden="true">${done&&o.ok?'✓':SHAPES[n]}</span><span>${fmt(o.t)}</span></button>`).join('')}</div></div></div>`;
+    ${done?`<div class="card fb" role="status">${ehCurie()&&ok?puzzle(S.right,S.qs.length):''}<h3>${caiu?(ehCurie()?'NHAC! Virou vampira!':'ZÁS! Lá se foi o bigode!'):ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':ehCurie()?'Está a mudar… Vê porquê:':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
+    ${dz?verDesafio(S.qs[S.i],done):`<div class="answers">${opts.map((o,n)=>`<button class="ans ${done?(o.ok?'ok':n===S.picked?'no':''):''}" data-a="ans" data-n="${n}" ${done?'disabled':''}><span class="s" aria-hidden="true">${done&&o.ok?'✓':SHAPES[n]}</span><span>${fmt(o.t)}</span></button>`).join('')}</div>`}</div></div>`;
   }
   if(S.view==='end'){
     const ult=S.k===MATERIAS[S.m].missoes.length-1, c=ehCurie(), nome=conta.alcunha?', '+esc(conta.alcunha):'';
@@ -491,6 +508,10 @@ document.addEventListener('click',e=>{
   if(a==='play')play();
   if(a==='ans')answer(+d.n);
   if(a==='next')next();
+  if(a.startsWith('dz')&&S.view==='play'&&S.picked===null){
+    const fim=tocarDesafio(S.qs[S.i],a,+d.n);
+    if(fim)answer(0,fim.ok);else render();
+  }
   if(a!=='ans'&&a!=='mode')scrollTo(0,0);
 });
 app.addEventListener('submit',async e=>{
