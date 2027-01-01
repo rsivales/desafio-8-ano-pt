@@ -24,8 +24,8 @@
   const distintos = (n, a, b) => { const s = new Set(); while (s.size < n) s.add(r(a, b)); return [...s] };
 
   const numeros = i => {
-    const n = r(1001, 9999), s = String(n), casas = ['milhares', 'centenas', 'dezenas', 'unidades'], k = r(0, 3);
-    if (i % 3 === 0) return q(0, `No número ${n}, qual é o algarismo das ${casas[k]}?`, s[k], [s[(k + 1) % 4], s[(k + 2) % 4], s[(k + 3) % 4], 0], `${n} tem ${s[0]} milhares, ${s[1]} centenas, ${s[2]} dezenas e ${s[3]} unidades.`, 'Conta as casas da direita para a esquerda: unidades, dezenas, centenas, milhares.');
+    const n = r(1, 9) * 1000 + r(1, 9) * 100 + r(0, 99), s = String(n), casas = ['milhares', 'centenas', 'dezenas', 'unidades'], k = r(0, 3);
+    if (i % 3 === 0) return q(0, `No número ${n}, qual é o algarismo das ${casas[k]}?`, +s[k], [+s[(k + 1) % 4], +s[(k + 2) % 4], +s[(k + 3) % 4], (+s[k] + 1) % 10, (+s[k] + 2) % 10, (+s[k] + 5) % 10], `${n} tem ${s[0]} milhares, ${s[1]} centenas, ${s[2]} dezenas e ${s[3]} unidades.`, 'Conta as casas da direita para a esquerda: unidades, dezenas, centenas, milhares.');
     if (i % 3 === 1) return q(1, 'Que número é este?', n, [n + 1000, +(s[0] + s[2] + s[1] + s[3]), +(s[0] + s[1] + s[3] + s[2]), n + 100], `Junta tudo: ${s[0] * 1000} + ${s[1] * 100} + ${s[2] * 10} + ${+s[3]} = ${n}.`, 'Começa pelos milhares e segue até às unidades.', `${s[0] * 1000} + ${s[1] * 100} + ${s[2] * 10} + ${+s[3]}`);
     return q(1, `Quanto vale o algarismo ${s[1]} em ${n}?`, s[1] * 100, [+s[1], s[1] * 10, s[1] * 1000, 100], `O ${s[1]} está nas centenas: vale ${s[1] * 100}.`, 'Vê em que casa está o algarismo.');
   };
@@ -36,11 +36,11 @@
     return q(1, `Arredonda ${n} à ${nome} mais próxima.`, c, [c + casa, c - casa, Math.floor(n / casa) * casa === c ? c + 2 * casa : c - 2 * casa, n], `${n} fica mais perto de ${c}.`, `Olha para o algarismo a seguir: de 5 para cima, arredonda-se para cima.`);
   };
   const somas = i => {
-    const a = r(1200, 6000), b = r(150, 2900);
+    const a = r(1200, 6000), b = r(150, Math.min(2900, a - 200));
     if (i % 4 === 0) return q(0, 'Quanto dá?', a + b, [a + b + 100, a + b - 10, a + b + 10, a + b - 100], `${a} + ${b} = ${a + b}.`, 'Soma primeiro as unidades e não te esqueças do transporte.', `${a} + ${b}`);
     if (i % 4 === 1) return q(1, 'Quanto dá?', a - b, [a - b + 100, a - b - 10, a - b + 10, a + b], `${a} − ${b} = ${a - b}.`, 'Confirma ao contrário: o resultado mais o que tiraste tem de dar o primeiro número.', `${a} − ${b}`);
     if (i % 4 === 2) return q(1, 'Que número falta?', b, [b + 100, b - 10, a + b, b + 10], `${a + b} − ${a} = ${b}.`, 'Faz a operação ao contrário.', `${a} + ? = ${a + b}`);
-    const x = r(12, 45) * 10, y = r(5, 20) * 10;
+    const x = r(21, 45) * 10, y = r(5, 20) * 10;
     return q(0, `A Rita tinha ${x} cromos e deu ${y}. Com quantos ficou?`, x - y, [x + y, x - y + 10, x - y - 10, y], `Deu, por isso tira-se: ${x} − ${y} = ${x - y}.`, '“Deu” quer dizer que fica com menos.');
   };
   const tabuada = (min, max, l0) => i => {
@@ -64,15 +64,15 @@
     if (i % 4 === 0) return q(0, `Uma piza está partida em ${d} fatias iguais. Comeste ${n}. Que fração comeste?`, `{${n}/${d}}`, [`{${d - n}/${d}}`, `{${d}/${n}}`, `{${n}/${d + 1}}`, `{${n + 1}/${d}}`], `Em baixo, as fatias ao todo (${d}). Em cima, as que comeste (${n}).`, 'O número de baixo diz em quantas partes se dividiu.');
     if (i % 4 === 1) { const c = r(2, 9), t = c * d; return q(1, `Quanto é um ${({ 2: 'meio', 3: 'terço', 4: 'quarto', 5: 'quinto', 6: 'sexto', 8: 'oitavo', 10: 'décimo' })[d]} de ${t}?`, c, [c + 1, t - d, d, t - c], `Reparte ${t} por ${d}: dá ${c}.`, `Divide por ${d}.`) }
     if (i % 4 === 2) { const [a, b] = distintos(2, 2, 10).sort((x, y) => x - y); return q(1, 'Qual é a maior fração?', `{1/${a}}`, [`{1/${b}}`, `{1/${b + 1}}`, `{1/${b + 2}}`], `Quanto menos partes, maior é cada uma: {1/${a}} é maior.`, 'Pensa numa piza: preferes dividir por menos ou por mais pessoas?') }
-    return q(0, 'Que fração é igual a uma unidade inteira?', `{${d}/${d}}`, [`{1/${d}}`, `{${d - 1}/${d}}`, `{${d}/${d * 2}}`], `${d} partes em ${d} é o bolo todo.`, 'Inteiro é ter as partes todas.');
+    return q(0, 'Que fração é igual a uma unidade inteira?', `{${d}/${d}}`, [`{1/${d}}`, `{${d - 1}/${d}}`, `{${d}/${d * 2}}`, `{${d}/${d + 1}}`], `${d} partes em ${d} é o bolo todo.`, 'Inteiro é ter as partes todas.');
   };
   const decimais = i => {
     const n = r(1, 9), a = r(11, 59), b = r(2, 38);
     if (i % 4 === 0) return q(0, 'Escreve em número decimal.', `0,${n}`, [`${n},0`, `0,0${n}`, `${n},1`, `1,${n}`], `{${n}/10} são ${n} décimas: 0,${n}.`, 'A primeira casa depois da vírgula é a das décimas.', `{${n}/10}`);
     if (i % 4 === 1) return q(0, 'Quanto dá?', dec(a + b), [dec(a + b + 10), dec(a + b - 1), dec(a + b + 1), String(a + b)], `Alinha as vírgulas: ${dec(a)} + ${dec(b)} = ${dec(a + b)}.`, 'Soma as décimas com as décimas.', `${dec(a)} + ${dec(b)}`);
     if (i % 4 === 2) { const p = r(2, 8), c = r(1, 9) * 10, pago = 10, troco = pago * 100 - (p * 100 + c), f = x => (x / 100).toFixed(2).replace('.', ',') + ' €'; return q(1, `Um livro custa ${f(p * 100 + c)}. Pagas com ${pago} €. Quanto é o troco?`, f(troco), [f(troco + 100), f(troco - 10), f(troco + 10), f(p * 100 + c)], `${f(pago * 100)} − ${f(p * 100 + c)} = ${f(troco)}.`, 'O troco é o que deste menos o preço.') }
-    const m = r(1, 4) * 50 + r(0, 1) * 20;
-    return q(1, `Quantos cêntimos faltam para ${(m < 100 ? 1 : 2)} €, se tens ${m} cêntimos?`, (m < 100 ? 100 : 200) - m, [m, (m < 100 ? 100 : 200) - m + 10, (m < 100 ? 100 : 200) - m - 10, 100], `1 € são 100 cêntimos.`, 'Lembra-te: 1 € = 100 cêntimos.');
+    const euros = r(1, 2), m = (euros - 1) * 100 + r(2, 9) * 10 - r(0, 1) * 5, falta = euros * 100 - m;
+    return q(1, `Quantos cêntimos faltam para ${euros} €, se tens ${m} cêntimos?`, falta, [falta + 10, Math.abs(falta - 10), falta + 100, m], `${euros} € são ${euros * 100} cêntimos: ${euros * 100} − ${m} = ${falta}.`, 'Lembra-te: 1 € = 100 cêntimos.');
   };
   const medidas = i => {
     const k = i % 5;
