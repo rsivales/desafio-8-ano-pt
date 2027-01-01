@@ -107,7 +107,7 @@ function verGrupo() {
     return `<div class="center"><div class="big">🏆</div><h3>${top ? v.join(' e ') + (v.length > 1 ? ' empataram!' : ' ganhou!') : 'Zero pontos para todos. O Mestre não perdoa!'}</h3></div>${placar}${botao('abrir', 'Jogar outra vez', 'data-i="grupo"')}`;
   }
   const cab = `<div class="bar"><b>Volta ${ronda} de ${S.rondas}</b><b>Vez de ${esc(j.nome)}</b></div>`;
-  if (S.fase === 'passa') return cab + `<div class="center card"><h3>Passa o iPad a ${esc(j.nome)}</h3>${botao('ver', 'Ver a minha pergunta')}</div>${placar}`;
+  if (S.fase === 'passa') return cab + `<div class="center card"><h3>Agora joga ${esc(j.nome)}. Passa-lhe o aparelho.</h3>${botao('ver', 'Ver a minha pergunta')}</div>${placar}`;
   if (S.fase === 'tarefa') return cab + `<div class="center card tarefa"><h3>${esc(j.nome)}, tarefa!</h3><p class="poema">${esc(S.tarefa)}</p><b>Mestre, quanto vale?</b><div class="ctl">${[0, 1, 2].map(n => botao('feita', `${n} ${n === 1 ? 'ponto' : 'pontos'}`, `data-n="${n}"`, '')).join('')}</div>${botao('outra', 'Outra tarefa (só uma vez por jogo)', j.trocou ? 'disabled' : '', 'ver')}</div>${placar}`;
   const q = S.q;
   return cab + pergunta(q.p) + respostas(q, S) + (!S.feito ? (S.sel != null ? botao('final', 'Responder') : '')

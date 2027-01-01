@@ -5,6 +5,10 @@ const NIVEIS = [
   { nome: 'O castelo', ceu: '#3a2f63', chao: '#6b6b7d', buracos: [[450, 540], [860, 950], [1360, 1455], [1980, 2070]], plataformas: [[250, 205, 100], [640, 200, 110], [1100, 210, 100], [1230, 145, 90], [1660, 200, 120]], blocos: [[680, 100], [1255, 55], [2230, 170]], bichos: [[700, 570, 820], [1150, 980, 1320], [1700, 1500, 1930], [2250, 2100, 2400]], fim: 2600 }
 ];
 const SOLO = 270, ALT = 320;
+/* no telemóvel ao alto a câmara fica mais perto, para a Cookie não ficar minúscula */
+const LARG = () => innerWidth <= 600 && innerHeight > innerWidth ? 400 : 640;
+/* deitado, o chão é mais alto para os botões não taparem a Cookie */
+const ALTURA = () => innerHeight < 500 ? 380 : ALT;
 
 function cookie(c, x, y, lado, passo) {
   c.save(); c.translate(x + 15, y); c.scale(lado, 1);
@@ -37,9 +41,10 @@ function criarNivel(n) {
 }
 
 function montarSalto(el, jogo) {
-  el.innerHTML = `<div class="salto"><div class="bar hud"></div><div class="tela"><canvas width="640" height="${ALT}" aria-label="Jogo de plataformas: a Cookie vai salvar a princesa"></canvas><div class="popup" hidden></div></div>
+  el.innerHTML = `<div class="salto"><div class="bar hud"></div><div class="tela"><canvas width="${LARG()}" height="${ALTURA()}" aria-label="Jogo de plataformas: a Cookie vai salvar a princesa"></canvas><div class="popup" hidden></div></div>
     <div class="comandos"><div><button data-k="e" aria-label="Andar para a esquerda">◀</button><button data-k="d" aria-label="Andar para a direita">▶</button></div><button data-k="s" aria-label="Saltar">▲ Saltar</button></div>
     <p class="dica">No computador: setas para andar e espaço para saltar.</p></div>`;
+  const W = LARG(), H = ALTURA();
   const canvas = el.querySelector('canvas'), c = canvas.getContext('2d'), hud = el.querySelector('.hud'), popup = el.querySelector('.popup');
   const teclas = {};
   let L, p, vidas, chaves, pausa = false, cam = 0, passo = 0, antes = null, sobra = 0, monte = [];
@@ -107,12 +112,12 @@ function montarSalto(el, jogo) {
   }
 
   function desenhar() {
-    cam = Math.max(0, Math.min(p.x - 240, L.N.fim + 120 - 640));
-    c.fillStyle = L.N.ceu; c.fillRect(0, 0, 640, ALT);
+    cam = Math.max(0, Math.min(p.x - W * .375, L.N.fim + 120 - W));
+    c.fillStyle = L.N.ceu; c.fillRect(0, 0, W, H);
     c.fillStyle = '#ffffff55';
     for (let i = 0; i < 14; i++) { const x = i * 230 - cam * .4; c.beginPath(); c.arc(x, 60 + (i % 3) * 22, 18, 0, 7); c.arc(x + 22, 55 + (i % 3) * 22, 24, 0, 7); c.arc(x + 46, 62 + (i % 3) * 22, 16, 0, 7); c.fill() }
     c.save(); c.translate(-cam, 0);
-    for (const s of L.solidos) { c.fillStyle = s.plat ? '#a9713f' : '#7a4f2e'; c.fillRect(s.x, s.y, s.w, s.h); c.fillStyle = L.N.chao; c.fillRect(s.x, s.y, s.w, s.plat ? 5 : 12) }
+    for (const s of L.solidos) { c.fillStyle = s.plat ? '#a9713f' : '#7a4f2e'; c.fillRect(s.x, s.y, s.w, s.plat ? s.h : H); c.fillStyle = L.N.chao; c.fillRect(s.x, s.y, s.w, s.plat ? 5 : 12) }
     for (const b of L.blocos) {
       c.fillStyle = b.aberto ? '#8a8a99' : '#ffd23f'; c.fillRect(b.x, b.y, 32, 32); c.strokeStyle = '#1a1c3a'; c.lineWidth = 3; c.strokeRect(b.x, b.y, 32, 32);
       c.fillStyle = '#1a1c3a'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(b.aberto ? '✓' : '?', b.x + 16, b.y + 24);
@@ -146,4 +151,5 @@ function montarSalto(el, jogo) {
     b.addEventListener('contextmenu', e => e.preventDefault());
   });
   nivel(0); requestAnimationFrame(ciclo);
+  if (innerHeight < 500) requestAnimationFrame(() => el.scrollIntoView());
 }
