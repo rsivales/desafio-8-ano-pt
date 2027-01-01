@@ -3,7 +3,7 @@ const CONCURSOS = {
   milhao: ['Sobe ao Milhão', '12 perguntas, 3 ajudas e dois patamares seguros'],
   trunfo: ['O Grande Trunfo', '12 perguntas e 7 trunfos para cortar respostas erradas'],
   grupo: ['Quem Falha, Faz!', 'De 2 a 6 no mesmo iPad. Quem erra faz uma tarefa e o Mestre dá pontos'],
-  salto: ['Cookie e o Castelo', 'Saltos, borrões de tinta e uma princesa para salvar']
+  salto: ['O Resgate no Castelo', '10 níveis de saltos, poderes, labirintos e chefes']
 };
 const MILHOES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 64000, 250000, 1000000];
 const SEGUROS = [3, 7]; /* posições na escada */
@@ -46,7 +46,7 @@ const chips = (v, lista, atual, n = '') => `<div class="temas">${lista.map(([id,
 function cartoesConcursos() {
   const rec = save.rec || {};
   return `<h2>Outros jogos</h2><div class="banners">${Object.entries(CONCURSOS).map(([id, [nome, desc]]) =>
-    `<button class="banner conc ${id}" data-a="cx" data-v="abrir" data-i="${id}"><span class="ico" aria-hidden="true">${{ milhao: '💰', trunfo: '🃏', grupo: '🎉', salto: '🐶' }[id]}</span><span><b>${nome}</b><small>${desc}</small>${rec[id] ? `<small>O teu recorde: ${moedas(rec[id])} moedas</small>` : ''}</span></button>`).join('')}</div>`;
+    `<button class="banner conc ${id}" data-a="cx" data-v="abrir" data-i="${id}"><span class="ico" aria-hidden="true">${{ milhao: '💰', trunfo: '🃏', grupo: '🎉', salto: '🏰' }[id]}</span><span><b>${nome}</b><small>${desc}</small>${rec[id] ? `<small>O teu recorde: ${moedas(rec[id])} moedas</small>` : ''}</span></button>`).join('')}</div>`;
 }
 
 function novoGrupo() {
@@ -61,11 +61,21 @@ function verConcurso() {
   if (S.jogo === 'grupo') return h + verGrupo();
   const mil = S.jogo === 'milhao', salto = S.jogo === 'salto';
   if (salto && S.fase === 'jogar') return h + '<div id="salto"></div>';
+  if (salto) {
+    const g = save['aventura' + (conta.ano || 3)], ops = materias().map(M => [MATERIAS.indexOf(M), nomeM(M)]);
+    if (ops.length > 1) ops.push(['mix', 'Tudo misturado']);
+    const escolhas = (v, lista, atual) => `<div class="escolhas">${Object.entries(lista).map(([id, nome]) => `<button type="button" data-a="cx" data-v="${v}" data-i="${id}" aria-pressed="${id === atual}"><canvas width="72" height="74" data-sprite="${v}:${id}"></canvas>${Array.isArray(nome) ? nome[1] : nome}</button>`).join('')}</div>`;
+    return h + (g ? botao('continuar', `Continuar no nível ${g.nivel + 1} com ${HEROIS[g.heroi]} (❤ ${g.vidas})`) : '')
+      + `<div class="card form"><b>Quem joga?</b>${escolhas('heroi', Object.fromEntries(Object.entries(HEROIS).filter(([k]) => k !== 'cavaleiro' || lendaDe())), S.heroi)}<b>Quem vais salvar?</b>${escolhas('alvo', ALVOS, S.alvo)}<b>Matéria das perguntas</b>${chips('materia', ops, S.escolha)}
+      ${lendaDe() ? `<b>Patamar</b>${chips('lendario', [['0', 'Normal'], ['1', 'Lendário: só difíceis, pontos a dobrar']], S.lendario ? '1' : '0')}` : ''}
+      <p>Salta por baixo dos blocos para responder. <b>?</b> dá chaves (precisas de 3), <b>★</b> dá poderes, <b>♥</b> dá vidas e <b>✦</b> aumenta o limite de vidas. O Velho Mago ajuda 3 vezes por nível nas perguntas difíceis.</p></div>
+      ${botao('comecar', g ? 'Começar de novo no nível 1' : 'Começar', '', g ? 'pill' : 'go')}`;
+  }
   if (S.fase === 'montar') {
     const ops = materias().map(M => [MATERIAS.indexOf(M), nomeM(M)]);
     if (ops.length > 1) ops.push(['mix', 'Tudo misturado']);
-    return h + `<div class="card form"><p>${desc}. Estas moedas são só de brincar e não contam para o ranking das salas.${salto ? ' Salta contra os blocos ? para responder: cada certa dá uma chave e são precisas 3 para abrir a porta.' : ''}</p>
-      <p ${salto ? 'hidden' : ''}>${mil ? 'Podes parar quando quiseres e ficas com o que já ganhaste. Se errares, desces até ao último patamar seguro (500 ou 8000).' : 'Cada trunfo corta uma resposta errada. Um erro custa 3 trunfos; se não os tiveres, cada trunfo em falta faz-te descer um degrau.'}</p>
+    return h + `<div class="card form"><p>${desc}. Estas moedas são só de brincar e não contam para o ranking das salas.</p>
+      <p>${mil ? 'Podes parar quando quiseres e ficas com o que já ganhaste. Se errares, desces até ao último patamar seguro (500 ou 8000).' : 'Cada trunfo corta uma resposta errada. Um erro custa 3 trunfos; se não os tiveres, cada trunfo em falta faz-te descer um degrau.'}</p>
       <b>Matéria</b>${chips('materia', ops, S.escolha)}</div>${botao('comecar', 'Começar')}`;
   }
   if (S.fase === 'fim') return h + `<div class="center"><h3>${S.titulo}</h3><div class="big">${moedas(S.premio)}</div><p>moedas${S.premio && S.premio >= S.antigo ? ' · é o teu recorde!' : ' · o teu recorde: ' + moedas(Math.max(S.antigo, S.premio))}</p>
@@ -92,7 +102,7 @@ function verConcurso() {
 
 function verGrupo() {
   if (S.fase === 'montar') {
-    const ops = [...MATERIAS.map((M, i) => [i, `${nomeM(M)} ${anoDe(M)}.º`]), ['mix', 'Mistura']];
+    const ops = [...materias().map(M => [MATERIAS.indexOf(M), nomeM(M)]), ['mix', 'Mistura']];
     return `<form class="card form" onsubmit="return false">${S.jogadores.map((j, i) => `<label for="j${i}">Jogador ${i + 1}</label><input id="j${i}" maxlength="16" value="${esc(j.nome)}">${chips('mat', ops, j.mat, i)}`).join('')}
       <div class="ctl">${botao('mais', '+ Jogador', S.jogadores.length > 5 ? 'disabled' : '', '')}${botao('menos', '− Jogador', S.jogadores.length < 3 ? 'disabled' : '', '')}</div>
       <p>Certa vale 3 pontos. Quem falha faz uma tarefa e o Mestre dá 0, 1 ou 2 pontos conforme a atuação.</p>
@@ -144,7 +154,7 @@ function concurso(d) {
   const v = d.v;
   if (v === 'abrir') {
     clearInterval(tictac);
-    S = { view: 'conc', ...(d.i === 'grupo' ? novoGrupo() : { jogo: d.i, fase: 'montar', escolha: String(MATERIAS.findIndex(M => materias().includes(M))) }) };
+    S = { view: 'conc', ...(d.i === 'grupo' ? novoGrupo() : { jogo: d.i, fase: 'montar', heroi: 'cookie', alvo: 'gelo', escolha: String(MATERIAS.findIndex(M => materias().includes(M))) }) };
     render(); return scrollTo(0, 0);
   }
   if (S.view !== 'conc') return;
@@ -152,6 +162,10 @@ function concurso(d) {
   if (v === 'ouvir') return dizer(`voz/${S.q.p.som}.mp3`, () => {});
   if (grupo && S.fase === 'montar') lerMontagem();
   if (v === 'materia') S.escolha = d.i;
+  if (v === 'heroi') S.heroi = d.i;
+  if (v === 'alvo') S.alvo = d.i;
+  if (v === 'lendario') S.lendario = d.i === '1';
+  if (v === 'continuar') { const g = save['aventura' + (conta.ano || 3)]; if (g) Object.assign(S, { lendario: g.lendario, heroi: g.heroi, alvo: g.alvo, escolha: g.escolha, continuar: true, fase: 'jogar' }) }
   if (v === 'mat') S.jogadores[+d.n].mat = d.i;
   if (v === 'rondas') S.rondas = +d.i;
   if (v === 'mais') S.jogadores.push({ nome: '', mat: 'mix' });
@@ -165,7 +179,7 @@ function concurso(d) {
       Object.assign(S, { fase: 'passa', turno: 0, vez: 0, erro: '', monte: [] });
     }
   } else if (v === 'comecar' && S.jogo === 'salto') {
-    S.fase = 'jogar';
+    save['aventura' + (conta.ano || 3)] = null; S.continuar = false; S.fase = 'jogar'; persist();
   } else if (v === 'comecar') {
     Object.assign(S, { ...escada(S.escolha), fase: 'jogar', i: 0, nivel: 0, trunfos: 7, ajudas: {}, falhada: null });
     nova(S.qs[0]);
@@ -217,9 +231,19 @@ function concurso(d) {
     }, 1000);
   }
   render();
-  if (['comecar', 'seguir', 'feita', 'ver', 'parar'].includes(v)) scrollTo(0, 0);
+  if (['comecar', 'continuar', 'seguir', 'feita', 'ver', 'parar'].includes(v)) scrollTo(0, 0);
 }
 function proximo() {
   S.turno++; S.vez = S.turno % S.jogadores.length;
   S.fase = S.turno >= S.rondas * S.jogadores.length ? 'fim' : 'passa';
+}
+
+/* desenha os bonecos nos botões de escolha */
+function desenharEscolhas() {
+  document.querySelectorAll('[data-sprite]').forEach(e => {
+    const [tipo, id] = e.dataset.sprite.split(':'), c = e.getContext('2d');
+    if (tipo === 'heroi') heroi(c, id, 12, 16, 48, 50, 1, 0);
+    else if (id === 'banda') { c.save(); c.translate(36, 74); c.scale(.75, .75); alvo(c, id, 0, -6); c.restore() }
+    else alvo(c, id, 36, 70);
+  });
 }

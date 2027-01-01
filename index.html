@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<title>Desafio 8.º Ano PT</title>
+<title>Desafio das Salas</title>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -87,6 +87,13 @@ sub,sup{font-size:.6em;line-height:0}
 .treme{animation:treme .12s 8 alternate}.ataque{transform-origin:100px 130px;animation:ataca .9s .2s ease-in}@keyframes ataca{60%,80%{transform:scale(2.4)}}
 .brilho{animation:pulsa 1.4s ease-in-out infinite alternate}@keyframes pulsa{to{opacity:.35}}.frasco{animation:treme .2s 6 alternate}}
 body.camoes{--bg:#3b1f4a}
+.porta-lendas{display:grid;justify-items:center;width:100%;margin:12px 0;padding:14px;border:4px solid var(--sun);border-radius:18px;background:radial-gradient(circle,#6b4fb0,#1a1030);color:#fff}.porta-lendas span{font-size:38px}.porta-lendas b{font:800 24px var(--display)}.porta-fechada{text-align:center;font-size:14px;opacity:.85}
+.lendas .cavaleiros{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;width:100%}.lendas figure{margin:0;background:#ffffff1f;border-radius:16px;padding:8px}.lendas figure svg{width:90px}.lendas figcaption{display:grid}.monumento{width:min(100%,420px)}
+.portais{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:600px){.portais{grid-template-columns:1fr}}
+.portal{border:4px solid var(--sun);border-radius:999px 999px 20px 20px;padding:28px 14px 18px;color:#fff;display:grid;gap:6px;justify-items:center;box-shadow:0 8px 0 #0007,inset 0 0 40px #fff4}
+.portal.p3{background:radial-gradient(circle at 50% 30%,#b0508f,#3b1f4a)}.portal.p8{background:radial-gradient(circle at 50% 30%,#4a5bd0,#17655a)}
+.portal .bonecos{display:flex;gap:6px;width:min(100%,260px)}.portal b{font:800 44px/1 var(--display)}.portal small{font-size:17px}
+body.nunes{--bg:#123b56}.banner.nunes,.nunes .faixa{background:#1b5f86}
 .banner.camoes{background:#6a2f5a}.camoes .faixa{background:#6a2f5a}
 .poema{font:600 clamp(18px,3.4vw,24px)/1.7 var(--display)}.epopeia{max-width:220px}.seringa{width:150px}
 /* concursos */
@@ -96,11 +103,13 @@ body.outros{--bg:#14204a}
 .escada{list-style:none;padding:8px;margin:0;background:#0004;border-radius:14px;color:#fff;font:700 17px var(--display);text-align:right;font-variant-numeric:tabular-nums}.escada li{padding:3px 10px;border-radius:8px}
 .escada li.seguro{color:var(--sun)}.escada li.ganho{opacity:.5}.escada li.aqui{background:var(--sun);color:var(--ink)}
 @media(max-width:759px){.escada{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center;gap:10px;font-size:15px}.escada li:not(.aqui):not(.seguro){display:none}.escada:not(:has(.aqui)){display:none}}
-.ans.sel{outline:5px solid #fff}.banner.salto{background:#1f6b45}
+.ans.sel{outline:5px solid #fff}
+.escolhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.escolhas button{background:#e9eaf6;color:var(--ink);padding:6px 4px;font-size:13px;font-weight:700;line-height:1.2;display:grid;gap:4px;justify-items:center;align-content:start;border:3px solid transparent}.escolhas button[aria-pressed=true]{border-color:var(--ink);background:var(--sun)}.escolhas canvas{width:60px;height:62px}
+.hud{font-size:15px}.feiticeiro{display:flex;gap:10px;align-items:center;text-align:left;background:#eef0ff;border-radius:14px;padding:8px}.feiticeiro canvas{width:80px;flex:none}.chefe{width:150px;max-width:60%}.resgate{width:240px}.popup .aviso{display:inline-block;font-size:13px;padding:2px 8px}.popup .ans:disabled{opacity:.25}.banner.salto{background:#1f6b45}
 .salto{display:grid;gap:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tela{position:relative;min-height:min(70vh,420px);display:flex;flex-direction:column;justify-content:center}
 .tela canvas{width:100%;height:auto;border-radius:14px;border:4px solid #000;display:block}
 .popup{position:absolute;inset:0;overflow:auto;background:#000a;border-radius:14px;padding:10px}.popup .card{margin:auto;max-width:600px}.popup .answers{width:100%}.popup .ans{min-height:64px;font-size:20px}
-.comandos{display:flex;justify-content:space-between;gap:12px}.comandos button{touch-action:none;background:var(--sun);color:var(--ink);font:800 26px var(--display);min-width:84px;min-height:76px;box-shadow:0 5px 0 #0006}.comandos div{display:flex;gap:12px}.comandos>button{min-width:170px}@media(max-width:480px){.comandos button{min-width:70px}.comandos>button{min-width:130px}.comandos,.comandos div{gap:8px}}.dica{font-size:14px;opacity:.7;text-align:center}
+.comandos{display:flex;justify-content:space-between;gap:12px}.comandos button{touch-action:none;background:var(--sun);color:var(--ink);font:800 26px var(--display);min-width:84px;min-height:76px;box-shadow:0 5px 0 #0006}.comandos div{display:flex;gap:12px}.comandos .saltar{min-width:150px}.comandos .poder{background:#c79bff}.comandos [hidden]{display:none}@media(max-width:480px){.comandos button{min-width:62px}.comandos .saltar{min-width:104px;font-size:20px}.comandos,.comandos div{gap:7px}}.dica{font-size:14px;opacity:.7;text-align:center}
 .ctl button[data-v=feita],.ctl button[data-v=metade],.ctl button[data-v=familia],.ctl button[data-v=trocar],.ctl button[data-v=trunfo],.ctl button[data-v=mais],.ctl button[data-v=menos]{background:var(--ink);color:#fff;border:2px solid #fff5}.tarefa .poema{margin:8px 0}textarea{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid #b9bde0;width:100%}
 /* desafios */
 .desafio{display:grid;gap:12px}.desafio.pares{grid-template-columns:1fr 1fr}.desafio.pares>div{display:grid;gap:10px;align-content:start}
@@ -176,10 +185,14 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 <script src="curie.js"></script>
 <script src="portugues.js"></script>
 <script src="camoes.js"></script>
+<script src="mat3.js"></script>
+<script src="nunes.js"></script>
 <script src="desafios.js"></script>
 <script src="conta.js"></script>
 <script src="concursos.js"></script>
+<script src="sprites.js"></script>
 <script src="plataforma.js"></script>
+<script src="lendas.js"></script>
 <script>
 const app=document.getElementById('app');
 const SHAPES=['▲','◆','●','■'], TEMPO=45, VIDAS=3;
@@ -193,7 +206,7 @@ const porId=id=>pontos(MATERIAS.find(M=>M.id===id)||{missoes:[]});
 function persist(){save.t=Date.now();escrever(chave(),save);if(conta&&conta.token){clearTimeout(envio);envio=setTimeout(enviar,800)}}
 async function enviar(){
   if(!conta||!conta.token)return;
-  try{const r=await rpc('guardar',{p_token:conta.token,p_estado:save,p_mat:pontos(MATERIAS[0]),p_fq:porId('fq'),p_pt:porId('pt')});ligado=true;if(r.erro==='sessao')sair()}
+  try{const r=await rpc('guardar',{p_token:conta.token,p_estado:save,p_mat:porId(conta.ano===3?'m3':'racionais'),p_fq:porId('fq'),p_pt:porId('pt')});ligado=true;if(r.erro==='sessao')sair()}
   catch(e){ligado=false}
 }
 addEventListener('online',enviar);
@@ -222,7 +235,7 @@ function sair(){
 const CUPS=[null,['Bronze','#c9803f'],['Prata','#c3ccd6'],['Ouro','#ffc61a']];
 const MEDALS={primeira:['Primeira fuga','Escapaste de uma sala'],limpa:['Sem um deslize','Sala sem um único erro'],
   fogo:['Cérebro em chamas','5 certas seguidas'],relogio:['Contra o relógio','Fuga no modo desafio'],
-  teima:['Nunca desisto','Escapaste depois de perder'],mestre:['Mestre da fuga','Saíste da casa do Einstein'],cientista:['Cristal encontrado','Tiraste a Curie da masmorra'],poeta:['Salvaste o Camões','Deste-lhe o soro todo']};
+  teima:['Nunca desisto','Escapaste depois de perder'],gelo:['Degelo total','Libertaste o Pedro Nunes'],mestre:['Mestre da fuga','Saíste da casa do Einstein'],cientista:['Cristal encontrado','Tiraste a Curie da masmorra'],poeta:['Salvaste o Camões','Deste-lhe o soro todo']};
 
 const esc=t=>String(t).replace(/[&<>"{}*]/g,'');
 const CORES={H:'#8d93a3',C:'#33343c',N:'#1763c6',O:'#c8243f',S:'#a67c00',Na:'#7a4fc0',Cl:'#1d7a3c',p:'#c8243f',n:'#777c90',e:'#1d7a3c'};
@@ -234,7 +247,8 @@ const mission=()=>MATERIAS[S.m].missoes[S.k];
 const ehCurie=()=>S.m!=null&&MATERIAS[S.m].personagem==='curie';
 const ehCamoes=()=>S.m!=null&&MATERIAS[S.m].personagem==='camoes';
 const vidas=()=>(S.m!=null&&S.k!=null&&mission().vidas)||VIDAS;
-const cara=(h,c)=>ehCamoes()?retratoCamoes(h,c?4:1):ehCurie()?retratoCurie(h,c?3:0):retrato(h,c);
+const ehNunes=()=>S.m!=null&&MATERIAS[S.m].personagem==='nunes';
+const cara=(h,c)=>ehNunes()?retratoNunes(h,c?4:1):ehCamoes()?retratoCamoes(h,c?4:1):ehCurie()?retratoCurie(h,c?3:0):retrato(h,c);
 const doses=()=>MATERIAS[S.m].missoes.filter(x=>save.cups[x.id]).length;
 
 
@@ -285,12 +299,14 @@ setInterval(()=>{
   if(ehCamoes()&&S.view==='play'){const resta=vidas()-S.erros;rapido=resta<=1?.11:resta===2?.135:resta===3?.155:.175}
   const tenso=S.view==='conc'&&S.jogo==='milhao'&&S.fase==='jogar';
   if(tenso)rapido=S.i>=8?.12:S.i>=4?.14:.17;
+  const nivelado=S.view==='conc'&&S.jogo==='salto'&&S.fase==='jogar'?temaSalto():null;
+  if(nivelado)rapido=nivelado.r;
   if(quando<audio.currentTime)quando=audio.currentTime+.05;
   while(quando<audio.currentTime+.4){
-    const lab=ehCurie()||tenso, cam=ehCamoes(), m=(cam?MELODIA_R:lab?MELODIA_C:MELODIA)[passo%32];
+    const lab=ehCurie()||tenso, cam=ehCamoes(), m=(nivelado?nivelado.m:cam?MELODIA_R:lab?MELODIA_C:MELODIA)[passo%32];
     const v=fala?.25:1; /* baixa a música enquanto há voz */
     if(m)nota(hz(m),quando,rapido*.9,.05*v,'square');
-    if(passo%2===0)nota(hz((cam?BAIXO_R:lab?BAIXO_C:BAIXO)[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
+    if(passo%2===0)nota(hz((nivelado?nivelado.b:cam?BAIXO_R:lab?BAIXO_C:BAIXO)[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
     if(cam&&S.view==='play'&&vidas()-S.erros<=1&&passo%4===0)nota(70,quando,.12,.25*v,'sine'); /* coração a bater */
     passo++;quando+=rapido;
   }
@@ -410,7 +426,7 @@ function painel(){
   <div class="card"><b>${log.filter(x=>x.f).length}</b>fugas</div><div class="card"><b>${pct(log)}%</b>respostas certas</div></div>
   <div class="card">${fraca.p<90?`<b>A treinar a seguir:</b> ${fraca.s.nome} (${fraca.p}% nas últimas vezes).`:'<b>Está tudo acima de 90%.</b> Experimenta o modo desafio.'}</div>
   <div class="card"><h3>Sala a sala</h3>${porSala.map(({s,l})=>`<div class="linha"><b>${s.sala}</b><span>Primeira vez ${pct(l.slice(0,1))}% · última ${pct(l.slice(-1))}% · ${l.length} ${l.length>1?'tentativas':'tentativa'}</span><div class="track"><i style="width:${pct(l.slice(-1))}%"></i></div></div>`).join('')}</div>
-  <div class="card"><h3>Últimos jogos</h3>${log.slice(-12).reverse().map(x=>`<div class="linha"><b>${new Date(x.d).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})} · ${salas.find(s=>s.id===x.id)?.sala||x.id}</b><span>${x.c} de ${x.n} certas · ${x.f?'escapou':x.id.startsWith('pt-')?'o Camões zombou':x.id.startsWith('fq-')?'virou vampira':'ficou sem bigode'} · ${x.m}</span></div>`).join('')}</div>`;
+  <div class="card"><h3>Últimos jogos</h3>${log.slice(-12).reverse().map(x=>`<div class="linha"><b>${new Date(x.d).toLocaleDateString('pt-PT',{day:'numeric',month:'short'})} · ${salas.find(s=>s.id===x.id)?.sala||x.id}</b><span>${x.c} de ${x.n} certas · ${x.f?'escapou':x.id.startsWith('m3-')?'ficou congelado':x.id.startsWith('pt-')?'o Camões zombou':x.id.startsWith('fq-')?'virou vampira':'ficou sem bigode'} · ${x.m}</span></div>`).join('')}</div>`;
 }
 
 /* ---- jogo ---- */
@@ -458,7 +474,7 @@ function next(){
     if(!S.erros)medal('limpa');
     if(save.mode==='desafio')medal('relogio');
     if(save.lost&&save.lost[id])medal('teima');
-    if(MATERIAS[S.m].missoes.every(x=>save.cups[x.id]))medal(ehCamoes()?'poeta':ehCurie()?'cientista':'mestre');
+    if(MATERIAS[S.m].missoes.every(x=>save.cups[x.id]))medal(ehNunes()?'gelo':ehCamoes()?'poeta':ehCurie()?'cientista':'mestre');
     beep([523,659,784,1047]);
   }else save.lost={...save.lost,[id]:true};
   S.antigo=save.best[id]||0;save.best[id]=Math.max(S.antigo,S.score);
@@ -475,13 +491,19 @@ const topbar=()=>`<div class="bar"><button class="pill" data-a="${S.m!=null&&S.v
 const tira=(h,t,m)=>`<div class="tira"><div class="balao">${fmt(t.charAt(0).toUpperCase()+t.slice(1))}${m?`<div class="math">${fmt(m)}</div>`:''}</div>${cara(h)}</div>`;
 
 const quadroPontos=()=>`<table class="quadro">${materias().map(M=>`<tr><td>${M.curto||'Matemática'}</td><td>${pontos(M)}</td></tr>`).join('')}<tr><th>Pontuação geral</th><th>${total()}</th></tr></table>`;
+/* primeiro escolhe-se o ano: depois só aparecem os jogos desse ano */
+function portal(){
+  const porta=(n,cls,bonecos,txt)=>`<button class="portal ${cls}" data-a="portal" data-v="${n}"><span class="bonecos" aria-hidden="true">${bonecos}</span><b>${n}.º Ano</b><small>${txt}</small></button>`;
+  return `<h1>Escolhe o teu <span>ano</span></h1><div class="portais">
+  ${porta(3,'p3',retratoCamoes('ideia',1)+retratoNunes('ideia',1),'Português e Matemática')}
+  ${porta(8,'p8',retrato('ideia')+retratoCurie('ideia',0),'Matemática e Físico-Química')}</div>`;
+}
 function entrada(){
   const c=S.criar;
-  return `<h1>Desafio <span>das Salas</span></h1><p>Entra com a tua alcunha para guardar os pontos e o progresso.</p>
+  return `<div class="bar"><button class="pill" data-a="voltar">← Mudar de ano</button><b>${S.ano}.º ano</b></div><h1>Desafio <span>das Salas</span></h1><p>Entra com a tua alcunha para guardar os pontos e o progresso.</p>
   <form class="card form" id="entrar"><div class="temas"><button type="button" data-a="separador" data-v="" aria-pressed="${!c}">Já tenho conta</button><button type="button" data-a="separador" data-v="1" aria-pressed="${!!c}">Criar conta</button></div>
   <label for="alc">Alcunha (não uses o nome completo)</label><input id="alc" maxlength="16" autocomplete="username" autocapitalize="off" required value="${esc(S.alc||'')}">
   <label for="pin">PIN (4 a 8 números)</label><input id="pin" type="password" inputmode="numeric" maxlength="8" autocomplete="${c?'new-password':'current-password'}" required>
-  ${c?`<span>Em que ano andas?</span><div class="temas">${[3,8].map(n=>`<button type="button" data-a="ano" data-v="${n}" aria-pressed="${S.ano===n}">${n}.º ano</button>`).join('')}</div>`:''}
   ${c?'<label for="conv">Código de convite</label><input id="conv" autocapitalize="characters" autocomplete="off" required>':''}
   <p class="erro" role="alert">${S.erro||''}</p><button class="go">${c?'Criar conta':'Entrar'}</button></form>
   <button class="pill" data-a="convidado">Jogar sem conta (só fica neste aparelho, sem ranking)</button>`;
@@ -490,21 +512,26 @@ function render(){
   let h='';
   document.body.classList.toggle('curie',ehCurie());
   document.body.classList.toggle('camoes',ehCamoes());
+  document.body.classList.toggle('nunes',ehNunes());
   document.body.classList.toggle('outros',S.view==='conc');
-  if(!conta){app.innerHTML=entrada();return}
+  if(!conta){app.innerHTML=S.ano?entrada():portal();return}
+  if(!conta.ano&&conta.convidado){app.innerHTML=portal();return}
+  abrirSala();
+  if(S.view==='lendas')h=verSalaLendas();
   if(S.view==='home'){
-    h=`<h1>Desafio <span>${conta.ano?conta.ano+'.º Ano':'das Salas'}</span></h1>
-    <div class="bar"><span>Olá, <b>${esc(conta.alcunha||'visitante')}</b> · <b>${total()}</b> pontos${ligado?'':' · sem ligação, guardo neste aparelho'}</span><button class="pill" data-a="sair">${conta.token?'Sair':'Entrar numa conta'}</button></div>
+    h=`<h1>Portal do <span>${conta.ano}.º Ano</span></h1>
+    <div class="bar"><span>Olá, <b>${esc(conta.alcunha||'visitante')}</b> · <b>${total()}</b> pontos${ligado?'':' · sem ligação, guardo neste aparelho'}</span><button class="pill" data-a="sair">${conta.token?'Sair':'Mudar de ano'}</button></div>
     <h2>Escolhe a matéria</h2><div class="banners">${MATERIAS.map((M,m)=>{if(!materias().includes(M))return '';
-      const quem={curie:['com a Madame Curie',()=>retratoCurie('ideia',save.vampira?3:0)],camoes:['com o Camões zombie',()=>retratoCamoes('ideia',1)]}[M.personagem]||['com o Einstein',()=>retrato('ideia')];
+      const quem={curie:['com a Madame Curie',()=>retratoCurie('ideia',save.vampira?3:0)],camoes:['com o Camões zombie',()=>retratoCamoes('ideia',1)],nunes:['com o Pedro Nunes no gelo',()=>retratoNunes('ideia',1)]}[M.personagem]||['com o Einstein',()=>retrato('ideia')];
       return `<button class="banner ${M.personagem||'einstein'}" data-a="materia" data-m="${m}">${quem[1]()}<span><b>${M.curto||'Matemática'}</b><small>${quem[0]} · ${anoDe(M)}.º ano</small><small>${M.missoes.filter(x=>save.cups[x.id]).length} de ${M.missoes.length} salas · ${pontos(M)} pontos</small></span></button>`}).join('')}</div>
+    ${lendaDe()?`<button class="porta-lendas" data-a="lendas"><span aria-hidden="true">🏰</span><b>Sala dos Cavaleiros</b><small>Patamar Lendário aberto</small></button>`:`<p class="porta-fechada">🔒 Ganha todas as salas de todas as matérias para abrires a Sala dos Cavaleiros.</p>`}
     ${cartoesConcursos()}
     <div class="bar"><button class="pill" data-a="pontos">⭐ Pontos</button><button class="pill" data-a="ranking">🥇 Ranking</button><button class="pill" data-a="painel">📈 O meu painel</button><button class="pill" data-a="premios">🏆 Taças e medalhas</button></div>${som()}`;
   }
   if(S.view==='materia'){
-    const M=MATERIAS[S.m], c=ehCurie(), z=ehCamoes(), nome=conta.alcunha?esc(conta.alcunha)+', ':'';
+    const M=MATERIAS[S.m], c=ehCurie(), z=ehCamoes(), g=ehNunes(), nome=conta.alcunha?esc(conta.alcunha)+', ':'';
     h=topbar()+`<div class="faixa">${cara('ola')}<div><h2>${M.titulo||(c?'Físico-Química: a masmorra da Madame Curie':'Matemática: a grande fuga do Einstein')}</h2><p>${M.info}</p></div></div>
-    <div class="tiras">${z?tira('medo',nome+'fui mordido por um livro muito antigo e estou a ficar zombie! Ajudas-me?','')+tira('ideia','Ganha o soro em 10 salas. Cada erro dá-me mais fome e nas últimas salas já quase não aguento!',''):c?tira('medo',nome+'fecharam-me numa masmorra! Ajudas-me a sair daqui?','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e transformo-me em vampira.','')
+    <div class="tiras">${g?tira('medo',nome+'fiquei preso num bloco de gelo! Ajudas-me?','')+tira('ideia','Cada resposta certa racha o gelo. Cada erro congela-me mais um bocado.',''):z?tira('medo',nome+'fui mordido por um livro muito antigo e estou a ficar zombie! Ajudas-me?','')+tira('ideia','Ganha o soro em 10 salas. Cada erro dá-me mais fome e nas últimas salas já quase não aguento!',''):c?tira('medo',nome+'fecharam-me numa masmorra! Ajudas-me a sair daqui?','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e transformo-me em vampira.','')
       :tira('medo',nome+'socorro! Fiquei fechado numa casa cheia de enigmas!','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e a guilhotina leva-me o bigode. O MEU bigode!','')}</div>
     ${z?'':`<div class="bar" role="group" aria-label="Modo de jogo"><button class="pill" data-a="mode" data-v="treino" aria-pressed="${save.mode==='treino'}">Treino, sem relógio</button>
     <button class="pill" data-a="mode" data-v="desafio" aria-pressed="${save.mode==='desafio'}">Desafio, ${TEMPO} s (mais pontos)</button></div>`}
@@ -519,7 +546,7 @@ function render(){
   }
   if(S.view==='painel')h=topbar()+painel();
   if(S.view==='premios'){
-    h=topbar()+materias().map(M=>`<h2>Taças de ${M.curto||'Matemática'}</h2><div class="tacas">${M.missoes.map(s=>taca(save.cups[s.id],s.sala)).join('')}</div>`).join('')+`<h2>Medalhas</h2><div class="tacas">${Object.keys(MEDALS).filter(k=>!conta.ano||(conta.ano===3?!['relogio','mestre','cientista'].includes(k):k!=='poeta')).map(medalha).join('')}</div>`;
+    h=topbar()+materias().map(M=>`<h2>Taças de ${M.curto||'Matemática'}</h2><div class="tacas">${M.missoes.map(s=>taca(save.cups[s.id],s.sala)).join('')}</div>`).join('')+`<h2>Medalhas</h2><div class="tacas">${Object.keys(MEDALS).filter(k=>!conta.ano||(conta.ano===3?!['relogio','mestre','cientista'].includes(k):!['poeta','gelo'].includes(k))).map(medalha).join('')}</div>`;
   }
   if(S.view==='intro'){
     const s=mission();
@@ -529,17 +556,22 @@ function render(){
     const s=mission(), {p,opts}=S.qs[S.i], dz=S.qs[S.i].dz, done=S.picked!==null, ok=done&&S.res, caiu=S.erros>=vidas(), z=ehCamoes();
     const humor=caiu?'zanga':done?(ok?'feliz':'medo'):S.erros?'medo':'ola';
     h=topbar()+`<div class="bar"><b>${s.sala} · ${S.i+1} de ${S.qs.length}</b>${save.mode==='desafio'?`<b id="clock">⏱ ${S.left} s</b>`:''}<b>${S.score} pontos</b></div>
-    <div class="jogo">${z?cenaCamoes(S.k,S.erros,S.right,S.qs.length,humor,vidas(),doses()):ehCurie()?cenaCurie(S.k,S.erros,S.right,S.qs.length,humor,VIDAS):cena(S.k,S.erros,S.antes,S.right,S.qs.length,humor)}<div class="missoes">
+    <div class="jogo">${ehNunes()?cenaNunes(S.k,S.erros,S.right,S.qs.length,humor,vidas()):z?cenaCamoes(S.k,S.erros,S.right,S.qs.length,humor,vidas(),doses()):ehCurie()?cenaCurie(S.k,S.erros,S.right,S.qs.length,humor,VIDAS):cena(S.k,S.erros,S.antes,S.right,S.qs.length,humor)}<div class="missoes">
     <div class="card q"><p>${p.q||(p.p?'Que propriedade foi usada?':'Quanto dá?')}</p>${p.m?`<div class="math">${fmt(p.m)}</div>`:''}${z?'<button class="ver" data-a="ouvir">🔊 Ouvir</button>':''}</div>
-    ${done?`<div class="card fb" role="status">${(ehCurie()||z)&&ok?puzzle(S.right,S.qs.length,z?tacaEpopeia:cristal):''}<h3>${caiu?(z?'NHAC! Ficou todo zombie!':ehCurie()?'NHAC! Virou vampira!':'ZÁS! Lá se foi o bigode!'):ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':z?'A barriga dele já ronca… Vê porquê:':ehCurie()?'Está a mudar… Vê porquê:':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
+    ${done?`<div class="card fb" role="status">${(ehCurie()||z)&&ok?puzzle(S.right,S.qs.length,z?tacaEpopeia:cristal):''}<h3>${ehNunes()?(caiu?'BRRR! Ficou todo congelado!':ok?`Estalou o gelo! +${S.gain}`:S.picked<0?'Acabou o tempo!':'O gelo subiu… Vê porquê:'):caiu?(z?'NHAC! Ficou todo zombie!':ehCurie()?'NHAC! Virou vampira!':'ZÁS! Lá se foi o bigode!'):ok?`Cadeado aberto! +${S.gain}`:S.picked<0?'Acabou o tempo!':z?'A barriga dele já ronca… Vê porquê:':ehCurie()?'Está a mudar… Vê porquê:':'A lâmina desceu! Vê porquê:'}</h3><div>${fmt(p.e)}</div>${ok?'':'<button class="ver" data-a="ver">▶ Ver a animação desta matéria</button>'}<button class="go" data-a="next">${caiu||S.i+1===S.qs.length?'Ver o que aconteceu':'Próximo cadeado'}</button></div>`:''}
     ${dz?verDesafio(S.qs[S.i],done):`<div class="answers">${opts.map((o,n)=>`<button class="ans ${done?(o.ok?'ok':n===S.picked?'no':''):''}" data-a="ans" data-n="${n}" ${done?'disabled':''}><span class="s" aria-hidden="true">${done&&o.ok?'✓':SHAPES[n]}</span><span>${fmt(o.t)}</span></button>`).join('')}</div>`}</div></div>`;
   }
   if(S.view==='end'){
     const ult=S.k===MATERIAS[S.m].missoes.length-1, c=ehCurie(), nome=conta.alcunha?', '+esc(conta.alcunha):'';
     const z=ehCamoes();
-    const titulo=z?(S.fugiu?(ult?'A EPOPEIA É TUA!':'Mais uma dose de soro! ('+doses()+' de 10)'):'O Camões ficou zombie!'):S.fugiu?(ult?(c?'LIBERDADE! E um cristal que brilha!':'LIBERDADE! O Einstein saiu da casa!'):'Escapou! Para a próxima sala!'):(c?'A Madame Curie virou vampira!':'O bigode foi à vida!');
+    const g=ehNunes();
+    const titulo=g?(S.fugiu?(ult?'DEGELO TOTAL! O Pedro Nunes está livre!':'O gelo rachou! Próxima sala!'):'O Pedro Nunes ficou congelado!'):z?(S.fugiu?(ult?'A EPOPEIA É TUA!':'Mais uma dose de soro! ('+doses()+' de 10)'):'O Camões ficou zombie!'):S.fugiu?(ult?(c?'LIBERDADE! E um cristal que brilha!':'LIBERDADE! O Einstein saiu da casa!'):'Escapou! Para a próxima sala!'):(c?'A Madame Curie virou vampira!':'O bigode foi à vida!');
     let meio;
-    if(z&&S.fugiu){
+    if(g){
+      meio=S.fugiu?`${ult?nonio()+'<div class="card">Livre do gelo, o Pedro Nunes entrega-te a Taça do Nónio. O verdadeiro viveu no século XVI e inventou o nónio, para medir ângulos com mais rigor.</div>':''}<div class="tiras" style="width:100%">${tira('feliz','Já sinto os dedos'+nome+'! Obrigado.','')}<div>${taca(S.cup,'Taça de '+mission().sala)}</div></div>`
+        +(S.novas.length?`<h3>Medalhas novas</h3><div class="tacas" style="width:100%">${S.novas.map(medalha).join('')}</div>`:'')
+        :`<div class="tiras" style="width:100%"><div class="tira"><div class="balao">Br-br-brrr… Lê as explicações e volta a acender a lareira.</div>${retratoNunes('medo',4)}</div></div>`;
+    }else if(z&&S.fugiu){
       meio=(ult?curaCamoes(conta.alcunha?', '+esc(conta.alcunha):''):`<div class="tiras" style="width:100%">${tira('feliz','Já me sinto um bocadinho melhor'+nome+'! Continua.','')}<div>${taca(S.cup,'Taça de '+mission().sala)}</div></div>`)
       +(S.novas.length?`<h3>Medalhas novas</h3><div class="tacas" style="width:100%">${S.novas.map(medalha).join('')}</div>`:'');
     }else if(z)meio=`<div class="tiras" style="width:100%"><div class="tira"><div class="balao">RRRAU! Tenho tanta fome que até comia Os Lusíadas! Lê as explicações e volta a tentar.</div>${retratoCamoes('medo',4)}</div></div>`;
@@ -553,6 +585,7 @@ function render(){
      <div class="big">${S.score}</div><p>pontos · ${S.right} cadeados abertos ${S.score>S.antigo?'· novo recorde nesta sala!':'· o teu recorde aqui: '+S.antigo}</p>
      <div class="card" style="width:100%"><h3>Quadro de pontos</h3>${quadroPontos()}<button class="ver" data-a="ranking">🥇 Ver o ranking</button></div>
      ${S.erradas.length?`<div class="card falhas"><h3>Para rever</h3>${S.erradas.map(p=>`<div>${p.q?fmt(p.q)+'<br>':''}${p.m?`<b>${fmt(p.m)}</b><br>`:''}${p.o?'<b>Certo: '+fmt(p.o[0])+'</b><br>':''}${fmt(p.e)}</div>`).join('')}</div>`:''}
+     ${lendaDe()&&S.fugiu&&ult?'<button class="go" data-a="lendas">🏰 Abriu-se a Sala dos Cavaleiros</button>':''}
      ${S.fugiu&&!ult?`<button class="go" data-a="start" data-m="${S.m}" data-k="${S.k+1}">Próxima sala</button>`:''}
      <button class="${S.fugiu?'pill':'go'}" data-a="start" data-m="${S.m}" data-k="${S.k}">${S.fugiu?'Repetir esta sala':c?'💉 Dar o soro e recomeçar':'Tentar outra vez'}</button></div>`;
   }
@@ -562,6 +595,7 @@ function render(){
   document.body.classList.toggle('jogar',S.view==='conc'&&S.fase!=='montar');
   /* no telemóvel, a explicação aparece por baixo das respostas: leva o ecrã até lá */
   const fb=app.querySelector('.fb');if(fb&&(innerWidth<=600||innerHeight<500))fb.scrollIntoView({block:'nearest'});
+  if(S.view==='conc'&&S.jogo==='salto'&&S.fase==='montar')desenharEscolhas();
   if(S.view==='intro')abrirAula(document.getElementById('aula'),mission().licoes,0);
   if(S.view==='end'&&ehCamoes()&&S.fugiu&&S.k===MATERIAS[S.m].missoes.length-1&&!S.recitou){S.recitou=true;recitar()}
 }
@@ -572,11 +606,13 @@ document.addEventListener('click',e=>{
   const d=b.dataset, a=d.a;
   if(!a)return; /* botões de formulário */
   if(a==='separador'){S.alc=document.getElementById('alc').value;S.criar=!!d.v;S.erro='';return render()}
-  if(a==='ano'){S.alc=document.getElementById('alc').value;S.ano=+d.v;S.erro='';return render()}
+  if(a==='portal'){if(conta&&conta.convidado){conta.ano=+d.v;escrever(SESSAO,conta);S={view:'home'}}else S={view:'home',ano:+d.v};render();return scrollTo(0,0)}
+  if(a==='lendas'){S={view:'lendas'};render();return scrollTo(0,0)}
+  if(a==='voltar'){S={view:'home'};return render()}
   if(a==='cx'){fecharAula();return concurso(d)}
   if(a==='poema')return recitar();
   if(a==='ouvir')return dizer(`voz/${S.qs[S.i].p.som}.mp3`,()=>{});
-  if(a==='convidado'){conta={convidado:true};escrever(SESSAO,conta);S={view:'home'};return render()}
+  if(a==='convidado'){conta={convidado:true,ano:S.ano};escrever(SESSAO,conta);S={view:'home'};return render()}
   if(a==='tema'){A.i=+d.n;A.auto=true;return quadro(0)}
   if(a==='antes'||a==='depois'){A.auto=false;return quadro(A.j+(a==='antes'?-1:1))}
   if(a==='repetir'){A.auto=true;return quadro(0)}
@@ -621,7 +657,6 @@ app.addEventListener('submit',async e=>{
   e.preventDefault();
   const val=id=>(document.getElementById(id)||{}).value||'', botao=e.target.querySelector('.go');
   const v=S; v.alc=val('alc').trim(); botao.disabled=true;
-  if(v.criar&&!v.ano){v.erro='Escolhe o ano em que andas.';return render()}
   try{
     const r=await rpc(v.criar?'criar_conta':'entrar',{p_alcunha:v.alc,p_pin:val('pin'),...(v.criar?{p_convite:val('conv'),p_ano:v.ano}:{})});
     if(!r.erro)return entrou(r);

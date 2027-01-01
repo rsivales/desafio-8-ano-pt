@@ -1,9 +1,10 @@
-# Desafio 8.º Ano PT
+# Desafio das Salas
 
 Jogos de fuga para estudar.
 
 3.º ano:
 
+- Matemática, com o Pedro Nunes no gelo (`mat3.js`, `nunes.js`). Contas geradas de novo a cada abertura
 - Português, com o Camões zombie (`portugues.js`, `camoes.js`)
 
 8.º ano:
@@ -11,7 +12,7 @@ Jogos de fuga para estudar.
 - Matemática, com o Einstein (`materias.js`)
 - Físico-Química, com a Madame Curie (`quimica.js`, `curie.js`)
 
-Cada conta tem um ano escolar e só vê as matérias e o ranking desse ano. As contas, o progresso e o ranking usam Supabase (`conta.js`). Entra-se com alcunha e PIN; criar conta pede um código de convite.
+Na entrada escolhe-se o ano. Cada conta tem um ano escolar e só vê as matérias e o ranking desse ano. As contas, o progresso e o ranking usam Supabase (`conta.js`). Entra-se com alcunha e PIN; criar conta pede um código de convite.
 
 As narrações são ficheiros em `voz/`, em português europeu. Não se usa a voz do aparelho.
 
@@ -20,6 +21,10 @@ No Português, as vidas de cada sala estão no campo `vidas` em `portugues.js` (
 ## Outros jogos
 
 - Sobe ao Milhão, O Grande Trunfo e Quem Falha, Faz! (`concursos.js`)
-- Cookie e o Castelo, de plataformas (`plataforma.js`)
+- O Resgate no Castelo, de plataformas em 10 níveis (`plataforma.js`, `sprites.js`). O progresso fica guardado por ano
 
 Usam as perguntas das salas e não contam para o ranking. As que precisam do texto da sala estão em `COM_TEXTO`.
+
+## Sala dos Cavaleiros
+
+Ganhar todas as salas de todas as matérias do ano abre a Sala dos Cavaleiros (`lendas.js`) e o Patamar Lendário do jogo do castelo.

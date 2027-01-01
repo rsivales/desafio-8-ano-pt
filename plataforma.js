@@ -1,155 +1,356 @@
-/* Cookie e o Castelo: jogo de plataformas original. Os blocos ? fazem perguntas e cada resposta certa dá uma chave. */
-const NIVEIS = [
-  { nome: 'O jardim', ceu: '#8fd3ff', chao: '#4c9a3f', buracos: [[620, 690], [1420, 1500]], plataformas: [[360, 210, 110], [840, 200, 120], [1620, 205, 130]], blocos: [[400, 110], [1060, 170], [1840, 170]], bichos: [[900, 820, 1200], [1750, 1650, 2000]], fim: 2200 },
-  { nome: 'A floresta', ceu: '#b7a6f0', chao: '#2f6f5a', buracos: [[520, 600], [1000, 1095], [1700, 1790]], plataformas: [[270, 205, 100], [710, 215, 100], [860, 150, 90], [1240, 200, 120], [1900, 200, 100]], blocos: [[885, 60], [1450, 170], [2080, 170]], bichos: [[750, 660, 960], [1350, 1150, 1650], [2000, 1830, 2250]], fim: 2450 },
-  { nome: 'O castelo', ceu: '#3a2f63', chao: '#6b6b7d', buracos: [[450, 540], [860, 950], [1360, 1455], [1980, 2070]], plataformas: [[250, 205, 100], [640, 200, 110], [1100, 210, 100], [1230, 145, 90], [1660, 200, 120]], blocos: [[680, 100], [1255, 55], [2230, 170]], bichos: [[700, 570, 820], [1150, 980, 1320], [1700, 1500, 1930], [2250, 2100, 2400]], fim: 2600 }
-];
+/*
+  O Resgate no Castelo: plataformas em 10 níveis. Os blocos fazem perguntas e dão chaves, poderes e vidas.
+  Labirinto nos níveis 3, 6 e 9. Chefes nos níveis 4, 8 e 10 (5 respostas certas para os vencer).
+*/
+const NOMES = ['O jardim', 'A floresta', 'As grutas', 'A toca do ogre', 'O pântano', 'A aldeia assombrada', 'A fortaleza', 'A torre da bruxa', 'As catacumbas', 'O castelo das sombras'];
+const CEUS = ['#8fd3ff', '#b7e0a8', '#5a4a6a', '#f2c48b', '#8fb0a0', '#3a2f63', '#a9b8cc', '#4b2a6b', '#2b2430', '#1a1030'];
+const CHAOS = ['#4c9a3f', '#2f6f3a', '#8a7a6a', '#a8762f', '#4f6b3a', '#555a70', '#7d828f', '#5b3f7a', '#6a5a50', '#6b2f3f'];
+const MONSTROS = { borrao: [28, 24, 1], lagarta: [40, 18, 1], porco: [32, 30, 0], soldado: [26, 40, 2], bruxa: [36, 30, 1], vampiro: [24, 38, 1], ogre: [40, 50, 3], fantasma: [28, 30, 0], morcego: [26, 18, 1], robo: [28, 30, 2] };
+const ENTRA = [['borrao'], ['lagarta'], ['porco', 'morcego'], ['soldado'], ['fantasma'], ['bruxa'], ['vampiro'], ['ogre'], ['robo'], []];
+const PODERES = { fogo: ['🔥', 'Fogo', 'Carrega em ✨ para lançar fogo. Destrói fantasmas.'], gigante: ['🍄', 'Gigante', 'Ficas com o dobro do tamanho e aguentas uma pancada.'], gelo: ['❄️', 'Gelo', 'Carrega em ✨ para congelar os vilões.'], raio: ['⚡', 'Eletricidade', 'Carrega em ✨ para eletrificar tudo à tua volta.'], voar: ['🪽', 'Voar', 'Mantém o salto carregado para voar durante 20 segundos.'], escudo: ['🛡️', 'Escudo', 'Ninguém te toca durante 15 segundos.'], iman: ['🧲', 'Íman', 'As moedas vêm ter contigo até ao fim do nível.'] };
+const CHEFES = { 3: ['ogre', 'O Ogre Rei'], 7: ['bruxa', 'A Bruxa Suprema'], 9: ['sombra', 'O Senhor das Sombras'] };
+const LABIRINTOS = [2, 5, 8];
 const SOLO = 270, ALT = 320;
-/* no telemóvel ao alto a câmara fica mais perto, para a Cookie não ficar minúscula */
+/* no telemóvel ao alto a câmara fica mais perto; deitado, o chão é mais alto para os botões não taparem o herói */
 const LARG = () => innerWidth <= 600 && innerHeight > innerWidth ? 400 : 640;
-/* deitado, o chão é mais alto para os botões não taparem a Cookie */
 const ALTURA = () => innerHeight < 500 ? 380 : ALT;
 
-function cookie(c, x, y, lado, passo) {
-  c.save(); c.translate(x + 15, y); c.scale(lado, 1);
-  const pata = passo % 16 < 8 ? 3 : -3;
-  c.fillStyle = '#b57a3d'; c.fillRect(-12 + pata, 22, 6, 9); c.fillRect(5 - pata, 22, 6, 9);
-  c.fillStyle = '#5b5f73'; c.beginPath(); c.ellipse(-2, 18, 15, 9, 0, 0, 7); c.fill();
-  c.fillRect(-19, 6, 5, 12);
-  c.fillStyle = '#c98b49'; c.beginPath(); c.arc(9, 10, 10, 0, 7); c.fill();
-  c.beginPath(); c.moveTo(1, 5); c.lineTo(2, -7); c.lineTo(9, 1); c.moveTo(11, 1); c.lineTo(18, -6); c.lineTo(18, 7); c.fill();
-  c.fillStyle = '#1a1c3a'; c.beginPath(); c.arc(12, 8, 2, 0, 7); c.arc(18, 13, 2.5, 0, 7); c.fill();
-  c.fillStyle = '#e0303f'; c.beginPath(); c.moveTo(7, 0); c.lineTo(2, -4); c.lineTo(2, 4); c.moveTo(7, 0); c.lineTo(12, -4); c.lineTo(12, 4); c.fill();
-  c.restore();
-}
-function princesa(c, x, y) {
-  c.fillStyle = '#e75a9b'; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 18, y + 40); c.lineTo(x + 18, y + 40); c.fill();
-  c.fillStyle = '#f4c7a1'; c.beginPath(); c.arc(x, y - 6, 10, 0, 7); c.fill();
-  c.fillStyle = '#ffd23f'; c.beginPath(); c.moveTo(x - 10, y - 13); c.lineTo(x - 10, y - 25); c.lineTo(x - 4, y - 18); c.lineTo(x, y - 27); c.lineTo(x + 4, y - 18); c.lineTo(x + 10, y - 25); c.lineTo(x + 10, y - 13); c.fill();
-  c.fillStyle = '#1a1c3a'; c.fillRect(x - 5, y - 8, 3, 3); c.fillRect(x + 2, y - 8, 3, 3);
-}
+const semente = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
 
 function criarNivel(n) {
-  const N = NIVEIS[n];
+  const R = semente(n * 7919 + 13), fim = 2300 + n * 220;
+  /* blocos primeiro: nunca ficam por cima de um buraco */
+  const blocos = [];
+  const bloco = (f, tipo, extra) => blocos.push({ x: Math.round(f * fim), y: 150, w: 32, h: 32, tipo, aberto: false, ...extra });
+  const pod = Object.keys(PODERES);
+  bloco(.14, 'poder', { poder: pod[(n * 2) % 7] }); bloco(.26, 'chave'); bloco(.40, 'vida'); bloco(.52, 'chave'); bloco(.64, 'poder', { poder: pod[(n * 2 + 1) % 7] }); bloco(.76, 'chave');
+  if (n === 2 || n === 6) bloco(.87, 'amuleto', { teto: n === 2 ? 7 : 10 });
+  const livre = (x, m) => blocos.every(b => Math.abs(b.x + 16 - x) > m);
+  const buracos = [], largura = Math.min(104, 62 + n * 5);
+  for (let i = 0; i < 300 && buracos.length < 2 + Math.floor(n * .7); i++) {
+    const a = Math.round(420 + R() * (fim - 750));
+    if (livre(a + largura / 2, largura / 2 + 70) && buracos.every(([p]) => Math.abs(p - a) > 260)) buracos.push([a, a + largura]);
+  }
+  buracos.sort((a, b) => a[0] - b[0]);
+  const plataformas = [];
+  for (let i = 0; i < 200 && plataformas.length < 3 + Math.floor(n / 2); i++) {
+    const x = Math.round(280 + R() * (fim - 500));
+    if (livre(x + 50, 140) && plataformas.every(([p]) => Math.abs(p - x) > 190)) plataformas.push([x, 200, 100]);
+  }
   const chao = []; let x = 0;
-  for (const [a, b] of [...N.buracos, [N.fim + 400, N.fim + 400]]) { chao.push({ x, y: SOLO, w: a - x, h: 60 }); x = b }
-  const moedinhas = [...N.plataformas.map(([px, py, w]) => [px + w / 2, py - 20]), ...N.buracos.map(([a, b]) => [(a + b) / 2, SOLO - 80])];
-  return { N, n, solidos: [...chao, ...N.plataformas.map(([px, py, w]) => ({ x: px, y: py, w, h: 14, plat: true }))],
-    blocos: N.blocos.map(([bx, by]) => ({ x: bx, y: by, w: 32, h: 32, aberto: false })),
-    bichos: N.bichos.map(([bx, a, b]) => ({ x: bx, a, b, v: 1.2, vivo: true })),
-    moedas: moedinhas.map(([mx, my]) => ({ x: mx, y: my, ha: true })) };
+  for (const [a, b] of [...buracos, [fim + 700, fim + 700]]) { chao.push({ x, y: SOLO, w: a - x, h: 60 }); x = b }
+  /* vilões: só em pedaços de chão com espaço, longe da partida */
+  const tipos = ENTRA.slice(0, n + 1).flat(), novos = ENTRA[n], bichos = [];
+  for (let i = 0; i < 300 && bichos.length < 3 + n; i++) {
+    const tipo = bichos.length < novos.length * 2 && novos.length ? novos[bichos.length % novos.length] : tipos[Math.floor(R() * tipos.length)];
+    const bx = 420 + R() * (fim - 620), s = chao.find(c => bx > c.x && bx < c.x + c.w);
+    if (!s || bichos.some(m => Math.abs(m.x - bx) < 130)) continue;
+    const a = Math.max(s.x + 6, bx - 110, 360), b = Math.min(s.x + s.w - 44, bx + 110, fim - 90);
+    if (b - a < 60) continue;
+    const [w, h, vidas] = MONSTROS[tipo];
+    bichos.push({ tipo, x: Math.min(Math.max(bx, a), b), y: SOLO - h, w, h, a, b, golpes: vidas || 2, pisa: vidas, v: (tipo === 'ogre' ? .7 : 1 + n * .06), vivo: true, gelado: false, fase: R() * 7 });
+  }
+  const moedas = [];
+  const moeda = (mx, my) => moedas.push({ x: mx, y: my, ha: true });
+  plataformas.forEach(([px, py]) => [25, 50, 75].forEach(d => moeda(px + d, py - 20)));
+  buracos.forEach(([a, b]) => moeda((a + b) / 2, SOLO - 80));
+  for (let i = 0; i < 6 + n; i++) { const mx = 300 + R() * (fim - 450); if (chao.some(c => mx > c.x + 10 && mx < c.x + c.w - 60)) for (let k = 0; k < 3; k++) moeda(mx + k * 24, SOLO - 18) }
+  return { n, fim, solidos: [...chao, ...plataformas.map(([px, py, w]) => ({ x: px, y: py, w, h: 14, plat: true }))], blocos, bichos, moedas, buracos };
 }
 
+/* labirinto visto de cima: 13 por 11 casas, sempre com saída */
+function criarLabirinto(n) {
+  const R = semente(n * 131 + 7), C = 13, L = 11, g = Array.from({ length: L }, () => Array(C).fill(1));
+  const pilha = [[1, 1]]; g[1][1] = 0;
+  while (pilha.length) {
+    const [x, y] = pilha[pilha.length - 1];
+    const v = [[2, 0], [-2, 0], [0, 2], [0, -2]].map(([dx, dy]) => [x + dx, y + dy, dx, dy]).filter(([a, b]) => g[b]?.[a] === 1 && a > 0 && a < C - 1 && b > 0 && b < L - 1);
+    if (!v.length) { pilha.pop(); continue }
+    const [a, b, dx, dy] = v[Math.floor(R() * v.length)]; g[b - dy / 2][a - dx / 2] = 0; g[b][a] = 0; pilha.push([a, b]);
+  }
+  const becos = [];
+  for (let y = 1; y < L - 1; y++) for (let x = 1; x < C - 1; x++) if (!g[y][x] && (x + y > 3) && !(x === C - 2 && y === L - 2) && [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => !g[y + dy][x + dx]).length === 1) becos.push({ x, y, ha: true });
+  return { g, C, L, moedas: becos, fantasmas: LABIRINTOS.indexOf(n) ? Array.from({ length: LABIRINTOS.indexOf(n) }, (_, i) => ({ x: i ? 1 : 11, y: i ? 9 : 1, ax: i ? 1 : 11, ay: i ? 9 : 1, t: 0 })) : [] };
+}
+
+/* música: uma diferente em cada nível, outra no labirinto e outra nos chefes */
+const ESCALAS = [[0, 2, 4, 5, 7, 9, 11], [0, 2, 3, 5, 7, 9, 10], [0, 2, 3, 5, 7, 8, 11], [0, 2, 4, 7, 9, 12, 14], [0, 2, 4, 5, 7, 9, 10], [0, 1, 4, 5, 7, 8, 10]];
+const temas = {};
+function compor(k) {
+  if (temas[k]) return temas[k];
+  const R = semente(k * 977 + 5), esc = ESCALAS[k % ESCALAS.length], base = 66 + (k * 5) % 10;
+  const nota = g => base + esc[((g % esc.length) + esc.length) % esc.length] + 12 * Math.floor(g / esc.length);
+  const frase = () => { let g = Math.floor(R() * 5); return Array.from({ length: 8 }, (_, i) => { g = Math.max(0, Math.min(11, g + Math.floor(R() * 5) - 2)); return i && R() < (k === 11 ? .45 : .2) ? 0 : nota(g) }) };
+  const a = frase(), b = frase(), fecho = [...b.slice(0, 5), base + 12, 0, 0];
+  const graus = [0, 3, 4, 0];
+  return temas[k] = { m: [...a, ...b, ...a, ...fecho], b: [0, 1, 2, 3].flatMap(i => { const r = base - 24 + esc[graus[i] % esc.length]; return [r, r + 7, r, r + 7] }),
+    r: k === 10 ? .105 : k === 11 ? .19 : .17 - (k % 5) * .008 };
+}
+let temaAtual = 0;
+const temaSalto = () => compor(temaAtual);
+
 function montarSalto(el, jogo) {
-  el.innerHTML = `<div class="salto"><div class="bar hud"></div><div class="tela"><canvas width="${LARG()}" height="${ALTURA()}" aria-label="Jogo de plataformas: a Cookie vai salvar a princesa"></canvas><div class="popup" hidden></div></div>
-    <div class="comandos"><div><button data-k="e" aria-label="Andar para a esquerda">◀</button><button data-k="d" aria-label="Andar para a direita">▶</button></div><button data-k="s" aria-label="Saltar">▲ Saltar</button></div>
-    <p class="dica">No computador: setas para andar e espaço para saltar.</p></div>`;
+  const ano = conta.ano || 3, CHAVE = 'aventura' + ano, guardado = jogo.continuar && save[CHAVE];
   const W = LARG(), H = ALTURA();
+  el.innerHTML = `<div class="salto"><div class="bar hud"></div><div class="tela"><canvas width="${W}" height="${H}" aria-label="Jogo de plataformas"></canvas><div class="popup" hidden></div></div>
+    <div class="comandos"><div><button data-k="e" aria-label="Andar para a esquerda">◀</button><button data-k="d" aria-label="Andar para a direita">▶</button></div><div><button data-k="p" class="poder" aria-label="Usar o poder" hidden>✨</button><button data-k="b" class="baixo" aria-label="Descer" hidden>▼</button><button data-k="s" class="saltar" aria-label="Saltar">▲ <span>Saltar</span></button></div></div>
+    <p class="dica">No computador: setas para andar, espaço para saltar e X para usar o poder.</p></div>`;
   const canvas = el.querySelector('canvas'), c = canvas.getContext('2d'), hud = el.querySelector('.hud'), popup = el.querySelector('.popup');
-  const teclas = {};
-  let L, p, vidas, chaves, pausa = false, cam = 0, passo = 0, antes = null, sobra = 0, monte = [];
-  let pontos = 0;
-  const pergunta_ = () => { if (!monte.length) monte = shuffle(banco(indicesDe(jogo.escolha)).map(x => x.p)); return monte.pop() };
-  const placar = () => { hud.innerHTML = `<b>Nível ${L.n + 1}: ${L.N.nome}</b><b>${'❤'.repeat(vidas)}${'♡'.repeat(3 - vidas)}</b><b>🔑 ${chaves}/3</b><b>${pontos} moedas</b>` };
+  const botaoP = el.querySelector('.poder'), botaoB = el.querySelector('.baixo'), rotuloS = el.querySelector('.saltar span');
+  const quem = jogo.heroi, quemSalvar = jogo.alvo, lendario = !!jogo.lendario, vezes = lendario ? 2 : 1;
+  const teclas = {}, banca = banco(indicesDe(jogo.escolha)), usadas = new Set();
+  let n = 0, L, p, lab = null, vidas = 3, teto = 5, chaves = 0, pontos = 0, aoEntrar = 0, ajudas = 3;
+  let pausa = false, cam = 0, t = 0, antes = null, sobra = 0, tiros = [], clarao = 0;
+
+  const pergunta_ = dificil => {
+    let l = banca.filter(x => (x.nivel >= .6) === dificil && !usadas.has(x.p));
+    if (!l.length) l = banca.filter(x => !usadas.has(x.p));
+    if (!l.length) { usadas.clear(); l = banca }
+    const x = shuffle(l)[0].p; usadas.add(x); return x;
+  };
+  const temAtaque = () => p && ['fogo', 'gelo', 'raio'].includes(p.poder);
+  function placar() {
+    hud.innerHTML = `<b>${n + 1}. ${NOMES[n]}</b><b class="vidas">❤ ${vidas}/${teto}</b><b>${lab ? 'Labirinto' : `🔑 ${chaves}/3`}</b><b>${p && p.poder ? PODERES[p.poder][0] + (p.tempo ? ' ' + Math.ceil(p.tempo / 60) + 's' : '') + ' ' : ''}⭐ ${pontos}</b>`;
+    botaoP.hidden = !!lab || !temAtaque(); botaoB.hidden = !lab; rotuloS.textContent = lab ? '' : 'Saltar';
+  }
   const largar = () => { for (const k in teclas) teclas[k] = false };
-  const repor = x => { p = { x, y: SOLO - 31, vx: 0, vy: 0, w: 30, h: 31, no: true, lado: 1, imune: 90, seguro: x } };
-  function nivel(n) { L = criarNivel(n); vidas = 3; chaves = 0; repor(40); cam = 0; pausa = false; popup.hidden = true; placar() }
+  const corpo = x => ({ x, y: SOLO - 31, vx: 0, vy: 0, w: 30, h: 31, no: true, lado: 1, imune: 90, seguro: x, poder: null, tempo: 0, espera: 0 });
+  function tamanho(grande) { const h = grande ? 56 : 31, w = grande ? 46 : 30; p.y += p.h - h; p.h = h; p.w = w }
+  function perderPoder() { if (p.poder === 'gigante') tamanho(false); p.poder = null; p.tempo = 0; placar() }
+  function nivel(k) {
+    n = k; L = criarNivel(k); lab = null; chaves = 0; ajudas = 3; p = corpo(40); tiros = []; cam = 0; aoEntrar = pontos; temaAtual = k; placar();
+  }
   function janela(html, botoes) {
     pausa = true; largar(); popup.hidden = false;
     popup.innerHTML = `<div class="card center">${html}</div>`;
-    popup.querySelectorAll('[data-sq]').forEach((b, i) => b.onclick = () => botoes[i]());
+    const ch = popup.querySelector('.chefe'), mg = popup.querySelector('.feiticeiro canvas');
+    if (ch) chefe(ch.getContext('2d'), CHEFES[n][0], 200, 130);
+    if (mg) mago(mg.getContext('2d'));
+    popup.querySelectorAll('[data-sq]').forEach((b, i) => b.onclick = () => botoes[i] && botoes[i]());
+    popup.scrollTop = 0;
   }
   const fechar = () => { popup.hidden = true; popup.innerHTML = ''; pausa = false; antes = null };
-  function perder(motivo) {
+  const grava = (k = n) => { save[CHAVE] = { nivel: k, vidas, teto, pontos, heroi: quem, alvo: quemSalvar, escolha: jogo.escolha, lendario }; persist() };
+
+  function fimDeVidas() {
+    janela(`<h3>Acabaram as vidas</h3><p>${ALVOS[quemSalvar][1]} continua à espera. Recomeças o nível ${n + 1} com 3 vidas.</p><button class="go" data-sq>Tentar outra vez</button>`,
+      [() => { vidas = 3; pontos = aoEntrar; temaAtual = n; nivel(n); grava(); fechar() }]);
+  }
+  /* devolve true se o jogo acabou; um poder serve de escudo a uma pancada */
+  function perder(queda) {
+    if (!queda && p && p.poder && p.poder !== 'iman') { perderPoder(); p.imune = 90; beep([300, 200]); return false }
     vidas--; placar(); beep([220, 165]);
     if (vidas > 0) return false;
-    janela(`<h3>${motivo}</h3><p>A Cookie ficou sem vidas. A princesa continua à espera!</p><button class="go" data-sq>Repetir o nível</button>`, [() => { nivel(L.n); fechar() }]);
-    return true;
+    fimDeVidas(); return true;
   }
-  function perguntar(bloco) {
-    const prep_ = prep(pergunta_()), q = prep_.p;
-    janela(`<p><b>${fmt(textoP(q))}</b></p>${q.m ? `<div class="math">${fmt(q.m)}</div>` : ''}${q.som ? '<button class="ver" data-sq>🔊 Ouvir</button>' : ''}<div class="answers">${prep_.opts.map((o, i) => `<button class="ans" data-sq><span class="s" aria-hidden="true">${SHAPES[i]}</span><span>${fmt(o.t)}</span></button>`).join('')}</div>`,
-      [...(q.som ? [() => dizer(`voz/${q.som}.mp3`, () => {})] : []), ...prep_.opts.map(o => () => {
-        calar();
-        if (o.ok) { bloco.aberto = true; chaves++; pontos += 100; placar(); beep([523, 659, 784]) }
-        else if (perder('Resposta errada!')) return;
-        janela(`<h3>${o.ok ? 'Certo! Ganhaste uma chave 🔑' : 'Errado! Perdeste uma vida.'}</h3><p>${o.ok ? '' : 'Certo: ' + fmt(prep_.opts.find(x => x.ok).t) + '<br>'}${fmt(q.e)}</p><button class="go" data-sq>Continuar</button>`, [fechar]);
-      })]);
+
+  /* pergunta: feito(certa) diz o que acontece a seguir */
+  function perguntar(titulo, dificil, feito, cabeca = '') {
+    dificil = dificil || lendario;
+    const valor = (dificil ? 200 : 100) * vezes;
+    const prep_ = prep(pergunta_(dificil)), q = prep_.p, fora = new Set();
+    let dica = '';
+    const certaTxt = prep_.opts.find(x => x.ok).t;
+    const desenhar_ = () => {
+      janela(`${cabeca}<p><b>${titulo}</b>${dificil ? ' <span class="aviso">Pergunta difícil: vale o dobro</span>' : ''}</p>
+        ${dica}<p class="enunciado"><b>${fmt(textoP(q))}</b></p>${q.m ? `<div class="math">${fmt(q.m)}</div>` : ''}${q.som ? '<button class="ver" data-sq>🔊 Ouvir</button>' : ''}
+        <div class="answers">${prep_.opts.map((o, i) => `<button class="ans" data-sq ${fora.has(i) ? 'disabled' : ''}><span class="s" aria-hidden="true">${SHAPES[i]}</span><span>${fora.has(i) ? '' : fmt(o.t)}</span></button>`).join('')}</div>
+        ${dificil && !dica ? `<button class="ver mago" data-sq ${ajudas ? '' : 'disabled'}>🧙 Chamar o Velho Mago (${ajudas})</button>` : ''}`,
+        [...(q.som ? [() => dizer(`voz/${q.som}.mp3`, () => {})] : []), ...prep_.opts.map((o, i) => () => { if (!fora.has(i)) responder(o.ok) }),
+          () => { if (!ajudas) return; ajudas--; const erradas = shuffle(prep_.opts.map((o, i) => i).filter(i => !prep_.opts[i].ok));
+            erradas.slice(0, Math.min(2, erradas.length - 1)).forEach(i => fora.add(i)); /* fica sempre pelo menos uma errada */
+            dica = `<div class="feiticeiro"><canvas width="128" height="122"></canvas><p>${fmt(q.d || 'Lê a pergunta outra vez, devagar, e pensa no que já sabes.')} <br><small>${fora.size ? `Tirei ${fora.size > 1 ? 'duas respostas erradas' : 'uma resposta errada'}. ` : ''}Podes pedir ajuda a quem está contigo.</small></p></div>`;
+            beep([880, 1047, 1319]); desenhar_() }]);
+    };
+    function responder(ok) {
+      calar();
+      if (ok) { pontos += valor; beep([523, 659, 784]) }
+      const acabou = !ok && (vidas--, beep([220, 165]), vidas <= 0);
+      placar();
+      janela(`${cabeca}<h3>${ok ? `Certo! +${valor}` : 'Errado! Perdeste uma vida.'}</h3><p>${ok ? '' : 'Certo: ' + fmt(certaTxt) + '<br>'}${fmt(q.e)}</p><button class="go" data-sq>Continuar</button>`,
+        [() => { if (acabou) return fimDeVidas(); fechar(); feito(ok) }]);
+    }
+    desenhar_();
+  }
+
+  const ganharVida = () => { if (vidas < teto) { vidas++; return 'Ganhaste uma vida ❤' } pontos += 200; return 'Já tens as vidas todas: +200 pontos.' };
+  function baterNoBloco(b) {
+    const titulo = { chave: '🔑 Bloco da chave', poder: '★ Bloco de poder', vida: '❤ Bloco da vida', amuleto: '✦ Amuleto das vidas' }[b.tipo];
+    perguntar(titulo, b.tipo === 'amuleto' || n >= 5, ok => {
+      if (!ok) return;
+      b.aberto = true;
+      let msg;
+      if (b.tipo === 'chave') { chaves++; msg = '<h3>Uma chave 🔑</h3>' }
+      else if (b.tipo === 'vida') msg = `<h3>${ganharVida()}</h3>`;
+      else if (b.tipo === 'amuleto') { teto = Math.max(teto, b.teto); ganharVida(); msg = `<h3>Amuleto! Agora podes juntar até ${teto} vidas.</h3>` }
+      else {
+        if (p.poder === 'gigante') tamanho(false);
+        p.poder = b.poder; p.tempo = { voar: 1200, escudo: 900 }[b.poder] || 0; if (b.poder === 'gigante') tamanho(true);
+        const [ic, nome, como] = PODERES[b.poder]; msg = `<div class="big">${ic}</div><h3>Poder: ${nome}</h3><p>${como}</p>`;
+      }
+      placar(); janela(`${msg}<button class="go" data-sq>Vamos</button>`, [fechar]);
+    });
+  }
+
+  function combate() {
+    const nome = CHEFES[n][1]; let falta = 5; temaAtual = 10;
+    const cab = () => `<canvas class="chefe" width="200" height="130"></canvas><p><b>${nome}</b> ${'🟥'.repeat(falta)}${'⬜'.repeat(5 - falta)}</p>`;
+    const ronda = () => perguntar(`Acerta para atacar. Faltam ${falta}.`, true, ok => { if (ok) falta--; if (falta) return ronda(); pontos += 500; placar(); vencer() }, cab());
+    janela(`${cab()}<h3>${nome} está no caminho!</h3><p>Só cai com 5 respostas certas. Cada erro custa uma vida.</p><button class="go" data-sq>Lutar</button>`, [ronda]);
+  }
+  const depoisDoCaminho = () => CHEFES[n] ? combate() : vencer();
+  function vencer() {
+    pontos += vidas * 50; const bonus = vidas * 50; beep([523, 659, 784, 1047]);
+    if (n < NOMES.length - 1) {
+      vidas = Math.min(teto, vidas + 1); grava(n + 1); placar();
+      return janela(`<h3>Nível ${n + 1} ganho!</h3><p>+${bonus} pelas vidas que sobraram, e levas mais uma: ${vidas}/${teto}.</p><button class="go" data-sq>Nível ${n + 2}</button>`, [() => { nivel(n + 1); fechar() }]);
+    }
+    const antigo = (save.rec || {}).salto || 0; save.rec = { ...save.rec, salto: Math.max(antigo, pontos) }; save[CHAVE] = null; persist();
+    temaAtual = 0;
+    janela(`<canvas class="resgate" width="200" height="110"></canvas><h3>Salvaste ${ALVOS[quemSalvar][0]}!</h3><p>${HEROIS[quem]} fez ${pontos} pontos${pontos > antigo ? ', um recorde novo' : ''}.</p><button class="go" data-sq>Jogar outra vez</button>`,
+      [() => concurso({ v: 'abrir', i: 'salto' })]);
+    const x = popup.querySelector('.resgate').getContext('2d'); heroi(x, quem, 20, 45, 60, 62, 1, 0); alvo(x, quemSalvar, 140, 105);
   }
   function chegou() {
-    if (chaves < 3) { p.x = L.N.fim - 70; p.vx = 0; return janela(`<h3>A porta está fechada</h3><p>Faltam ${3 - chaves} ${3 - chaves > 1 ? 'chaves' : 'chave'}. Volta atrás e salta contra os blocos <b>?</b> por baixo.</p><button class="go" data-sq>Voltar</button>`, [fechar]) }
-    pontos += vidas * 50; placar(); beep([523, 659, 784, 1047]);
-    if (L.n < NIVEIS.length - 1) return janela(`<h3>Nível ganho!</h3><p>${vidas} ${vidas > 1 ? 'vidas sobraram' : 'vida sobrou'}: +${vidas * 50} moedas.</p><button class="go" data-sq>Próximo nível</button>`, [() => { nivel(L.n + 1); fechar() }]);
-    const antigo = (save.rec || {}).salto || 0; save.rec = { ...save.rec, salto: Math.max(antigo, pontos) }; persist();
-    janela(`<div class="big">👑</div><h3>A princesa está salva!</h3><p>A Cookie fez ${pontos} moedas${pontos > antigo ? ', um recorde novo' : ''}.</p><button class="go" data-sq>Jogar outra vez</button>`, [() => { pontos = 0; nivel(0); fechar() }]);
+    if (chaves < 3) { p.x = L.fim - 80; p.vx = 0; return janela(`<h3>A porta está fechada</h3><p>Faltam ${3 - chaves} ${3 - chaves > 1 ? 'chaves' : 'chave'}. Volta atrás e salta contra os blocos <b>?</b> por baixo.</p><button class="go" data-sq>Voltar</button>`, [fechar]) }
+    if (!LABIRINTOS.includes(n)) return depoisDoCaminho();
+    janela('<h3>O labirinto</h3><p>Para sair daqui tens de atravessar o labirinto. Usa as quatro setas e chega à porta verde.</p><button class="go" data-sq>Entrar</button>', [() => { perderPoder(); lab = criarLabirinto(n); lab.x = lab.ax = 1; lab.y = lab.ay = 1; lab.t = 0; temaAtual = 11; placar(); fechar() }]);
   }
 
   const toca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  function atacar() {
+    if (p.espera || !temAtaque()) return;
+    if (p.poder === 'raio') {
+      p.espera = 80; clarao = 14; beep([1200, 900, 1500]);
+      for (const m of L.bichos) if (m.vivo && Math.abs(m.x + m.w / 2 - p.x - p.w / 2) < 230) ferir(m, 2);
+    } else { p.espera = 24; tiros.push({ x: p.x + p.w / 2, y: p.y + p.h / 2 - 5, w: 12, h: 12, v: p.lado * 7, tipo: p.poder, resta: 48 }); beep([p.poder === 'fogo' ? 700 : 1000]) }
+  }
+  function ferir(m, forca) { m.golpes -= forca; if (m.golpes <= 0) { m.vivo = false; pontos += 20 + m.h; placar() } }
+
+  function andarLabirinto() {
+    if (lab.t) { lab.t--; }
+    else {
+      const d = teclas.e ? [-1, 0] : teclas.d ? [1, 0] : teclas.s ? [0, -1] : teclas.b ? [0, 1] : null;
+      if (d && !lab.g[lab.y + d[1]][lab.x + d[0]]) { lab.ax = lab.x; lab.ay = lab.y; lab.x += d[0]; lab.y += d[1]; lab.t = 9 }
+      else { lab.ax = lab.x; lab.ay = lab.y }
+    }
+    for (const m of lab.moedas) if (m.ha && m.x === lab.x && m.y === lab.y) { m.ha = false; pontos += 30; placar(); beep([880]) }
+    for (const f of lab.fantasmas) {
+      if (f.t) f.t--; else {
+        const v = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => !lab.g[f.y + dy][f.x + dx]);
+        const semVoltar = v.filter(([dx, dy]) => f.x + dx !== f.ax || f.y + dy !== f.ay);
+        const [dx, dy] = (semVoltar.length ? semVoltar : v)[Math.floor(Math.random() * (semVoltar.length || v.length))];
+        f.ax = f.x; f.ay = f.y; f.x += dx; f.y += dy; f.t = 28;
+      }
+      if (f.x === lab.x && f.y === lab.y) { lab.x = lab.ax = 1; lab.y = lab.ay = 1; lab.t = 0; f.x = f.ax = 11; f.y = f.ay = 1; if (perder(true)) return }
+    }
+    if (lab.x === lab.C - 2 && lab.y === lab.L - 2 && !lab.t) { lab = null; temaAtual = n; pontos += 150; placar(); depoisDoCaminho() }
+  }
+
   function andar() {
-    passo++;
+    t++;
+    if (lab) return andarLabirinto();
     p.vx = (teclas.d ? 3.6 : 0) - (teclas.e ? 3.6 : 0); if (p.vx) p.lado = Math.sign(p.vx);
     if (teclas.s && p.no) { p.vy = -11; p.no = false; beep([440]) }
     p.vy = Math.min(p.vy + .55, 11);
+    if (p.poder === 'voar' && teclas.s && !p.no && p.vy > -3) p.vy = -3;
+    if (teclas.p) atacar();
+    if (p.espera) p.espera--;
+    if (p.tempo) { if (--p.tempo === 0) perderPoder(); else if (p.tempo % 60 === 0) placar() }
     p.x = Math.max(0, p.x + p.vx);
-    for (const s of [...L.solidos.filter(s => !s.plat), ...L.blocos]) if (toca(p, s)) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w;
+    for (const b of L.blocos) if (toca(p, b)) p.x = p.vx > 0 ? b.x - p.w : b.x + b.w;
     const pes = p.y + p.h; p.y += p.vy; p.no = false;
-    for (const s of L.solidos) if (toca(p, s) && p.vy >= 0 && pes <= s.y + 1) { p.y = s.y - p.h; p.vy = 0; p.no = true; if (!s.plat) p.seguro = Math.min(Math.max(p.x - p.lado * 40, s.x + 4), s.x + s.w - p.w - 4) }
+    if (p.y < 4) { p.y = 4; p.vy = 0 }
+    for (const s of L.solidos) {
+      if (toca(p, s) && p.vy >= 0 && pes <= s.y + 1) { p.y = s.y - p.h; p.vy = 0; p.no = true; if (!s.plat) p.seguro = Math.min(Math.max(p.x - p.lado * 40, s.x + 4), s.x + s.w - p.w - 4) }
+      else if (!s.plat && toca(p, s) && p.y + p.h > SOLO + 14) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w; /* parede do buraco */
+    }
     for (const b of L.blocos) if (toca(p, b)) {
-      if (p.vy < 0) { p.y = b.y + b.h; p.vy = 1; if (!b.aberto) return perguntar(b) }
+      if (p.vy < 0) { p.y = b.y + b.h; p.vy = 1; if (!b.aberto) return baterNoBloco(b) }
       else if (pes <= b.y + 1) { p.y = b.y - p.h; p.vy = 0; p.no = true }
     }
-    if (p.y > ALT + 40) { if (!perder('Caíste num buraco!')) repor(p.seguro); return }
+    if (p.y > H + 40) { if (!perder(true)) { p.x = p.seguro; p.y = SOLO - p.h; p.vy = 0; p.imune = 90 } return }
     if (p.imune) p.imune--;
-    for (const m of L.moedas) if (m.ha && Math.hypot(p.x + 15 - m.x, p.y + 15 - m.y) < 24) { m.ha = false; pontos += 10; placar(); beep([880]) }
-    for (const b of L.bichos) {
-      if (!b.vivo) continue;
-      b.x += b.v; if (b.x < b.a || b.x > b.b) b.v = -b.v;
-      if (!toca(p, { x: b.x, y: SOLO - 24, w: 28, h: 24 })) continue;
-      if (p.vy > 0 && pes <= SOLO - 12) { b.vivo = false; p.vy = -8; pontos += 20; placar(); beep([330, 660]) }
-      else if (!p.imune) { p.imune = 90; p.vy = -6; if (perder('Um borrão apanhou-te!')) return }
+    const iman = p.poder === 'iman';
+    for (const m of L.moedas) if (m.ha) {
+      const dx = p.x + p.w / 2 - m.x, dy = p.y + p.h / 2 - m.y, d = Math.hypot(dx, dy);
+      if (iman && d < 150) { m.x += dx / d * 6; m.y += dy / d * 6 }
+      if (d < 14 + p.w / 2) { m.ha = false; pontos += 10; placar(); beep([880]) }
     }
-    if (p.x + p.w > L.N.fim) chegou();
+    for (const b of tiros) {
+      b.x += b.v; b.resta--;
+      for (const m of L.bichos) if (m.vivo && b.resta > 0 && toca(b, m)) { b.resta = 0; if (b.tipo === 'gelo') { m.gelado = true; m.y = SOLO - m.h; pontos += 10; placar() } else ferir(m, 1) }
+    }
+    tiros = tiros.filter(b => b.resta > 0);
+    for (const m of L.bichos) {
+      if (!m.vivo || m.gelado) continue;
+      m.x += m.v * (lendario ? 1.6 : 1); if (m.x < m.a || m.x > m.b) { m.v = -m.v; m.x = Math.min(Math.max(m.x, m.a), m.b) }
+      if (m.tipo === 'lagarta') m.w = 40 + 30 * (1 + Math.sin(t / 22 + m.fase)) / 2;
+      if (m.tipo === 'bruxa') m.y = SOLO - 110 + Math.sin(t / 30 + m.fase) * 46;
+      if (m.tipo === 'morcego') m.y = SOLO - 78 + Math.sin(t / 18 + m.fase) * 40;
+      if (m.tipo === 'fantasma') m.y = SOLO - 44 + Math.sin(t / 40 + m.fase) * 12;
+      if (m.tipo === 'vampiro') m.y = SOLO - m.h - Math.max(0, Math.sin(t / 24 + m.fase)) * 44;
+      if (!toca(p, m)) continue;
+      if (p.poder === 'escudo') ferir(m, 9);
+      else if (m.pisa && p.vy > 0 && pes <= m.y + 14) { p.vy = -8; p.imune = Math.max(p.imune, 20); ferir(m, 1); beep([330, 660]) }
+      else if (!p.imune) { p.imune = 90; p.vy = -6; if (perder(false)) return }
+    }
+    if (p.x + p.w > L.fim) chegou();
   }
 
+  const ICONE = { chave: ['?', '#ffd23f'], poder: ['★', '#c79bff'], vida: ['♥', '#ff9db5'], amuleto: ['✦', '#6fe3d6'] };
+  function desenharLabirinto() {
+    const T = 28, ox = (W - lab.C * T) / 2, oy = (H - lab.L * T) / 2;
+    c.fillStyle = '#14101f'; c.fillRect(0, 0, W, H);
+    lab.g.forEach((l, y) => l.forEach((v, x) => { c.fillStyle = v ? CHAOS[n] : '#d8cfb8'; c.fillRect(ox + x * T, oy + y * T, T, T); if (v) { c.fillStyle = '#0003'; c.fillRect(ox + x * T, oy + y * T + T - 5, T, 5) } }));
+    c.fillStyle = '#2fae5a'; c.fillRect(ox + (lab.C - 2) * T + 3, oy + (lab.L - 2) * T + 2, T - 6, T - 4);
+    for (const m of lab.moedas) if (m.ha) bola(c, ox + m.x * T + T / 2, oy + m.y * T + T / 2, 6, '#e8a800');
+    const meio = (o, passos) => { const k = o.t / passos; return [ox + (o.x - (o.x - o.ax) * k) * T, oy + (o.y - (o.y - o.ay) * k) * T] };
+    const [hx, hy] = meio(lab, 9); heroi(c, quem, hx + 2, hy + 2, 24, 25, lab.x < lab.ax ? -1 : 1, lab.t ? t : 0);
+    for (const f of lab.fantasmas) { const [fx, fy] = meio(f, 28); vilao(c, { tipo: 'fantasma', x: fx + 3, y: fy + 1, w: 22, h: 22 }, t) }
+  }
   function desenhar() {
-    cam = Math.max(0, Math.min(p.x - W * .375, L.N.fim + 120 - W));
-    c.fillStyle = L.N.ceu; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#ffffff55';
-    for (let i = 0; i < 14; i++) { const x = i * 230 - cam * .4; c.beginPath(); c.arc(x, 60 + (i % 3) * 22, 18, 0, 7); c.arc(x + 22, 55 + (i % 3) * 22, 24, 0, 7); c.arc(x + 46, 62 + (i % 3) * 22, 16, 0, 7); c.fill() }
+    if (lab) return desenharLabirinto();
+    cam = Math.max(0, Math.min(p.x - W * .375, L.fim + 130 - W));
+    c.fillStyle = CEUS[n]; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#ffffff30';
+    for (let i = 0; i < 20; i++) { const x = i * 230 - cam * .4; c.beginPath(); c.arc(x, 60 + (i % 3) * 22, 18, 0, 7); c.arc(x + 22, 55 + (i % 3) * 22, 24, 0, 7); c.arc(x + 46, 62 + (i % 3) * 22, 16, 0, 7); c.fill() }
     c.save(); c.translate(-cam, 0);
-    for (const s of L.solidos) { c.fillStyle = s.plat ? '#a9713f' : '#7a4f2e'; c.fillRect(s.x, s.y, s.w, s.plat ? s.h : H); c.fillStyle = L.N.chao; c.fillRect(s.x, s.y, s.w, s.plat ? 5 : 12) }
+    for (const s of L.solidos) { c.fillStyle = s.plat ? '#a9713f' : '#6d4630'; c.fillRect(s.x, s.y, s.w, s.plat ? s.h : H); c.fillStyle = CHAOS[n]; c.fillRect(s.x, s.y, s.w, s.plat ? 5 : 12) }
     for (const b of L.blocos) {
-      c.fillStyle = b.aberto ? '#8a8a99' : '#ffd23f'; c.fillRect(b.x, b.y, 32, 32); c.strokeStyle = '#1a1c3a'; c.lineWidth = 3; c.strokeRect(b.x, b.y, 32, 32);
-      c.fillStyle = '#1a1c3a'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(b.aberto ? '✓' : '?', b.x + 16, b.y + 24);
+      const [ic, cor] = ICONE[b.tipo];
+      c.fillStyle = b.aberto ? '#8a8a99' : cor; c.fillRect(b.x, b.y, 32, 32); c.strokeStyle = '#1a1c3a'; c.lineWidth = 3; c.strokeRect(b.x, b.y, 32, 32);
+      c.fillStyle = '#1a1c3a'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(b.aberto ? '✓' : ic, b.x + 16, b.y + 24);
     }
     for (const m of L.moedas) if (m.ha) { c.fillStyle = '#ffd23f'; c.beginPath(); c.ellipse(m.x, m.y, 7, 9, 0, 0, 7); c.fill(); c.strokeStyle = '#a66a00'; c.lineWidth = 2; c.stroke() }
-    for (const b of L.bichos) if (b.vivo) { c.fillStyle = '#241a3d'; c.beginPath(); c.arc(b.x + 14, SOLO - 11, 14, 0, 7); c.fill(); c.fillRect(b.x, SOLO - 9, 28, 9); c.fillStyle = '#fff'; c.fillRect(b.x + 7, SOLO - 18, 5, 7); c.fillRect(b.x + 17, SOLO - 18, 5, 7) }
-    const f = L.N.fim;
-    if (L.n === NIVEIS.length - 1) {
-      c.fillStyle = '#9a9ab0'; c.fillRect(f, 110, 100, 160); for (let i = 0; i < 4; i++) c.fillRect(f + i * 28, 94, 16, 18);
-      c.fillStyle = '#1a1c3a'; c.fillRect(f + 25, 130, 50, 62); princesa(c, f + 50, 150);
-    }
-    c.fillStyle = chaves === 3 ? '#58e07a' : '#5b3a22'; c.fillRect(f, SOLO - 62, 38, 62); c.fillStyle = '#ffd23f'; c.fillRect(f + 28, SOLO - 32, 5, 5);
-    if (!(p.imune % 12 > 6)) cookie(c, p.x, p.y, p.lado, p.vx && p.no ? passo : 0);
+    for (const m of L.bichos) if (m.vivo) vilao(c, m, t);
+    for (const b of tiros) { bola(c, b.x + 6, b.y + 6, 8, b.tipo === 'fogo' ? '#ff7a1a' : '#9fe0ff'); bola(c, b.x + 6, b.y + 6, 4, b.tipo === 'fogo' ? '#ffd23f' : '#fff') }
+    const f = L.fim;
+    if (n === NOMES.length - 1) { c.fillStyle = '#6b6b80'; c.fillRect(f + 40, 130, 90, 140); for (let i = 0; i < 4; i++) c.fillRect(f + 40 + i * 25, 114, 15, 18); alvo(c, quemSalvar, f + 85, SOLO) }
+    c.fillStyle = chaves === 3 ? '#58e07a' : '#5b3a22'; c.fillRect(f, SOLO - 66, 38, 66); c.fillStyle = '#ffd23f'; c.fillRect(f + 28, SOLO - 34, 5, 5);
+    if (p.poder === 'escudo') { c.strokeStyle = '#7fe0ff'; c.lineWidth = 3; c.beginPath(); c.arc(p.x + p.w / 2, p.y + p.h / 2, p.h * .8, 0, 7); c.stroke() }
+    if (clarao) { clarao--; c.strokeStyle = '#fff36b'; c.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * .8 + t; let x = p.x + p.w / 2, y = p.y + p.h / 2; c.beginPath(); c.moveTo(x, y); for (let k = 1; k < 5; k++) c.lineTo(x + Math.cos(a) * k * 45 + (k % 2 ? 12 : -12), y + Math.sin(a) * k * 25); c.stroke() } }
+    if (!(p.imune % 12 > 6)) heroi(c, quem, p.x, p.y, p.w, p.h, p.lado, p.vx && p.no ? t : 0);
     c.restore();
   }
 
-  const vivo = () => canvas.isConnected;
-  function ciclo(t) {
-    if (!vivo()) { removeEventListener('keydown', tecla); removeEventListener('keyup', tecla); return }
-    sobra += antes == null ? 0 : Math.min(t - antes, 100); antes = t;
+  function ciclo(agora) {
+    if (!canvas.isConnected) { removeEventListener('keydown', tecla); removeEventListener('keyup', tecla); return }
+    sobra += antes == null ? 0 : Math.min(agora - antes, 100); antes = agora;
     while (sobra >= 1000 / 60) { sobra -= 1000 / 60; if (!pausa) andar() } /* a mesma velocidade em ecrãs de 60 ou 120 Hz */
     desenhar(); requestAnimationFrame(ciclo);
   }
-  const MAPA = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 's', ' ': 's' };
+  const MAPA = { ArrowLeft: 'e', ArrowRight: 'd', ArrowUp: 's', ' ': 's', ArrowDown: 'b', x: 'p', X: 'p' };
   function tecla(e) { const k = MAPA[e.key]; if (!k || pausa) return; e.preventDefault(); teclas[k] = e.type === 'keydown' }
   addEventListener('keydown', tecla); addEventListener('keyup', tecla);
   el.querySelectorAll('[data-k]').forEach(b => {
     const por = v => e => { e.preventDefault(); if (v) ligarAudio(); teclas[b.dataset.k] = v && !pausa };
     b.addEventListener('pointerdown', por(true));
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => b.addEventListener(n, por(false)));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(x => b.addEventListener(x, por(false)));
     b.addEventListener('contextmenu', e => e.preventDefault());
   });
-  nivel(0); requestAnimationFrame(ciclo);
+  if (guardado) { ({ vidas, teto, pontos } = guardado); nivel(guardado.nivel) } else nivel(0);
+  /*gancho*/
+  requestAnimationFrame(ciclo);
   if (innerHeight < 500) requestAnimationFrame(() => el.scrollIntoView());
 }
