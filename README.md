@@ -29,6 +29,10 @@ Usam as perguntas das salas e não contam para o ranking. As que precisam do tex
 
 Ganhar todas as salas de todas as matérias do ano abre a Sala dos Cavaleiros (`lendas.js`) e o Patamar Lendário do jogo do castelo.
 
+## O Resgate no Castelo (`plataforma.js`)
+
+10 níveis, cada um com história animada e chefe (5 respostas certas). Novidades por nível: patamares e camas elásticas (2), melaço (3), alçapões (4), bolas de fogo (5). Bandeiras são checkpoints; 25 moedas compram uma vida. Errar num bloco de poder, vida ou amuleto obriga a ver a explicação.
+
 ## Avaliação (`avaliacao.js`)
 
 Aparece à entrada de cada ano letivo (setembro) e abre as salas no fim. Volta a abrir depois de 10 salas diferentes ganhas (`CADA`). Mede Lógica, Números, Linguagem, Visão espacial, Memória e Atenção. Fica no registo da conta (`aval`). Não é um teste de QI validado.

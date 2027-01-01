@@ -68,7 +68,7 @@ function verConcurso() {
     return h + (g ? botao('continuar', `Continuar no nível ${g.nivel + 1} com ${HEROIS[g.heroi]} (❤ ${g.vidas})`) : '')
       + `<div class="card form"><b>Quem joga?</b>${escolhas('heroi', Object.fromEntries(Object.entries(HEROIS).filter(([k]) => k !== 'cavaleiro' || lendaDe())), S.heroi)}<b>Quem vais salvar?</b>${escolhas('alvo', ALVOS, S.alvo)}<b>Matéria das perguntas</b>${chips('materia', ops, S.escolha)}
       ${lendaDe() ? `<b>Patamar</b>${chips('lendario', [['0', 'Normal'], ['1', 'Lendário: só difíceis, pontos a dobrar']], S.lendario ? '1' : '0')}` : ''}
-      <p>Salta por baixo dos blocos para responder. <b>?</b> dá chaves (precisas de 3), <b>★</b> dá poderes, <b>♥</b> dá vidas e <b>✦</b> aumenta o limite de vidas. Errar num bloco <b>★</b>, <b>♥</b> ou <b>✦</b> não custa vidas. O Velho Mago ajuda 2 vezes por nível. Salta em cima dos vilões: os fracos desaparecem e os fortes adormecem.</p></div>
+      <p>Salta por baixo dos blocos para responder. <b>?</b> dá chaves (precisas de 3), <b>★</b> dá poderes, <b>♥</b> dá vidas e <b>✦</b> aumenta o limite de vidas. Errar num bloco <b>★</b>, <b>♥</b> ou <b>✦</b> não custa vidas, mas tens de ver a explicação antes de tentar outra vez. As bandeiras guardam o caminho, 25 moedas compram uma vida e no fim de cada nível há um chefe. O Velho Mago ajuda 2 vezes por nível. Salta em cima dos vilões: os fracos desaparecem e os fortes adormecem.</p></div>
       ${botao('comecar', g ? 'Começar de novo no nível 1' : 'Começar', '', g ? 'pill' : 'go')}`;
   }
   if (S.fase === 'montar') {

@@ -90,6 +90,12 @@ function chefe(c, qual, w, h) {
   c.clearRect(0, 0, w, h);
   if (qual === 'ogre') vilao(c, { tipo: 'ogre', x: w / 2 - 44, y: 10, w: 88, h: 110 }, 0), poli(c, '#ffd23f', w / 2 - 22, 18, w / 2 - 18, -2, w / 2 - 6, 12, w / 2, -4, w / 2 + 6, 12, w / 2 + 18, -2, w / 2 + 22, 18);
   else if (qual === 'bruxa') { c.save(); c.translate(w / 2, 62); c.scale(3, 3); vilao(c, { tipo: 'bruxa', x: -18, y: -8, w: 36, h: 30 }, 0); c.restore() }
+  else if (qual !== 'sombra') { /* um vilão normal, em tamanho gigante, com coroa */
+    const [mw, mh] = { borrao: [28, 24], lagarta: [55, 18], porco: [32, 30], soldado: [26, 40], fantasma: [28, 30], vampiro: [24, 38], robo: [28, 30] }[qual];
+    const k = Math.min((w - 60) / mw, (h - 34) / mh);
+    c.save(); c.translate(w / 2, h - 12); c.scale(k, k); vilao(c, { tipo: qual, x: -mw / 2, y: -mh, w: mw, h: mh, v: -1 }, 0); c.restore();
+    poli(c, '#ffd23f', w / 2 - 18, 20, w / 2 - 15, 2, w / 2 - 6, 12, w / 2, 0, w / 2 + 6, 12, w / 2 + 15, 2, w / 2 + 18, 20);
+  }
   else { bola(c, w / 2, 70, 48, '#1a1030'); poli(c, '#1a1030', w / 2 - 44, 50, w / 2 - 56, 0, w / 2 - 14, 30); poli(c, '#1a1030', w / 2 + 44, 50, w / 2 + 56, 0, w / 2 + 14, 30); caixa(c, w / 2 - 40, 80, 80, 40, '#1a1030'); poli(c, '#ff3b3b', w / 2 - 28, 56, w / 2 - 8, 68, w / 2 - 26, 70); poli(c, '#ff3b3b', w / 2 + 28, 56, w / 2 + 8, 68, w / 2 + 26, 70); for (let i = -3; i < 3; i++) poli(c, '#fff', w / 2 + i * 10, 88, w / 2 + i * 10 + 5, 99, w / 2 + i * 10 + 10, 88) }
 }
 /* o velho mago das dicas */
