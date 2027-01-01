@@ -5,7 +5,7 @@
 */
 MATERIAS.push({
   id: "fq", nome: "Físico-Química", curto: "Química", personagem: "curie",
-  info: "Reações químicas · 8.º ano · páginas 9 a 70",
+  info: "Reações químicas · 8.º ano · páginas 9 a 125",
   missoes: [
   {
     id: "fq-corpusculos", sala: "A Torre do Nevoeiro", nome: "Corpúsculos e estados físicos", desc: "Agitação, estados e mudanças de estado",
@@ -127,7 +127,9 @@ MATERIAS.push({
         ["*Ca^{2+}", "Dois mais: perdeu dois eletrões. É o ião cálcio."],
         ["*O^{2−}", "Dois menos: ganhou dois eletrões. É o ião óxido."],
         ["Cl^{−} F^{−} S^{2−}", "Os iões negativos de um só átomo acabam em eto: cloreto, fluoreto e sulfureto. A exceção é o óxido."],
-        ["NH_{4}^{+} SO_{4}^{2−}", "Também há iões feitos de vários átomos, como o amónio e o sulfato."]]]
+        ["NH_{4}^{+} SO_{4}^{2−}", "Também há iões feitos de vários átomos, como o amónio e o sulfato."],
+        ["NO_{3}^{−} CO_{3}^{2−} OH^{−}", "Muitos aniões com vários átomos acabam em ato ou ito: nitrato, carbonato, nitrito. O OH^{−} é o hidróxido."],
+        ["Fe^{2+} · Fe^{3+}", "Quando um elemento tem várias cargas, o nome leva numeração romana: ferro (II) e ferro (III)."]]]
     ],
     ajuda: [],
     perguntas: [
@@ -141,7 +143,10 @@ MATERIAS.push({
       {q:"O ião Al^{3+}…", o:["tem mais protões do que eletrões","é um anião","tem eletrões a mais","é triatómico"], e:"Carga positiva: faltam-lhe três eletrões."},
       {q:"Um átomo de cobre tem 29 eletrões. Quantos tem o ião Cu^{2+}?", o:["27","31","29","2"], e:"29 − 2 = 27."},
       {q:"Um átomo de flúor tem 9 eletrões. Quantos tem o ião F^{−}?", o:["10","8","9","1"], e:"Ganhou um: 9 + 1 = 10."},
-      {q:"Porque é que a água com sal conduz a corrente?", o:["Tem iões que se movem","Tem moléculas neutras","Não tem partículas","Fica mais quente"], e:"Só há corrente com cargas livres para se mexerem."}
+      {q:"Porque é que a água com sal conduz a corrente?", o:["Tem iões que se movem","Tem moléculas neutras","Não tem partículas","Fica mais quente"], e:"Só há corrente com cargas livres para se mexerem."},
+      {q:"Como se chama o ião Fe^{2+}?", o:["Ião ferro (II)","Ião ferro (III)","Ião ferreto","Ião ferrato"], e:"O número romano indica a carga."},
+      {q:"Como se chama o ião NO_{3}^{−}?", o:["Ião nitrato","Ião nitrito","Ião amónio","Ião nitreto"], e:"NO_{2}^{−} é o nitrito."},
+      {q:"Qual é o ião hidróxido?", o:["OH^{−}","H^{+}","O^{2−}","HCO_{3}^{−}"], e:"Um oxigénio e um hidrogénio, carga 1−."}
     ]
   },
   {
@@ -183,7 +188,11 @@ MATERIAS.push({
       ["", "Lei de Lavoisier", [
         ["12@a g +@m 32@b g", "Doze gramas de carbono e trinta e dois gramas de oxigénio."],
         ["12@a g +@m 32@b g =@i *44 g", "Formam quarenta e quatro gramas de dióxido de carbono."],
-        ["reagentes *= produtos", "Lei de Lavoisier: num sistema fechado, a massa total não muda."]]]
+        ["reagentes *= produtos", "Lei de Lavoisier: num sistema fechado, a massa total não muda."]]],
+      ["", "Como se dá por uma reação", [
+        ["gás · sólido · *cor", "Pode formar-se um gás ou um sólido, mudar a cor ou o cheiro."],
+        ["calor · *chama", "Pode libertar-se ou gastar-se energia."],
+        ["*choques eficazes", "Só alguns choques entre corpúsculos partem ligações e formam outras."]]]
     ],
     ajuda: [],
     perguntas: [
@@ -196,7 +205,9 @@ MATERIAS.push({
       {q:"Formaram-se 2 g de di-hidrogénio e 93 g de cloreto de magnésio. Que massa de reagentes se gastou?", o:["95 g","91 g","93 g","186 g"], e:"Massa dos reagentes = massa dos produtos: 2 + 93."},
       {q:"Gastaram-se 19 g de reagentes e saíram 0,4 g de um gás e um sal. Que massa de sal se formou?", o:["18,6 g","19,4 g","19 g","15 g"], e:"19 − 0,4 = 18,6 g."},
       {q:"Durante uma reação, a massa dos reagentes…", o:["diminui","aumenta","não muda","duplica"], e:"Os reagentes gastam-se. A massa TOTAL é que se mantém."},
-      {q:"Para verificar a lei de Lavoisier quando há gases, o recipiente tem de estar…", o:["fechado","aberto","vazio","no frigorífico"], e:"Senão o gás foge e a balança engana."}
+      {q:"Para verificar a lei de Lavoisier quando há gases, o recipiente tem de estar…", o:["fechado","aberto","vazio","no frigorífico"], e:"Senão o gás foge e a balança engana."},
+      {q:"Um choque entre corpúsculos que dá origem a produtos chama-se…", o:["choque eficaz","choque elástico","fusão","dissolução"], e:"Nem todos os choques resultam."},
+      {q:"Numa equação química, (aq) quer dizer…", o:["dissolvido em água","gasoso","sólido","líquido puro"], e:"(s), (l), (g) e (aq)."}
     ]
   },
   {
@@ -228,8 +239,8 @@ MATERIAS.push({
     ]
   },
   {
-    id: "fq-combustao", sala: "A Fornalha", nome: "Combustões e poluição", desc: "A última porta da masmorra",
-    historia: [["ola", "A última porta está atrás de uma fornalha. Lá fora espera-me algo que brilha. Vamos perceber o fogo.", ""]],
+    id: "fq-combustao", sala: "A Fornalha", nome: "Combustões e poluição", desc: "Fogo, óxidos e ar",
+    historia: [["ola", "Uma porta atrás de uma fornalha. Para passar, temos de perceber o fogo.", ""]],
     licoes: [
       ["", "O triângulo do fogo", [
         ["*combustível", "O combustível é o material que arde. Por exemplo, o gás, o álcool ou o carvão."],
@@ -253,7 +264,136 @@ MATERIAS.push({
       {q:"Qual é a equação certa da combustão do octaenxofre?", o:["S_{8} + 8 O_{2} → 8 SO_{2}","S_{8} + O_{2} → SO_{2}","S_{8} + 8 O_{2} → SO_{2}","S + 8 O_{2} → 8 SO_{2}"], e:"8 S e 16 O de cada lado."},
       {q:"Qual destes gases aumenta o efeito de estufa?", o:["CO_{2}","O_{2}","N_{2}","H_{2}"], e:"Vem da queima de combustíveis fósseis."},
       {q:"Os óxidos de enxofre e de nitrogénio provocam…", o:["chuva mais ácida","mais dioxigénio no ar","chuva sem água","menos poluição"], e:"E isso estraga florestas."},
-      {q:"Qual destas NÃO é uma combustão?", o:["Dióxido de carbono + água → ácido carbónico","Carbono + dioxigénio → dióxido de carbono","Di-hidrogénio + dioxigénio → água","Enxofre + dioxigénio → dióxido de enxofre"], e:"Não há um combustível a reagir com um comburente."}
+      {q:"Qual destas NÃO é uma combustão?", o:["Dióxido de carbono + água → ácido carbónico","Carbono + dioxigénio → dióxido de carbono","Di-hidrogénio + dioxigénio → água","Enxofre + dioxigénio → dióxido de enxofre"], e:"Não há um combustível a reagir com um comburente."},
+      {q:"Qual é o gás mais abundante no ar?", o:["Dinitrogénio","Dioxigénio","Dióxido de carbono","Árgon"], e:"Cerca de 78%."},
+      {q:"Que percentagem do ar é dioxigénio, aproximadamente?", o:["21%","78%","1%","50%"], e:"Um pouco mais de um quinto."},
+      {q:"A altas temperaturas, num motor, N_{2} + O_{2} → ?", o:["2 NO","N_{2}O_{2} sólido","2 NH_{3}","NO_{3}"], e:"Forma-se monóxido de nitrogénio, um poluente."}
+    ]
+  },
+  {
+    id: "fq-acidos", sala: "O Jardim das Cores", nome: "Ácidos, bases e pH", desc: "Indicadores e escala de pH",
+    historia: [["ola", "Um jardim onde as flores mudam de cor. A porta só abre a quem souber ler essas cores.", ""]],
+    licoes: [
+      ["", "Os indicadores", [
+        ["*ácida · neutra · básica", "Uma solução aquosa pode ter carácter ácido, neutro ou básico."],
+        ["*tornesol", "O tornesol fica vermelho nos ácidos, arroxeado nas neutras e azul nas bases."],
+        ["*fenolftaleína", "A fenolftaleína fica incolor nos ácidos e nas neutras, e rosa-carmim nas bases."],
+        ["HCl H_{2}SO_{4} HNO_{3}", "Os ácidos do laboratório têm hidrogénio. São corrosivos: óculos e luvas."],
+        ["NaOH KOH Ca(OH)_{2}", "Muitas bases são hidróxidos: têm o ião OH^{−}."]]],
+      ["", "A escala de pH", [
+        ["0 ··· *7 ··· 14", "A escala de Sorensen vai de 0 a 14, a 25 °C."],
+        ["pH < *7", "Abaixo de 7 é ácida. Quanto menor o pH, mais ácida."],
+        ["pH = *7", "Igual a 7 é neutra, como a água destilada."],
+        ["pH > *7", "Acima de 7 é básica. Quanto maior o pH, mais básica."]]]
+    ],
+    ajuda: [],
+    perguntas: [
+      {q:"Que cor toma o tornesol numa solução ácida?", o:["Vermelho","Azul","Incolor","Verde"], e:"Ácido: tornesol vermelho."},
+      {q:"Que cor toma a fenolftaleína numa solução básica?", o:["Rosa-carmim","Incolor","Azul","Amarelo"], e:"Só muda de cor nas bases."},
+      {q:"A fenolftaleína ficou incolor. A solução é…", o:["ácida ou neutra","de certeza ácida","de certeza neutra","básica"], e:"Incolor não distingue ácida de neutra."},
+      {q:"Uma solução com pH = 3 é…", o:["ácida","básica","neutra","um sal"], e:"Menor do que 7: ácida."},
+      {q:"Qual destas é a mais ácida?", o:["pH 2","pH 5","pH 7","pH 11"], e:"Quanto menor o pH, mais ácida."},
+      {q:"Qual destas é a mais básica?", o:["pH 13","pH 9","pH 7","pH 1"], e:"Quanto maior o pH, mais básica."},
+      {q:"Qual é o pH da água destilada a 25 °C?", o:["7","0","14","1"], e:"É neutra."},
+      {q:"Qual destes é um ácido?", o:["HNO_{3}","NaOH","KOH","Ca(OH)_{2}"], e:"Os outros três são hidróxidos."},
+      {q:"Qual é o ácido do vinagre?", o:["Ácido acético","Ácido cítrico","Ácido sulfúrico","Ácido clorídrico"], e:"O cítrico está no limão e na laranja."},
+      {q:"Que ião têm os hidróxidos?", o:["OH^{−}","H^{+}","Cl^{−}","O^{2−}"], e:"É o ião hidróxido."},
+      {q:"Qual destes é normalmente básico?", o:["Lixívia","Sumo de limão","Vinagre","Refrigerante de cola"], e:"A lixívia é uma base forte."},
+      {q:"Para saber o valor do pH com mais rigor usa-se…", o:["um medidor de pH","uma balança","um termómetro","um manómetro"], e:"O indicador universal dá um valor aproximado."}
+    ]
+  },
+  {
+    id: "fq-neutralizacao", sala: "A Ponte do Equilíbrio", nome: "Reações ácido-base", desc: "Neutralização, sal e água",
+    historia: [["ola", "Uma ponte que só fica direita quando ácido e base se equilibram. Vamos com calma, gota a gota.", ""]],
+    licoes: [
+      ["", "Neutralizar", [
+        ["ácido + *base", "Quando juntamos uma base a um ácido, o pH sobe. Ao contrário, o pH desce."],
+        ["ácido + base → *sal + água", "Esta reação chama-se neutralização."],
+        ["HCl + NaOH → *NaCl + H_{2}O", "Ácido clorídrico com hidróxido de sódio dá cloreto de sódio e água."],
+        ["HNO_{3} + KOH → *KNO_{3} + H_{2}O", "Aqui o sal é o nitrato de potássio."]]],
+      ["", "No dia a dia", [
+        ["*antiácido", "Um antiácido é uma base fraca que alivia o excesso de ácido no estômago."],
+        ["*solos · *piscinas", "Corrige-se o pH dos solos, das piscinas, dos lagos e dos aquários."],
+        ["hortênsias", "As hortênsias tendem a ficar azuis em solo ácido e rosa em solo básico."]]]
+    ],
+    ajuda: [],
+    perguntas: [
+      {q:"Numa neutralização entre um ácido e uma base formam-se…", o:["um sal e água","um ácido e um gás","dois ácidos","só água"], e:"Ácido + base → sal + água."},
+      {q:"Juntas uma base a um ácido. O pH…", o:["sobe","desce","não muda","fica sempre 0"], e:"A solução vai ficando menos ácida."},
+      {q:"HCl + NaOH → ? + H_{2}O", o:["NaCl","NaOH","HCl","Cl_{2}"], e:"O sal é o cloreto de sódio."},
+      {q:"Que sal se forma com HNO_{3} e KOH?", o:["Nitrato de potássio","Sulfato de potássio","Cloreto de potássio","Nitrato de sódio"], e:"O ácido dá o nitrato, a base dá o potássio."},
+      {q:"Que sal se forma com H_{2}SO_{4} e NaOH?", o:["Sulfato de sódio","Sulfureto de sódio","Nitrato de sódio","Carbonato de sódio"], e:"Do ácido sulfúrico vêm sulfatos."},
+      {q:"Qual está bem acertada?", o:["2 HNO_{3} + Ca(OH)_{2} → Ca(NO_{3})_{2} + 2 H_{2}O","HNO_{3} + Ca(OH)_{2} → CaNO_{3} + H_{2}O","2 HNO_{3} + Ca(OH)_{2} → Ca(NO_{3})_{2} + H_{2}O","HNO_{3} + Ca(OH)_{2} → Ca(NO_{3})_{2} + 2 H_{2}O"], e:"Conta H, N, O e Ca dos dois lados."},
+      {q:"Como se pode obter o sal sólido depois da neutralização?", o:["Evaporando a água","Arrefecendo até desaparecer","Juntando mais água","Filtrando o ar"], e:"A água evapora e o sal fica."},
+      {q:"Um antiácido para o estômago é…", o:["uma base fraca","um ácido forte","água pura","um combustível"], e:"Neutraliza parte do ácido."},
+      {q:"Um solo está demasiado ácido. Para corrigir junta-se…", o:["uma substância básica","mais ácido","sumo de limão","vinagre"], e:"Por exemplo, cal."},
+      {q:"A picada de vespa é alcalina. O que a ajuda a neutralizar?", o:["Uma solução ácida","Uma solução básica","Mais veneno","Sabão muito básico"], e:"Base neutraliza-se com ácido."},
+      {q:"Com fenolftaleína numa base, vais juntando ácido. O que vês?", o:["O rosa desaparece","Fica cada vez mais rosa","Fica azul","Ferve"], e:"Sem base em excesso, fica incolor."},
+      {q:"Quantidades certas de ácido e base fortes deixam a solução…", o:["neutra, pH 7","muito ácida","muito básica","sem água"], e:"Nenhum dos dois fica a sobrar."}
+    ]
+  },
+  {
+    id: "fq-precipitacao", sala: "A Gruta das Estalactites", nome: "Precipitação e águas duras", desc: "Solubilidade, precipitados e calcário",
+    historia: [["ola", "Uma gruta cheia de pedra que cresceu devagarinho. O segredo está no que não se dissolve.", ""]],
+    licoes: [
+      ["", "Solúvel ou não", [
+        ["*solúvel · pouco solúvel", "À temperatura ambiente os sais são sólidos. Uns dissolvem-se muito na água, outros quase nada."],
+        ["*NO_{3}^{−} · Na^{+} K^{+} NH_{4}^{+}", "Os nitratos e quase todos os sais de sódio, potássio e amónio são solúveis."],
+        ["AgCl CaCO_{3} BaSO_{4}", "Estes são pouco solúveis."],
+        ["35 g em *100 mL", "Solubilidade é a massa máxima que se dissolve num certo volume. Depende da temperatura."]]],
+      ["", "Precipitar", [
+        ["NaCl + AgNO_{3} → *AgCl(s) + NaNO_{3}", "Duas soluções juntam-se e aparece um sólido branco: o precipitado."],
+        ["2 KI + Pb(NO_{3})_{2} → *PbI_{2}(s) + 2 KNO_{3}", "Aqui o precipitado é amarelo."],
+        ["*CaCO_{3}", "Estalactites, estalagmites, conchas e corais têm carbonato de cálcio."]]],
+      ["", "Água dura", [
+        ["*Ca^{2+} Mg^{2+}", "Água dura é a que tem muitos sais de cálcio e magnésio."],
+        ["*calcário", "Faz pouca espuma e deixa calcário em canos e máquinas."],
+        ["ferver · resinas", "Amacia-se, por exemplo, fervendo ou usando resinas de troca iónica."]]]
+    ],
+    ajuda: [],
+    perguntas: [
+      {q:"O sólido que se forma ao juntar duas soluções chama-se…", o:["precipitado","soluto","solvente","indicador"], e:"É um sal pouco solúvel."},
+      {q:"Qual destes sais é pouco solúvel em água?", o:["AgCl","NaCl","KNO_{3}","NH_{4}Cl"], e:"O cloreto de prata é a exceção entre os cloretos."},
+      {q:"Os nitratos são…", o:["todos solúveis","todos insolúveis","gases","ácidos"], e:"Regra muito útil."},
+      {q:"Qual destes carbonatos é pouco solúvel?", o:["CaCO_{3}","Na_{2}CO_{3}","K_{2}CO_{3}","(NH_{4})_{2}CO_{3}"], e:"Sódio, potássio e amónio são as exceções solúveis."},
+      {q:"NaCl + AgNO_{3} → ? + NaNO_{3}", o:["AgCl","NaAg","ClNO_{3}","Ag"], e:"AgCl precipita, branco."},
+      {q:"Que cor tem o precipitado de iodeto de chumbo?", o:["Amarelo","Branco","Azul","Preto"], e:"Um amarelo muito vivo."},
+      {q:"35 g de sal é o máximo em 100 mL. Quanto é isso por litro?", o:["350 g","35 g","3,5 g","135 g"], e:"1 L são dez vezes 100 mL."},
+      {q:"As estalactites…", o:["pendem do teto","crescem do chão","são feitas de gelo","formam-se num dia"], e:"As estalagmites é que sobem do chão."},
+      {q:"As águas duras têm muitos iões…", o:["cálcio e magnésio","sódio e cloro","hidrogénio e hélio","ferro e ouro"], e:"Ca^{2+} e Mg^{2+}."},
+      {q:"Em que terrenos a água tende a ser mais dura?", o:["Calcários","Graníticos","Basálticos","Em nenhum"], e:"O calcário cede cálcio à água."},
+      {q:"Um sinal de água dura é…", o:["o sabão fazer pouca espuma","a água ficar azul","a água não molhar","o sabão fazer espuma a mais"], e:"E aparece calcário."},
+      {q:"O que ajuda a amaciar a água?", o:["Uma resina de troca iónica","Mais calcário","Cloreto de cálcio","Sulfato de magnésio"], e:"Troca Ca^{2+} e Mg^{2+} por outros iões."}
+    ]
+  },
+  {
+    id: "fq-velocidade", sala: "A Oficina do Tempo", nome: "Velocidade das reações", desc: "O que acelera e o que trava",
+    historia: [["ola", "A última porta tem um relógio. Há reações que demoram milhões de anos e outras que rebentam. Eu tenho de mandar no tempo.", ""]],
+    licoes: [
+      ["", "Depressa e devagar", [
+        ["carvão · ferrugem · *explosão", "Há reações muito lentas, lentas, rápidas e muito rápidas."],
+        ["*rapidez", "A velocidade diz com que rapidez se gastam reagentes e se formam produtos."],
+        ["início → fim", "Com o tempo há menos reagentes e a reação abranda."]]],
+      ["", "Os fatores", [
+        ["*temperatura ↑", "Os corpúsculos agitam-se mais e os choques são mais intensos e frequentes."],
+        ["*concentração ↑", "Há mais corpúsculos no mesmo volume e chocam mais vezes."],
+        ["*pedaços menores", "Há mais superfície em contacto."],
+        ["*catalisador · inibidor", "O catalisador acelera e o inibidor atrasa. O catalisador não se gasta."]]]
+    ],
+    ajuda: [],
+    perguntas: [
+      {q:"Qual destas reações é muito lenta?", o:["A formação do carvão","A queima do butano","Uma explosão","O fósforo a acender"], e:"Demora milhões de anos."},
+      {q:"Porque é que o frigorífico conserva os alimentos?", o:["A temperatura baixa atrasa as reações","Tira-lhes o oxigénio todo","Junta um catalisador","Aumenta a concentração"], e:"Menos agitação, menos choques eficazes."},
+      {q:"Porque é que a panela de pressão cozinha mais depressa?", o:["A temperatura é mais alta","Os alimentos ficam maiores","Não há água","A temperatura é mais baixa"], e:"Mais temperatura, mais velocidade."},
+      {q:"O que reage mais depressa com um ácido?", o:["Calcário em pó","Um bloco de calcário","Uma pedra grande de calcário","É tudo igual"], e:"Mais superfície de contacto."},
+      {q:"Um ácido mais concentrado reage…", o:["mais depressa","mais devagar","à mesma velocidade","nunca"], e:"Mais corpúsculos, mais choques."},
+      {q:"Um catalisador…", o:["acelera a reação e não se gasta","acelera e gasta-se todo","trava a reação","aumenta a massa dos produtos"], e:"No fim está lá como no início."},
+      {q:"Um conservante num alimento funciona como…", o:["inibidor","catalisador","combustível","indicador"], e:"Atrasa as reações que o estragam."},
+      {q:"Os antioxidantes servem para…", o:["atrasar a oxidação","acelerar a combustão","dar mais oxigénio","aumentar o pH a 14"], e:"A vitamina C é um exemplo."},
+      {q:"A enzima amílase da saliva é um…", o:["catalisador biológico","inibidor","ácido forte","sal"], e:"Ajuda a digerir o amido."},
+      {q:"Zinco e magnésio no mesmo ácido. O magnésio enche o balão primeiro. Porquê?", o:["A natureza do metal é diferente","O magnésio está mais frio","O balão é magnético","O zinco não é um metal"], e:"Também a natureza dos reagentes conta."},
+      {q:"Com o passar do tempo, a maioria das reações…", o:["abranda","acelera sempre","mantém a mesma velocidade","volta ao início"], e:"Há cada vez menos reagentes."},
+      {q:"Para a mesma quantidade de produto, a reação mais rápida é a que…", o:["demora menos tempo","demora mais tempo","usa mais recipientes","muda de cor"], e:"Menos tempo, mais velocidade."}
     ]
   }]
 });

@@ -1,6 +1,6 @@
 /*
   A OFICINA DE QUÍMICA · as bases antes das salas, com o Merlin (alquimista) e a Lia (jovem inventora).
-  Sete lições, uma por sala. Cada passo: [quem fala, texto, cena]. A cena é uma lista de peças com nome:
+  Uma lição por sala. Cada passo: [quem fala, texto, cena]. A cena é uma lista de peças com nome:
   as que se mantêm de um passo para o outro deslizam para o sítio novo.
 */
 (() => {
@@ -98,7 +98,35 @@ const LICOES = [
   ['l', 'O propano a arder dá dióxido de carbono e água. Repara: está acertada!', [o('fogo', 'chama', 180, 90), t('q', 'C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O', 180, 190, 20, '#ffd23f')]],
   ['m', 'Há combustões lentas, sem chama, como o ferro a enferrujar; vivas, com chama; e explosivas, muito rápidas.', [t('p1', 'lenta: ferrugem', 180, 70, 24, '#d99a6c'), t('p2', 'viva: fogueira 🔥', 180, 135, 24, '#ffb347'), t('p3', 'explosiva: foguete 💥', 180, 200, 24, '#ff8f8f')]],
   ['l', 'O CO₂ aumenta o efeito de estufa. Os óxidos de enxofre e de nitrogénio tornam a chuva mais ácida. Por isso testo o ar e a água com sensores.', [o('nuv', 'nuvem', 180, 80), t('q', 'SO₂ · NO₂ → chuva ácida', 180, 205, 22, '#b6ff9f'), t('r', 'CO₂ → efeito de estufa', 180, 240, 20, '#ffd23f')]] ],
-  quiz: [['A chama de uma vela tapada com um copo apaga-se porque…', ['falta o comburente', 'falta o combustível', 'o copo é frio'], 'O oxigénio gasta-se.'], ['Qual gás aumenta o efeito de estufa?', ['CO₂', 'O₂', 'N₂'], 'Vem da queima de combustíveis.']] }
+  quiz: [['A chama de uma vela tapada com um copo apaga-se porque…', ['falta o comburente', 'falta o combustível', 'o copo é frio'], 'O oxigénio gasta-se.'], ['Qual gás aumenta o efeito de estufa?', ['CO₂', 'O₂', 'N₂'], 'Vem da queima de combustíveis.']] },
+
+{ nome: 'Ácidos e bases', icone: '🌸', passos: [
+  ['m', 'Na cozinha há ácidos, como o vinagre e o limão. No armário da limpeza há bases, como a lixívia. Nunca se provam para descobrir!', [t('a', 'limão · vinagre', 180, 90, 28, '#ff8f8f'), t('b', 'lixívia · sabão', 180, 180, 28, '#9fc4ff')]],
+  ['l', 'Usamos indicadores, que mudam de cor. O tornesol: vermelho nos ácidos, arroxeado nas neutras, azul nas bases.', [t('a', 'ácido → vermelho', 180, 70, 26, '#ff8f8f'), t('n', 'neutra → arroxeado', 180, 135, 26, '#d2a8ff'), t('b', 'base → azul', 180, 200, 26, '#9fc4ff')]],
+  ['m', 'A fenolftaleína é incolor nos ácidos e nas neutras. Nas bases fica rosa-carmim.', [t('a', 'ácido e neutra: incolor', 180, 90, 24), t('b', 'base: rosa-carmim', 180, 170, 30, '#ff7bc0')]],
+  ['l', 'Para saber quanto é ácido, há a escala de pH, de 0 a 14. O 7 é neutro.', [o('fr', 'frasco', 180, 130), t('a', '0 ácido', 60, 235, 22, '#ff8f8f'), t('n', '7', 180, 235, 30, '#d2a8ff'), t('b', '14 básico', 300, 235, 22, '#9fc4ff')]] ],
+  quiz: [['Uma solução com pH 2 é…', ['ácida', 'básica', 'neutra'], 'Abaixo de 7 é ácida.'], ['A fenolftaleína fica rosa. A solução é…', ['básica', 'ácida', 'neutra'], 'Só muda nas bases.']] },
+
+{ nome: 'Neutralização', icone: '🤝', passos: [
+  ['m', 'Num frasco há ácido clorídrico. Vou juntar hidróxido de sódio, gota a gota.', [o('fr', 'frasco', 180, 140), t('a', 'HCl + NaOH', 180, 40, 28, '#ffd23f')]],
+  ['l', 'O ácido traz H⁺ e a base traz OH⁻. Juntos formam água.', [a('h', 'H', 70, 120, '+'), a('o', 'O', 250, 120, '−'), a('h2', 'H', 285, 120), t('s', 'H⁺ + OH⁻ → H₂O', 180, 210, 28, '#9fe0ff')]],
+  ['m', 'Sobram o Na⁺ e o Cl⁻: é o sal. Ácido + base dá sal + água.', [t('f', 'HCl + NaOH → NaCl + H₂O', 180, 90, 22, '#ffd23f'), t('n', 'ácido + base → sal + água', 180, 175, 22, '#b6ff9f')]],
+  ['l', 'Serve para aliviar a azia, corrigir solos e acertar o pH da piscina.', [t('a', 'estômago', 180, 70, 28, '#ff8fc4'), t('b', 'solos', 180, 135, 28, '#b6ff9f'), t('c', 'piscinas', 180, 200, 28, '#9fe0ff')]] ],
+  quiz: [['Ácido + base dá…', ['sal e água', 'só água', 'dois ácidos'], 'É a neutralização.'], ['Juntar base a um ácido faz o pH…', ['subir', 'descer', 'ficar igual'], 'Fica menos ácido.']] },
+
+{ nome: 'Precipitação', icone: '🪨', passos: [
+  ['m', 'Há sais que se dissolvem muito bem e outros que quase não se dissolvem.', [o('fr', 'frasco', 180, 130), t('a', 'NaCl: muito · AgCl: pouco', 180, 245, 20, '#ffd23f')]],
+  ['l', 'Junto duas soluções transparentes e aparece um sólido. É o precipitado.', [o('fr', 'frasco', 180, 130), ...bolas(12, 145, 165, 70, 40, 2), t('a', 'NaCl + AgNO₃ → AgCl + NaNO₃', 180, 245, 18, '#9fe0ff')]],
+  ['m', 'Nas grutas, o carbonato de cálcio deposita-se devagar: estalactites no teto, estalagmites no chão.', [t('a', 'estalactite ▼', 180, 70, 30, '#ffd23f'), t('b', 'estalagmite ▲', 180, 190, 30, '#b6ff9f')]],
+  ['l', 'Água com muito cálcio e magnésio é dura: faz pouca espuma e deixa calcário.', [t('a', 'Ca²⁺  Mg²⁺', 180, 100, 40, '#ffd23f'), t('b', 'água dura', 180, 185, 26, '#9fe0ff')]] ],
+  quiz: [['O sólido que aparece chama-se…', ['precipitado', 'solvente', 'indicador'], 'É um sal pouco solúvel.'], ['A água dura tem muito…', ['cálcio e magnésio', 'hélio', 'açúcar'], 'Daí o calcário.']] },
+
+{ nome: 'Velocidade', icone: '⏱️', passos: [
+  ['m', 'O ferro enferruja devagar. O gás do fogão arde num instante. Cada reação tem a sua velocidade.', [t('a', 'ferrugem: meses', 180, 90, 28, '#ff9f8f'), t('b', 'chama: instantes', 180, 180, 28, '#ffd23f')]],
+  ['l', 'Aquecer acelera: os corpúsculos agitam-se e chocam mais. O frio do frigorífico trava.', [...bolas(9, 40, 80, 100, 100, 2), ...bolas(9, 220, 80, 100, 100, 12, 'w'), t('f', 'frio', 90, 225, 22, '#9fe0ff'), t('q', 'quente', 270, 225, 22, '#ff9f8f')]],
+  ['m', 'Mais concentração ou pedaços mais pequenos também aceleram: há mais choques.', [t('a', 'concentração ↑', 180, 90, 28, '#ffd23f'), t('b', 'superfície de contacto ↑', 180, 175, 24, '#b6ff9f')]],
+  ['l', 'Um catalisador acelera sem se gastar. Um inibidor, como um conservante, atrasa.', [t('a', 'catalisador: acelera', 180, 90, 26, '#b6ff9f'), t('b', 'inibidor: atrasa', 180, 175, 26, '#ff9f8f')]] ],
+  quiz: [['O que reage mais depressa?', ['Calcário em pó', 'Um bloco de calcário', 'É igual'], 'Mais superfície em contacto.'], ['Um inibidor…', ['atrasa a reação', 'acelera a reação', 'gasta o recipiente'], 'É o contrário do catalisador.']] }
 ];
 
 /* desenhos */
@@ -135,7 +163,7 @@ const LIA = `<svg viewBox="0 0 120 130" aria-hidden="true"><path d="M16 130 Q22 
 <g class="frasco"><rect x="80" y="92" width="34" height="26" rx="5" fill="#2b2f55" ${T}/><path d="M84 108 l7 -7 6 5 8 -10 5 6" stroke="#58e07a" stroke-width="2.5" fill="none"/></g></svg>`;
 const QUEM = { m: ['Merlin', MERLIN], l: ['Lia', LIA] };
 
-const CSS = `.ofi{display:grid;gap:10px;max-width:720px;margin:0 auto}.ofi .temas button[data-feito]::after{content:' ✓'}
+const CSS = `.ofi{overflow-x:clip;display:grid;gap:10px;max-width:720px;margin:0 auto}.ofi .temas button[data-feito]::after{content:' ✓'}
 .ofi .palco-o{background:radial-gradient(circle at 50% 30%,#3b3f8f,#14163a 75%);border-radius:18px;border:3px solid #0b0d24;overflow:hidden}.ofi svg.cena{display:block;width:100%;height:auto;max-height:52vh}
 .ofi .pc{transition:transform .9s cubic-bezier(.4,1.3,.5,1),opacity .6s}.ofi .dupla{display:grid;grid-template-columns:78px 1fr 78px;gap:6px;align-items:end}.ofi .dupla .cara-o{opacity:.45;transform:scale(.9);transition:.3s}.ofi .dupla .cara-o svg{width:100%;display:block}.ofi .dupla .fala-agora{opacity:1;transform:scale(1.08)}
 .ofi .fala-agora .frasco{animation:abana 1.6s ease-in-out infinite}@keyframes abana{50%{transform:translateY(-5px)}}

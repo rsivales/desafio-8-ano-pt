@@ -31,11 +31,11 @@ Ganhar todas as salas de todas as matérias do ano abre a Sala dos Cavaleiros (`
 
 ## Oficina de Química (`oficina.js`)
 
-As bases antes das salas de Química: nove lições animadas com o Merlin e a Lia e duas perguntas por lição. Abre-se na sala de Química.
+As bases antes das salas de Química: treze lições animadas com o Merlin e a Lia e duas perguntas por lição. Abre-se na sala de Química.
 
 ## Laboratório do Dr. Frankenstein (`laboratorio.js`)
 
-Seis atividades práticas em simulação (material e segurança, previsão, experiência, conclusão). Abre-se na sala de Química.
+Treze atividades práticas em simulação (material e segurança, previsão, experiência, conclusão). Abre-se na sala de Química.
 
 ## Química: ordem da matéria (volume 1 do manual)
 
@@ -47,10 +47,10 @@ Seis atividades práticas em simulação (material e segurança, previsão, expe
 | 1.4 Iões e substâncias iónicas | 39 a 48 | lições e salas |
 | 1.5 Reações e equações | 49 a 63 | lições e salas |
 | 2.1 Combustões | 64 a 72 | lição e sala |
-| 2.2 Ácidos e bases | 73 a 84 | por fazer |
-| 2.3 Reações ácido-base | 85 a 91 | por fazer |
-| 2.4 Precipitação | 92 a 103 | por fazer |
-| 3.1 Velocidade das reações | 104 a 125 | por fazer |
+| 2.2 Ácidos e bases | 73 a 84 | lição, sala e experiências |
+| 2.3 Reações ácido-base | 85 a 91 | lição, sala e experiência |
+| 2.4 Precipitação | 92 a 103 | lição, sala e experiência |
+| 3.1 Velocidade das reações | 104 a 125 | lição, sala e experiência |
 
 ## O Resgate no Castelo (`plataforma.js`)
 

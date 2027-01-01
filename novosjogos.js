@@ -45,7 +45,15 @@ const NOVOS = (() => {
     Q('fq-reacoes', 'Diz um sinal de que houve uma reação química', 'Mudança de cor|35|cor', 'Libertação de gás|30|gás|bolhas', 'Formação de um sólido|20|sólido|precipitado', 'Calor ou luz|15|calor|luz|chama'),
     Q('fq-acerto', 'O que se conserva numa reação química?', 'Massa|55', 'Número de átomos|45|átomos'),
     Q('fq-combustao', 'Do que precisa uma combustão?', 'Combustível|40', 'Comburente|35|oxigénio|ar', 'Energia de ativação|25|calor|faísca|chama|ignição'),
-    Q('fq-combustao', 'Diz um produto de uma combustão', 'Dióxido de carbono|45|co2', 'Água|35|vapor de água', 'Monóxido de carbono|20|co')
+    Q('fq-combustao', 'Diz um produto de uma combustão', 'Dióxido de carbono|45|co2', 'Água|35|vapor de água', 'Monóxido de carbono|20|co'),
+    Q('fq-acidos', 'Diz uma coisa ácida que tenhas em casa', 'Limão|35|sumo de limão|laranja', 'Vinagre|35|ácido acético', 'Refrigerante de cola|20|cola|refrigerante', 'Iogurte|10'),
+    Q('fq-acidos', 'Diz um indicador ou forma de medir o pH', 'Tornesol|35', 'Fenolftaleína|30', 'Indicador universal|20|universal', 'Medidor de pH|15|medidor|sensor'),
+    Q('fq-neutralizacao', 'O que se forma numa neutralização?', 'Sal|55', 'Água|45'),
+    Q('fq-neutralizacao', 'Onde se corrige o pH no dia a dia?', 'Piscinas|35|piscina', 'Solos|30|solo|terra|agricultura', 'Estômago|20|antiácido|azia', 'Aquários|15|aquário|lago'),
+    Q('fq-precipitacao', 'Diz uma coisa feita de carbonato de cálcio', 'Estalactites|30|estalactite|estalagmite|gruta', 'Conchas|30|concha', 'Calcário|25|rocha|mármore', 'Corais|15|coral'),
+    Q('fq-precipitacao', 'Que problema traz a água dura?', 'Calcário nas máquinas|45|calcário|máquinas', 'Pouca espuma|30|espuma|sabão', 'Canos entupidos|25|canos|tubagens'),
+    Q('fq-velocidade', 'O que faz uma reação ir mais depressa?', 'Aumentar a temperatura|35|temperatura|calor|aquecer', 'Catalisador|25|enzima', 'Aumentar a concentração|20|concentração', 'Pedaços mais pequenos|20|superfície|pó|triturar'),
+    Q('fq-velocidade', 'Como se conservam alimentos?', 'Frio|45|frigorífico|congelar', 'Sal|25|salgar', 'Açúcar|15|compota', 'Vinagre|15|picles|conservantes')
   ];
   const simples = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9+\- ]/g, ' ').replace(/\s+/g, ' ').trim();
   const acerta = (palpite, aceites) => { const g = ' ' + simples(palpite) + ' '; return aceites.some(a => { const x = simples(a); return g === ' ' + x + ' ' || g === ' ' + x + 's ' || x.length > 3 && g.includes(' ' + x + ' ') }) };

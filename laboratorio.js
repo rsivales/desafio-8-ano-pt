@@ -41,7 +41,42 @@ const EXPS = [
   certos: ['Plasticina de várias cores', 'Palitos'], errados: [['Berlindes soltos', 'Não dá para os ligar uns aos outros.'], ['Plasticina de uma só cor', 'Assim não distingues os elementos.']],
   prev: ['Quantos átomos terá ao todo uma molécula de amoníaco, NH₃?', ['4', '3', '2']],
   sim: 'mol',
-  concl: ['O que nos diz a fórmula química de uma molécula?', ['Que elementos tem e quantos átomos de cada', 'Só o tamanho da molécula', 'A temperatura da substância'], 'É a composição qualitativa (quais) e quantitativa (quantos).'] }
+  concl: ['O que nos diz a fórmula química de uma molécula?', ['Que elementos tem e quantos átomos de cada', 'Só o tamanho da molécula', 'A temperatura da substância'], 'É a composição qualitativa (quais) e quantitativa (quantos).'] },
+{ id: 'luz', nome: 'A lâmpada curiosa', pag: 'manual, p. 39', intro: 'Quero saber que líquidos deixam passar a corrente. Montamos um circuito com uma pilha e uma lâmpada.',
+  certos: ['Pilha', 'Lâmpada e fios', 'Dois elétrodos', 'Copos com os líquidos'], errados: [['Ligar à tomada de casa', 'Perigo de morte. Só pilhas.'], ['Mexer no líquido com os dedos', 'Não se toca em líquidos de laboratório.']],
+  prev: ['Qual vai acender a lâmpada?', ['Água com sal', 'Água destilada', 'Água com açúcar']],
+  sim: 'amostras', visto: 'lampada', amostras: [['Água destilada', '#9fd8ff55', 'Não acende', 0], ['Água com sal', '#9fd8ff55', 'Acende!', 1], ['Água com açúcar', '#9fd8ff55', 'Não acende', 0], ['Álcool', '#ffffff33', 'Não acende', 0], ['Sulfato de cobre', '#2f8fffaa', 'Acende!', 1]],
+  concl: ['Porque é que algumas soluções conduzem a corrente?', ['Têm iões que se movem', 'Têm água', 'São mais pesadas'], 'Só as soluções iónicas têm cargas livres.'] },
+{ id: 'balao', nome: 'O balão de Lavoisier', pag: 'manual, p. 53', intro: 'Num frasco com tubo lateral há ácido clorídrico. Um balão fecha a saída. Tudo em cima da balança.',
+  certos: ['Kitasato', 'Fita de magnésio', 'Ácido clorídrico diluído', 'Balão', 'Balança', 'Óculos e luvas'], errados: [['Copo aberto', 'O gás fugia e a balança enganava.'], ['Cheirar o frasco de perto', 'Nunca se cheira assim um reagente.']],
+  prev: ['Depois da reação, a massa na balança…', ['fica igual', 'diminui', 'aumenta']],
+  sim: 'balanca', botao: '⚗️ Deixar cair o magnésio',
+  concl: ['O que mostra esta experiência?', ['Num sistema fechado a massa mantém-se', 'Os gases não têm massa', 'O magnésio desapareceu sem deixar nada'], 'É a lei de Lavoisier: forma-se gás, mas fica todo lá dentro.'] },
+{ id: 'vela', nome: 'A chama tapada', pag: 'manual, p. 65', intro: 'Uma lamparina num prato com água. Vou tapá-la com um copo.',
+  certos: ['Lamparina', 'Tina com água', 'Copo de vidro', 'Óculos de proteção'], errados: [['Copo de plástico', 'Derrete com a chama.'], ['Deitar mais álcool com a chama acesa', 'Muito perigoso. Nunca.']],
+  prev: ['O que acontece à chama?', ['Apaga-se', 'Fica maior', 'Não muda']],
+  sim: 'vela', botao: '🕯️ Tapar com o copo',
+  concl: ['Porque é que a chama se apagou?', ['Gastou-se o comburente, o dioxigénio', 'O vidro é frio', 'Acabou o vidro'], 'Sem dioxigénio não há combustão. E a água sobe a ocupar o lugar do gás gasto.'] },
+{ id: 'cores', nome: 'As cores do pH', pag: 'manual, p. 81', intro: 'Seis tubos e umas gotas de indicador universal em cada um. Toca em cada amostra.',
+  certos: ['Tubos de ensaio', 'Suporte', 'Indicador universal', 'Conta-gotas', 'Óculos e luvas'], errados: [['Provar para ver se é ácido', 'Nunca. É para isso que há indicadores.'], ['Misturar tudo no mesmo tubo', 'Assim não sabias o que é o quê.']],
+  prev: ['Qual terá o pH mais baixo?', ['Sumo de limão', 'Água com sabão', 'Detergente com amoníaco']],
+  sim: 'amostras', visto: 'tubo', amostras: [['Sumo de limão', '#ff4d3d', 'pH 2', 0], ['Vinagre', '#ff8a1f', 'pH 3', 0], ['Água destilada', '#9ad13a', 'pH 7', 0], ['Água com sabão', '#2f9fd0', 'pH 10', 0], ['Detergente amoniacal', '#5a55d6', 'pH 12', 0]],
+  concl: ['Uma amostra com pH 12 é…', ['básica', 'ácida', 'neutra'], 'Acima de 7 é básica.'] },
+{ id: 'neutra', nome: 'Gota a gota', pag: 'manual, p. 86', intro: 'No copo há 10 mL de ácido clorídrico com indicador universal. Vai juntando hidróxido de sódio com a mesma concentração.',
+  certos: ['Copo com ácido diluído', 'Bureta com a base', 'Indicador universal', 'Óculos e luvas'], errados: [['Deitar a base de uma vez', 'Gota a gota, senão passas o ponto.'], ['Mexer com o dedo', 'São corrosivos.']],
+  prev: ['Ao juntar base, o pH…', ['sobe', 'desce', 'fica igual']],
+  sim: 'neutra', modo: 'n', botao: 'Base junta (mL)', min: 0, max: 20,
+  concl: ['Com 10 mL de base, o que há no copo?', ['Sal e água, pH 7', 'Só ácido', 'Nada'], 'HCl + NaOH → NaCl + H₂O.'] },
+{ id: 'chuva', nome: 'O sólido que surge', pag: 'manual, p. 95', intro: 'Duas misturas de soluções transparentes. Os sais de chumbo são tóxicos: na vida real só o professor mexe neles.',
+  certos: ['Tubos de ensaio', 'Conta-gotas', 'Luvas e óculos', 'Soluções dos sais'], errados: [['Deitar os restos no lava-loiça', 'Vão para recipiente próprio.'], ['Trabalhar sem luvas', 'Há sais tóxicos.']],
+  prev: ['Ao juntar duas soluções transparentes, pode…', ['aparecer um sólido', 'desaparecer a água', 'não haver nunca reação']],
+  sim: 'precip', botao: '🧪 Juntar as soluções',
+  concl: ['Como se chama o sólido que apareceu?', ['Precipitado', 'Solvente', 'Indicador'], 'AgCl é branco e PbI₂ é amarelo.'] },
+{ id: 'corrida', nome: 'A corrida dos balões', pag: 'manual, p. 110', intro: 'Dois frascos iguais com o mesmo ácido. Num vai zinco, no outro magnésio, com a mesma quantidade de cada.',
+  certos: ['2 frascos com ácido diluído', '2 balões', 'Zinco e magnésio', 'Óculos e luvas'], errados: [['Quantidades diferentes de ácido', 'Assim a corrida não era justa.'], ['Chama perto dos balões', 'O di-hidrogénio arde e pode explodir.']],
+  prev: ['Qual balão enche primeiro?', ['O do magnésio', 'O do zinco', 'Ao mesmo tempo']],
+  sim: 'corrida', botao: '🎈 Deitar os metais',
+  concl: ['Que fator fez a diferença?', ['A natureza do reagente', 'A cor do balão', 'A temperatura, que era diferente'], 'O magnésio reage mais depressa do que o zinco com o mesmo ácido.'] }
 ];
 const ATOMO = { H: ['#eef0f7', 'hidrogénio'], O: ['#ff4d4d', 'oxigénio'], C: ['#454a5c', 'carbono'], N: ['#4d6bff', 'nitrogénio'], Cl: ['#3fc56f', 'cloro'] };
 const PEDIDOS = [['água', { O: 1, H: 2 }, 'H₂O'], ['dióxido de carbono', { C: 1, O: 2 }, 'CO₂'], ['amoníaco', { N: 1, H: 3 }, 'NH₃'], ['metano', { C: 1, H: 4 }, 'CH₄'], ['cloreto de hidrogénio', { H: 1, Cl: 1 }, 'HCl']];
@@ -56,7 +91,7 @@ document.head.appendChild(Object.assign(document.createElement('style'), { textC
 
 let ei = 0;
 function montar(el) {
-  let fase, valor, t0, vistos, certoPrev, ligado, pedido = 0, mol = [];
+  let fase, valor, t0, vistos, certoPrev, ligado, pedido = 0, mol = [], escolhida = -1;
   el.innerHTML = `<div class="lab"><div class="temas">${EXPS.map((x, i) => `<button type="button" data-lb="e" data-i="${i}">${i + 1}. ${x.nome}</button>`).join('')}</div>
    <div class="sala-l"><canvas width="1080" height="720"></canvas></div>
    <div class="quem"><div class="dr">${DOUTOR}</div><div class="balao-l" aria-live="polite"></div><div class="fa"></div></div><div class="painel"></div>
@@ -69,7 +104,7 @@ function montar(el) {
   const ops = (tipo, lista) => `<div class="ops">${shuffle(lista.map((_, i) => i)).map(i => botao(tipo, lista[i], 'pill', `data-i="${i}"`)).join('')}</div>`;
 
   function abrir(i) {
-    ei = i; const x = EXPS[i]; fase = 'material'; pedido = 0; mol = []; t0 = 0; ligado = false; vistos = new Set(); valor = x.modo === 'V' ? 12 : 20;
+    ei = i; const x = EXPS[i]; fase = 'material'; pedido = 0; mol = []; t0 = 0; ligado = false; vistos = new Set(); valor = x.modo === 'V' ? 12 : x.modo === 'n' ? 0 : 20; if (x.modo === 'n') vistos.add('min');
     el.querySelectorAll('.temas button').forEach((b, k) => { b.setAttribute('aria-pressed', k === i); b.toggleAttribute('data-feito', (save.lab || []).includes(EXPS[k].id)) });
     fala(`${x.intro} <small>(${x.pag})</small><br><br><strong>Primeiro escolhe só o material certo e seguro.</strong>`);
     const itens = shuffle([...x.certos.map(n => [n, '']), ...x.errados]);
@@ -83,8 +118,15 @@ function montar(el) {
       painel.innerHTML = `<div class="ctl">${Object.entries(ATOMO).map(([s, [, n]]) => botao('a', `+ ${s}`, 'pill', `data-a-el="${s}" aria-label="juntar ${n}"`)).join('')}</div><div class="ctl">${botao('limpar', '↺ Limpar')}${botao('ligaratomos', 'Ligar ✓', 'go')}</div>`;
       return;
     }
-    fala(x.sim === 'gas' ? 'Arrasta o cursor até aos dois extremos e olha para os corpúsculos.' : 'Agora faz tu. Carrega no botão e observa.', 'Faísca, o ajudante');
-    painel.innerHTML = x.sim === 'gas'
+    if (x.sim === 'amostras') {
+      escolhida = -1;
+      fala('Toca em todas as amostras e observa.', 'Faísca, o ajudante');
+      painel.innerHTML = `<div class="ops">${x.amostras.map((a, i) => botao('s', a[0], 'pill', `data-i="${i}"`)).join('')}</div><div class="ctl">${botao('concluir', 'Já percebi ▶', 'go', 'disabled')}</div>`;
+      return;
+    }
+    const desliza = x.sim === 'gas' || x.sim === 'neutra';
+    fala(desliza ? 'Arrasta o cursor até aos dois extremos e observa.' : 'Agora faz tu. Carrega no botão e observa.', 'Faísca, o ajudante');
+    painel.innerHTML = desliza
       ? `<label class="leit">${x.botao}<input type="range" min="${x.min}" max="${x.max}" value="${valor}" data-lb-range></label><div class="ctl">${botao('concluir', 'Já percebi ▶', 'go', 'disabled')}</div>`
       : `<div class="ctl">${botao('ligar', x.botao, 'go')}${botao('concluir', 'Já percebi ▶', 'go', 'disabled')}</div>`;
   }
@@ -114,11 +156,12 @@ function montar(el) {
       if (pedido < PEDIDOS.length) experiencia();
       else { fala(`Boa! Fizeste as ${PEDIDOS.length} moléculas.`, 'Faísca, o ajudante'); painel.innerHTML = `<div class="ctl">${botao('concluir', 'Já percebi ▶', 'go')}</div>` }
     }
+    if (v === 's') { escolhida = +b.dataset.i; vistos.add(escolhida); beep([440 + escolhida * 60]); el.querySelectorAll('[data-lb=s]').forEach(y => y.setAttribute('aria-pressed', y === b)); if (vistos.size === x.amostras.length) el.querySelector('[data-lb=concluir]').disabled = false }
     if (v === 'p') { certoPrev = b.dataset.i === '0'; experiencia() }
-    if (v === 'ligar') { ligado = true; t0 = performance.now(); b.disabled = true; setTimeout(() => { const c = el.querySelector('[data-lb=concluir]'); if (c && fase === 'exp' && EXPS[ei] === x) c.disabled = false }, x.sim === 'gota' ? 5000 : 2500) }
+    if (v === 'ligar') { ligado = true; t0 = performance.now(); b.disabled = true; setTimeout(() => { const c = el.querySelector('[data-lb=concluir]'); if (c && fase === 'exp' && EXPS[ei] === x) c.disabled = false }, x.sim === 'gota' || x.sim === 'corrida' ? 5000 : 3000) }
     if (v === 'concluir') { fase = 'concl'; fala(`${certoPrev ? 'A tua previsão estava certa.' : 'A tua previsão falhou, e está tudo bem: é para isso que se experimenta.'} <strong>${x.concl[0]}</strong>`); painel.innerHTML = ops('c', x.concl[1]) }
     if (v === 'c') {
-      if (b.dataset.i !== '0') { b.dataset.r = 'no'; b.disabled = true; beep([220, 165]); return fala(`Ainda não. Pensa nos corpúsculos. <strong>${x.concl[0]}</strong>`, 'Dr. Frankenstein', true) }
+      if (b.dataset.i !== '0') { b.dataset.r = 'no'; b.disabled = true; beep([220, 165]); return fala(`Ainda não. Pensa no que observaste. <strong>${x.concl[0]}</strong>`, 'Dr. Frankenstein', true) }
       b.dataset.r = 'ok'; beep([523, 659, 784]); el.querySelectorAll('[data-lb=c]').forEach(y => y.disabled = true);
       save.lab = [...new Set([...(save.lab || []), x.id])]; persist(); el.querySelectorAll('[data-lb=e]')[ei].setAttribute('data-feito', '');
       fala(`Isso mesmo! ${x.concl[2]}`);
@@ -180,13 +223,71 @@ function montar(el) {
     else for (let i = 0; i < 8; i++) bola(165 + i * 4, 70 - (ms / 30 + i * 13) % 50, 4, '#ffffff77');
     txt(ligado ? 'pressão de fora > pressão de dentro' : 'a água ferve: a lata enche-se de vapor', 180, 228, '#fff', 14);
   }
+  /* bancadas das experiências das páginas 39 a 125 */
+  const vidro = (x, y, w, h, liq, nivel = .6) => { if (liq) R(x, y + h * (1 - nivel), w, h * nivel, liq); g.strokeStyle = '#bfe9ff'; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + h); g.lineTo(x + w, y + h); g.lineTo(x + w, y); g.stroke() };
+  const balaoAr = (x, y, r) => { g.beginPath(); g.ellipse(x, y - r, r * .85, r, 0, 0, 7); g.fillStyle = '#ff7b9ccc'; g.fill(); g.strokeStyle = '#16122b'; g.lineWidth = 2; g.stroke() };
+  const tempo = (ms, dur) => ligado ? Math.min(1, (ms - t0) / dur) : 0;
+  const borbulha = (x, y, w, h, ms, n) => { for (let i = 0; i < n; i++) bola(x + (i * 37 % w), y - ((ms / 12 + i * 29) % h), 2.5, '#ffffffaa') };
+  function inclinado(ph) { return ph < 3 ? '#ff4d3d' : ph < 5.5 ? '#ff8a1f' : ph < 6.5 ? '#f4d13a' : ph < 8 ? '#9ad13a' : ph < 10.5 ? '#2f9fd0' : '#5a55d6' }
+  const DESENHA = {
+    amostras(ms, x) {
+      const a = x.amostras[escolhida];
+      vidro(135, 100, 90, 105, a && a[1]);
+      if (x.visto === 'lampada') {
+        const on = a && a[3];
+        g.strokeStyle = '#e0a040'; g.lineWidth = 3; g.beginPath(); g.moveTo(155, 150); g.lineTo(155, 62); g.lineTo(100, 62); g.moveTo(205, 150); g.lineTo(205, 62); g.lineTo(262, 62); g.stroke();
+        R(86, 50, 28, 24, '#8a93b0'); txt('pilha', 100, 44, '#fff', 12);
+        if (on) bola(275, 55, 30 + Math.sin(ms / 120) * 3, '#ffe06655');
+        bola(275, 55, 16, on ? '#ffe066' : '#6d7390'); R(268, 68, 14, 10, '#b0b6c8');
+      }
+      txt(a ? `${a[0]}: ${a[2]}` : 'escolhe uma amostra', 180, 228, '#ffd23f', 16);
+    },
+    balanca(ms) {
+      const p = tempo(ms, 3000);
+      R(110, 190, 140, 16, '#c9a06a'); R(140, 206, 80, 24, '#0b0d24'); txt('152,40 g', 180, 224, '#b6ff9f', 16);
+      g.strokeStyle = '#bfe9ff'; g.lineWidth = 3; g.beginPath(); g.moveTo(166, 100); g.lineTo(166, 125); g.lineTo(130, 190); g.lineTo(230, 190); g.lineTo(194, 125); g.lineTo(194, 100); g.stroke();
+      R(142, 165, 76, 23, '#9fd8ff66'); balaoAr(180, 102, 12 + p * 34);
+      if (ligado && p < 1) borbulha(155, 186, 50, 30, ms, 14); if (!ligado) R(168, 106, 24, 5, '#dfe4f2');
+    },
+    vela(ms) {
+      const p = tempo(ms, 3500), f = 1 - p;
+      R(70, 196, 220, 12, '#8fd6ff88'); R(164, 170, 32, 26, '#b5722f'); R(177, 160, 6, 12, '#222');
+      if (f > .03) { const h = (26 + Math.sin(ms / 90) * 4) * f; g.fillStyle = '#ff9f1c'; g.beginPath(); g.ellipse(180, 160 - h / 2, 9 * f + 2, h / 2, 0, 0, 7); g.fill() }
+      else for (let i = 0; i < 5; i++) bola(176 + i * 3, 150 - (ms / 40 + i * 14) % 45, 4, '#cccccc66');
+      const y = ligado ? Math.min(100, 30 + (ms - t0) / 8) : 30;
+      if (ligado) R(122, 196 - 30 * p, 116, 30 * p, '#8fd6ffaa');
+      g.strokeStyle = '#bfe9ff'; g.lineWidth = 4; g.beginPath(); g.moveTo(122, y + 96); g.lineTo(122, y); g.quadraticCurveTo(180, y - 34, 238, y); g.lineTo(238, y + 96); g.stroke();
+      txt(!ligado ? 'chama acesa' : f > .03 ? 'o dioxigénio está a gastar-se' : 'a chama apagou-se', 180, 228, '#ffd23f', 15);
+    },
+    neutra() {
+      const v = valor, h = v < 10 ? (10 - v) * .1 / (10 + v) : 0, oh = v > 10 ? (v - 10) * .1 / (10 + v) : 0;
+      const ph = h ? -Math.log10(h) : oh ? 14 + Math.log10(oh) : 7;
+      R(174, 14, 12, 62, '#bfe9ff44'); R(174, 14 + v * 3, 12, 62 - v * 3, '#c9b8ff88'); R(177, 76, 6, 12, '#bfe9ff');
+      vidro(125, 100, 110, 100, inclinado(ph), .4 + v * .02);
+      txt(`pH ≈ ${ph.toFixed(1).replace('.', ',')}`, 90, 228, '#ffd23f'); txt(ph < 6.9 ? 'ácida' : ph > 7.1 ? 'básica' : 'neutra', 268, 228, '#fff');
+    },
+    precip(ms) {
+      [[70, '#fff', 'NaCl + AgNO₃', 'AgCl branco'], [210, '#ffd23f', 'KI + Pb(NO₃)₂', 'PbI₂ amarelo']].forEach(([x, c, antesT, depois]) => {
+        const p = tempo(ms, 3000); vidro(x + 15, 70, 55, 135, '#9fd8ff44', ligado ? .7 : .35);
+        if (ligado) { for (let i = 0; i < 26; i++) bola(x + 22 + i * 17 % 42, Math.min(198, 115 + (i * 23 % 60) + p * 80), 3, c); R(x + 17, 204 - 22 * p, 51, 22 * p, c) }
+        txt(ligado ? depois : antesT, x + 42, 228, '#fff', 14);
+      });
+    },
+    corrida(ms) {
+      [[80, 'zinco', .45], [220, 'magnésio', 1]].forEach(([x, nome, vel]) => {
+        const p = ligado ? Math.min(1, (ms - t0) / 4500 * vel) : 0;
+        vidro(x, 130, 60, 72, '#9fd8ff55'); balaoAr(x + 30, 130, 8 + p * 42); if (ligado) borbulha(x + 6, 198, 48, 55, ms * vel, Math.round(22 * vel));
+        txt(nome, x + 30, 228);
+      });
+    }
+  };
   let antes = performance.now();
   (function quadro(ms) {
     if (!cv.isConnected) return;
     const dt = Math.min(.05, Math.max(0, (ms - antes) / 1000)); antes = ms;
     const x = EXPS[ei]; castelo(ms);
     if (fase === 'material') { txt('Prepara a bancada', 180, 140, '#ffd23f', 22) }
-    else if (x.sim === 'gas') gas(x, dt); else if (x.sim === 'gota') gota(ms); else if (x.sim === 'mol') moleculas(ms); else lata(ms);
+    else if (x.sim === 'gas') gas(x, dt); else if (DESENHA[x.sim]) DESENHA[x.sim](ms, x); else if (x.sim === 'gota') gota(ms); else if (x.sim === 'mol') moleculas(ms); else lata(ms);
     requestAnimationFrame(quadro);
   })(antes);
   abrir(Math.max(0, EXPS.findIndex(x => !(save.lab || []).includes(x.id))));

@@ -11,6 +11,30 @@
   const grupos = (q, g, e) => ({ t: 'grupos', q, grupos: g, e });
   const ordem = (q, itens, e) => ({ t: 'ordem', q, itens, e });
   const D = {
+    'fq-corpusculos': [
+      pares('Liga a mudança ao nome.', [['sólido → líquido', 'fusão'], ['líquido → gás', 'vaporização'], ['gás → líquido', 'condensação'], ['líquido → sólido', 'solidificação']], 'Os corpúsculos são os mesmos.'),
+      grupos('Em que estado acontece?', { 'Sólido': ['Só vibram', 'Forma própria'], 'Gás': ['Muito afastados', 'Ocupa o recipiente todo'] }, 'A diferença está na liberdade dos corpúsculos.'),
+      ordem('Ordena pela liberdade dos corpúsculos, da menor para a maior.', ['Gelo', 'Água líquida', 'Vapor de água'], 'Sólido, líquido, gás.')],
+    'fq-gases': [
+      pares('Liga a grandeza à unidade.', [['Pressão', 'pascal'], ['Temperatura', '°C'], ['Volume', 'mL'], ['Força', 'newton']], 'Pressão é força a dividir pela área.'),
+      grupos('O que faz a pressão?', { 'Aumenta': ['Apertar o êmbolo', 'Aquecer com volume fixo'], 'Diminui': ['Puxar o êmbolo', 'Arrefecer com volume fixo'] }, 'Mais choques, mais pressão.'),
+      ordem('O que se passa ao aquecer um balão? Ordena.', ['Sobe a temperatura', 'Os corpúsculos agitam-se mais', 'O balão aumenta de volume'], 'A pressão mantém-se quase igual e o volume cresce.')],
+    'fq-acidos': [
+      grupos('Ácido ou base?', { 'Ácido': ['HCl', 'HNO_{3}', 'Vinagre'], 'Base': ['NaOH', 'KOH', 'Lixívia'] }, 'Os hidróxidos são bases.'),
+      pares('Liga o indicador à cor.', [['Tornesol em ácido', 'vermelho'], ['Tornesol em base', 'azul'], ['Fenolftaleína em base', 'rosa-carmim'], ['Fenolftaleína em ácido', 'incolor']], 'Cada indicador tem as suas cores.'),
+      ordem('Ordena do mais ácido para o mais básico.', ['Sumo de limão', 'Água destilada', 'Água com sabão', 'Lixívia'], 'O pH vai subindo.')],
+    'fq-neutralizacao': [
+      pares('Liga o ácido e a base ao sal.', [['HCl + NaOH', 'NaCl'], ['HNO_{3} + KOH', 'KNO_{3}'], ['H_{2}SO_{4} + 2 NaOH', 'Na_{2}SO_{4}'], ['H_{2}SO_{3} + Mg(OH)_{2}', 'MgSO_{3}']], 'O sal junta o ião da base ao do ácido.'),
+      ordem('Monta a neutralização.', ['HCl', '+', 'NaOH', '→', 'NaCl', '+', 'H_{2}O'], 'Ácido + base → sal + água.'),
+      grupos('O que faz o pH?', { 'Sobe': ['Juntar base a um ácido', 'Antiácido no estômago'], 'Desce': ['Juntar ácido a uma base', 'Vinagre em água com sabão'] }, 'Base sobe, ácido desce.')],
+    'fq-precipitacao': [
+      grupos('Muito ou pouco solúvel?', { 'Muito solúvel': ['NaCl', 'KNO_{3}', 'NH_{4}Cl'], 'Pouco solúvel': ['AgCl', 'CaCO_{3}', 'BaSO_{4}'] }, 'Sódio, potássio, amónio e nitratos dissolvem-se bem.'),
+      pares('Liga ao que lhe corresponde.', [['AgCl', 'precipitado branco'], ['PbI_{2}', 'precipitado amarelo'], ['Ca^{2+}', 'água dura'], ['Estalagmite', 'sobe do chão']], 'Vale a pena decorar as cores.'),
+      ordem('Como nasce uma estalactite? Ordena.', ['A chuva leva CO_{2}', 'A água dissolve o calcário', 'A gota chega ao teto da gruta', 'Fica um pouco de CaCO_{3}'], 'Gota a gota, durante muitos anos.')],
+    'fq-velocidade': [
+      grupos('Acelera ou atrasa?', { 'Acelera': ['Aquecer', 'Cortar em pedaços', 'Catalisador'], 'Atrasa': ['Frigorífico', 'Inibidor', 'Diluir'] }, 'Tudo o que aumenta os choques eficazes acelera.'),
+      pares('Liga o exemplo ao fator.', [['Panela de pressão', 'temperatura'], ['Lenha em cavacos', 'superfície de contacto'], ['Ácido diluído', 'concentração'], ['Amílase', 'catalisador']], 'Quatro fatores para saber bem.'),
+      ordem('Ordena da mais lenta para a mais rápida.', ['Formação do carvão', 'Ferro a enferrujar', 'Maçã a escurecer', 'Explosão'], 'De milhões de anos a um instante.')],
     'fq-atomos': [
       pares('Liga cada elemento ao seu símbolo.', [['Cálcio', 'Ca'], ['Sódio', 'Na'], ['Potássio', 'K'], ['Ferro', 'Fe']], 'Ca, Na, K e Fe. Primeira letra maiúscula, segunda minúscula.'),
       grupos('Onde está cada partícula?', { 'No núcleo': ['Protão', 'Neutrão'], 'Na nuvem eletrónica': ['Eletrão'] }, 'Protões e neutrões no núcleo, eletrões à volta.'),
