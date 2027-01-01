@@ -3,6 +3,9 @@ const CONCURSOS = {
   milhao: ['Sobe ao Milhão', '12 perguntas, 3 ajudas e dois patamares seguros'],
   trunfo: ['O Grande Trunfo', '12 perguntas e 7 trunfos para cortar respostas erradas'],
   grupo: ['Quem Falha, Faz!', 'De 2 a 6 no mesmo iPad. Quem erra faz uma tarefa e o Mestre dá pontos'],
+  duelo: ['Duelo das Famílias', 'Duas equipas descobrem as respostas escondidas no quadro'],
+  imperio: ['Império dos Tostões', 'Tabuleiro: compra ruas, cobra rendas e responde para não falir'],
+  hercules: ['Hércules e os Três Mundos', 'Saga: vence monstros na Terra, no Submundo e no Olimpo'],
   salto: ['O Resgate no Castelo', '10 níveis de saltos, poderes, labirintos e chefes']
 };
 const MILHOES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 64000, 250000, 1000000];
@@ -55,7 +58,7 @@ function avisoEtapa(escolha) {
 function cartoesConcursos() {
   const rec = save.rec || {};
   return `<h2>Outros jogos</h2><div class="banners">${Object.entries(CONCURSOS).map(([id, [nome, desc]]) =>
-    `<button class="banner conc ${id}" data-a="cx" data-v="abrir" data-i="${id}"><span class="ico" aria-hidden="true">${{ milhao: '💰', trunfo: '🃏', grupo: '🎉', salto: '🏰' }[id]}</span><span><b>${nome}</b><small>${desc}</small>${rec[id] ? `<small>O teu recorde: ${moedas(rec[id])} moedas</small>` : ''}</span></button>`).join('')}</div>`;
+    `<button class="banner conc ${id}" data-a="cx" data-v="abrir" data-i="${id}"><span class="ico" aria-hidden="true">${{ milhao: '💰', trunfo: '🃏', grupo: '🎉', salto: '🏰', duelo: '👨‍👩‍👧', imperio: '🎲', hercules: '🦁' }[id]}</span><span><b>${nome}</b><small>${desc}</small>${rec[id] ? `<small>O teu recorde: ${moedas(rec[id])} moedas</small>` : ''}</span></button>`).join('')}</div>`;
 }
 
 function novoGrupo() {
@@ -68,6 +71,7 @@ function verConcurso() {
   const [nome, desc] = CONCURSOS[S.jogo];
   let h = topbar() + `<h2>${nome}</h2>`;
   if (S.jogo === 'grupo') return h + verGrupo();
+  if (NOVOS[S.jogo]) return h + NOVOS[S.jogo].ver();
   const mil = S.jogo === 'milhao', salto = S.jogo === 'salto';
   if (salto && S.fase === 'jogar') return h + '<div id="salto"></div>';
   if (salto) {
@@ -172,6 +176,11 @@ function concurso(d) {
   if (S.view !== 'conc') return;
   if ((v === 'comecar' || v === 'continuar') && Avaliacao.pendente()) { S = { view: 'home' }; render(); return scrollTo(0, 0) }
   const grupo = S.jogo === 'grupo', mil = S.jogo === 'milhao';
+  if (NOVOS[S.jogo]) {
+    if (v === 'materia') S.escolha = d.i; else NOVOS[S.jogo].acao(v, d);
+    render(); if (['comecar', 'seguir', 'avancar'].includes(v)) scrollTo(0, 0);
+    return;
+  }
   if (v === 'ouvir') return dizer(`voz/${S.q.p.som}.mp3`, () => {});
   if (grupo && S.fase === 'montar') lerMontagem();
   if (v === 'materia') S.escolha = d.i;

@@ -25,7 +25,8 @@ const Espetaculo = (() => {
 
   /* ---------- apresentadores (originais) ---------- */
   const APRESENTA = {
-    milhao: { nome: 'Barão Dobrão', fato: '#3a2a78', cabelo: '#d9d9e8', extra: '<path d="M28 22h40l-4-18H32z" fill="#1b1440"/><rect x="22" y="20" width="52" height="5" rx="2" fill="#1b1440"/><rect x="31" y="15" width="34" height="5" fill="#ffd447"/><circle cx="58" cy="44" r="8" fill="none" stroke="#ffd447" stroke-width="2"/>' },
+    milhao: { nome: 'Rei Midas', fato: '#d9a212', cabelo: '#ffd447', extra: '<path d="M27 27l-2-22 12 11 11-15 11 15 12-11-2 22z" fill="#ffd447" stroke="#a8760a" stroke-width="2"/><circle cx="48" cy="19" r="3" fill="#d8344f"/><path d="M28 39h18q0 11-9 11t-9-11zM51 39h18q0 11-9 11t-9-11z" fill="#111426" stroke="#ffd447" stroke-width="2"/><path d="M46 41h5M28 40l-5-2M69 40l5-2" stroke="#ffd447" stroke-width="2"/><path d="M33 42l5-1M56 42l5-1" stroke="#fff" stroke-width="1.5"/><path d="M34 66q14 26 28 0q-14 8-28 0z" fill="#e8b422"/>' },
+    minel: { nome: 'Minel Tostões', fato: '#8a3b2f', cabelo: '#3d2a20', extra: '<path d="M23 31q4-20 28-19t25 17q-14-5-27-4t-26 6z" fill="#2f7d52"/><rect x="66" y="27" width="16" height="5" rx="2" fill="#256040"/><path d="M33 55q8-8 15 0q7-8 15 0q-7 7-15 2q-8 5-15-2z" fill="#3d2a20"/><circle cx="48" cy="100" r="9" fill="#ffd447" stroke="#a8760a" stroke-width="2"/><text x="48" y="104" text-anchor="middle" font-size="11" fill="#6b4a00">T</text>' },
     trunfo: { nome: 'Mestre Guizo', fato: '#0f7a5a', cabelo: '#6b3b1f', extra: '<path d="M26 28Q10 4 38 16Q48-2 58 16Q86 4 70 28z" fill="#d8344f"/><circle cx="15" cy="9" r="5" fill="#ffd447"/><circle cx="48" cy="4" r="5" fill="#ffd447"/><circle cx="81" cy="9" r="5" fill="#ffd447"/>' }
   };
   const boneco = j => { const a = APRESENTA[j]; return `<svg viewBox="0 0 96 124" aria-hidden="true"><g class="boneco">
@@ -33,6 +34,7 @@ const Espetaculo = (() => {
     <circle cx="48" cy="46" r="24" fill="#f2c39b"/><path d="M24 42Q26 20 48 20T72 42Q60 30 48 30T24 42z" fill="${a.cabelo}"/>
     <circle cx="39" cy="44" r="3" fill="#222"/><circle cx="58" cy="44" r="3" fill="#222"/><ellipse class="boca" cx="48" cy="58" rx="8" ry="5" fill="#7a2335"/>${a.extra}</g></svg>` };
   const REGRAS = {
+    minel: ['Lança o dado e anda pelo tabuleiro. Passar na partida dá 200 tostões.', 'Numa casa livre, acerta na pergunta para a comprares.', 'Na casa de outro pagas renda. Se acertares, pagas só metade.', 'Na tua casa, acertar faz subir a renda. Ao fim de 8 voltas ganha quem tiver mais.'],
     milhao: ['São 12 perguntas e cada uma vale mais do que a anterior.', 'A cada resposta certa chove dinheiro e a tua estátua de ouro cresce.',
       'Nos 500 e nos 8000 há um patamar seguro. Podes parar quando quiseres.', 'Tens três ajudas: cortar duas, perguntar à família e trocar a pergunta.'],
     trunfo: ['São 12 perguntas e começas com 7 trunfos. Cada trunfo corta uma resposta errada.', 'Cada resposta certa enche o pote. Um erro tira moedas e custa trunfos.',
@@ -162,5 +164,5 @@ const Espetaculo = (() => {
   const pergunta = q => falar(textoP(q.p) + (q.p.m ? '. ' + q.p.m : '') + '. As respostas são: ' + q.opts.map(o => o.t).join('; '));
 
   addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.a && b.dataset.a !== 'cx') calar() }, true);
-  return { explicar, regras, mesa, pergunta, falar, calar, som, lancar, trovao };
+  return { explicar, regras, mesa, pergunta, falar, calar, som, lancar, trovao, palco, cena };
 })();
