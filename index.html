@@ -89,6 +89,19 @@ sub,sup{font-size:.6em;line-height:0}
 body.camoes{--bg:#3b1f4a}
 .banner.camoes{background:#6a2f5a}.camoes .faixa{background:#6a2f5a}
 .poema{font:600 clamp(18px,3.4vw,24px)/1.7 var(--display)}.epopeia{max-width:220px}.seringa{width:150px}
+/* concursos */
+body.outros{--bg:#14204a}
+.banner.conc{grid-template-columns:70px 1fr}.banner.milhao{background:#123a8c}.banner.trunfo{background:#7a1f3d}.banner.grupo{background:#8a5200}.ico{font-size:46px;text-align:center}
+.concurso{display:grid;gap:14px}@media(min-width:760px){.concurso{grid-template-columns:170px 1fr;align-items:start}}
+.escada{list-style:none;padding:8px;margin:0;background:#0004;border-radius:14px;color:#fff;font:700 17px var(--display);text-align:right;font-variant-numeric:tabular-nums}.escada li{padding:3px 10px;border-radius:8px}
+.escada li.seguro{color:var(--sun)}.escada li.ganho{opacity:.5}.escada li.aqui{background:var(--sun);color:var(--ink)}
+@media(max-width:759px){.escada{display:flex;flex-direction:row-reverse;flex-wrap:wrap;justify-content:center;gap:10px;font-size:15px}.escada li:not(.aqui):not(.seguro){display:none}.escada:not(:has(.aqui)){display:none}}
+.ans.sel{outline:5px solid #fff}.banner.salto{background:#1f6b45}
+.salto{display:grid;gap:10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tela{position:relative;min-height:min(70vh,420px);display:flex;flex-direction:column;justify-content:center}
+.tela canvas{width:100%;height:auto;border-radius:14px;border:4px solid #000;display:block}
+.popup{position:absolute;inset:0;overflow:auto;background:#000a;border-radius:14px;padding:10px}.popup .card{margin:auto;max-width:600px}.popup .answers{width:100%}.popup .ans{min-height:64px;font-size:20px}
+.comandos{display:flex;justify-content:space-between;gap:12px}.comandos button{touch-action:none;background:var(--sun);color:var(--ink);font:800 26px var(--display);min-width:84px;min-height:76px;box-shadow:0 5px 0 #0006}.comandos div{display:flex;gap:12px}.comandos>button{min-width:170px}@media(max-width:480px){.comandos button{min-width:70px}.comandos>button{min-width:130px}.comandos,.comandos div{gap:8px}}.dica{font-size:14px;opacity:.7;text-align:center}
+.ctl button[data-v=feita],.ctl button[data-v=metade],.ctl button[data-v=familia],.ctl button[data-v=trocar],.ctl button[data-v=trunfo],.ctl button[data-v=mais],.ctl button[data-v=menos]{background:var(--ink);color:#fff;border:2px solid #fff5}.tarefa .poema{margin:8px 0}textarea{font:inherit;font-size:16px;padding:10px;border-radius:12px;border:2px solid #b9bde0;width:100%}
 /* desafios */
 .desafio{display:grid;gap:12px}.desafio.pares{grid-template-columns:1fr 1fr}.desafio.pares>div{display:grid;gap:10px;align-content:start}
 .carta{background:#fff;color:#1a1c3a;border-radius:14px;padding:12px 14px;min-height:52px;font-weight:700;box-shadow:0 4px 0 #0005;border:3px solid transparent}
@@ -127,6 +140,8 @@ input{font:inherit;padding:10px 14px;min-height:48px;border-radius:12px;border:0
 <script src="camoes.js"></script>
 <script src="desafios.js"></script>
 <script src="conta.js"></script>
+<script src="concursos.js"></script>
+<script src="plataforma.js"></script>
 <script>
 const app=document.getElementById('app');
 const SHAPES=['▲','◆','●','■'], TEMPO=45, VIDAS=3;
@@ -230,9 +245,11 @@ setInterval(()=>{
   if(!save.musica||!audio||audio.state!=='running'||document.hidden)return;
   let rapido=S.view==='play'&&S.erros>=2?.13:.17; /* acelera quando só resta uma vida */
   if(ehCamoes()&&S.view==='play'){const resta=vidas()-S.erros;rapido=resta<=1?.11:resta===2?.135:resta===3?.155:.175}
+  const tenso=S.view==='conc'&&S.jogo==='milhao'&&S.fase==='jogar';
+  if(tenso)rapido=S.i>=8?.12:S.i>=4?.14:.17;
   if(quando<audio.currentTime)quando=audio.currentTime+.05;
   while(quando<audio.currentTime+.4){
-    const lab=ehCurie(), cam=ehCamoes(), m=(cam?MELODIA_R:lab?MELODIA_C:MELODIA)[passo%32];
+    const lab=ehCurie()||tenso, cam=ehCamoes(), m=(cam?MELODIA_R:lab?MELODIA_C:MELODIA)[passo%32];
     const v=fala?.25:1; /* baixa a música enquanto há voz */
     if(m)nota(hz(m),quando,rapido*.9,.05*v,'square');
     if(passo%2===0)nota(hz((cam?BAIXO_R:lab?BAIXO_C:BAIXO)[(passo/2)%16]),quando,rapido*1.6,.09*v,'triangle');
@@ -432,6 +449,7 @@ function render(){
   let h='';
   document.body.classList.toggle('curie',ehCurie());
   document.body.classList.toggle('camoes',ehCamoes());
+  document.body.classList.toggle('outros',S.view==='conc');
   if(!conta){app.innerHTML=entrada();return}
   if(S.view==='home'){
     h=`<h1>Desafio <span>${conta.ano?conta.ano+'.º Ano':'das Salas'}</span></h1>
@@ -439,6 +457,7 @@ function render(){
     <h2>Escolhe a matéria</h2><div class="banners">${MATERIAS.map((M,m)=>{if(!materias().includes(M))return '';
       const quem={curie:['com a Madame Curie',()=>retratoCurie('ideia',save.vampira?3:0)],camoes:['com o Camões zombie',()=>retratoCamoes('ideia',1)]}[M.personagem]||['com o Einstein',()=>retrato('ideia')];
       return `<button class="banner ${M.personagem||'einstein'}" data-a="materia" data-m="${m}">${quem[1]()}<span><b>${M.curto||'Matemática'}</b><small>${quem[0]} · ${anoDe(M)}.º ano</small><small>${M.missoes.filter(x=>save.cups[x.id]).length} de ${M.missoes.length} salas · ${pontos(M)} pontos</small></span></button>`}).join('')}</div>
+    ${cartoesConcursos()}
     <div class="bar"><button class="pill" data-a="pontos">⭐ Pontos</button><button class="pill" data-a="ranking">🥇 Ranking</button><button class="pill" data-a="painel">📈 O meu painel</button><button class="pill" data-a="premios">🏆 Taças e medalhas</button></div>${som()}`;
   }
   if(S.view==='materia'){
@@ -496,7 +515,9 @@ function render(){
      ${S.fugiu&&!ult?`<button class="go" data-a="start" data-m="${S.m}" data-k="${S.k+1}">Próxima sala</button>`:''}
      <button class="${S.fugiu?'pill':'go'}" data-a="start" data-m="${S.m}" data-k="${S.k}">${S.fugiu?'Repetir esta sala':c?'💉 Dar o soro e recomeçar':'Tentar outra vez'}</button></div>`;
   }
+  if(S.view==='conc')h=verConcurso();
   app.innerHTML=h;
+  if(S.view==='conc'&&S.jogo==='salto'&&S.fase==='jogar')montarSalto(document.getElementById('salto'),S);
   if(S.view==='intro')abrirAula(document.getElementById('aula'),mission().licoes,0);
   if(S.view==='end'&&ehCamoes()&&S.fugiu&&S.k===MATERIAS[S.m].missoes.length-1&&!S.recitou){S.recitou=true;recitar()}
 }
@@ -508,6 +529,7 @@ document.addEventListener('click',e=>{
   if(!a)return; /* botões de formulário */
   if(a==='separador'){S.alc=document.getElementById('alc').value;S.criar=!!d.v;S.erro='';return render()}
   if(a==='ano'){S.alc=document.getElementById('alc').value;S.ano=+d.v;S.erro='';return render()}
+  if(a==='cx'){fecharAula();return concurso(d)}
   if(a==='poema')return recitar();
   if(a==='ouvir')return dizer(`voz/${S.qs[S.i].p.som}.mp3`,()=>{});
   if(a==='convidado'){conta={convidado:true};escrever(SESSAO,conta);S={view:'home'};return render()}

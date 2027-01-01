@@ -1,0 +1,225 @@
+/* Outros jogos com as perguntas das salas: Sobe ao Milhão, O Grande Trunfo, Quem Falha, Faz! e o de plataformas (plataforma.js) */
+const CONCURSOS = {
+  milhao: ['Sobe ao Milhão', '12 perguntas, 3 ajudas e dois patamares seguros'],
+  trunfo: ['O Grande Trunfo', '12 perguntas e 7 trunfos para cortar respostas erradas'],
+  grupo: ['Quem Falha, Faz!', 'De 2 a 6 no mesmo iPad. Quem erra faz uma tarefa e o Mestre dá pontos'],
+  salto: ['Cookie e o Castelo', 'Saltos, borrões de tinta e uma princesa para salvar']
+};
+const MILHOES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 64000, 250000, 1000000];
+const SEGUROS = [3, 7]; /* posições na escada */
+const ARVORE = [0, 50, 100, 250, 500, 1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000];
+/* estas só se respondem com o texto da sala à frente */
+const COM_TEXTO = ['pt-natal-p0', 'pt-natal-p2', 'pt-final-p0', 'pt-final-p2', 'pt-final-p3'];
+/* tarefas criativas, avaliadas pelo Mestre (uma pessoa da mesa que não é quem as faz) */
+const TAREFAS = ['Em 30 segundos, constrói a torre mais alta com coisas que não se partam.', 'Convence o Mestre a comprar um objeto qualquer da mesa.',
+  'Inventa um hino para o Mestre e canta-o.', 'Faz o Mestre rir sem falar e sem lhe tocar.', 'Traz em 30 segundos a coisa mais amarela da casa.',
+  'Imita um animal até o Mestre adivinhar qual é.', 'Desenha o Mestre de olhos fechados.', 'Apresenta o boletim do tempo como se viesse aí um furacão.',
+  'Faz o elogio mais exagerado que conseguires a quem está à tua direita.', 'Equilibra um livro na cabeça e dá uma volta à mesa.',
+  'Diz dez nomes de animais em 15 segundos.', 'Transforma um guardanapo numa escultura e explica o que é.'];
+
+const moedas = n => n.toLocaleString('pt-PT');
+const nomeM = M => M.id === 'racionais' || !M.curto ? 'Matemática' : M.curto;
+const indicesDe = escolha => escolha === 'mix' ? MATERIAS.map((M, i) => i).filter(i => materias().includes(MATERIAS[i])) : [+escolha];
+const banco = indices => indices.flatMap(m => MATERIAS[m].missoes.flatMap((s, k) => s.perguntas.filter(p => !COM_TEXTO.includes(p.som))
+  .map(p => ({ p, nivel: k / Math.max(1, MATERIAS[m].missoes.length - 1) }))));
+/* 12 perguntas da mais fácil (primeiras salas) para a mais difícil (últimas), mais reservas para trocar */
+function escada(escolha) {
+  const l = banco(indicesDe(escolha)).map(x => ({ ...x, o: x.nivel + Math.random() * .2 })).sort((a, b) => a.o - b.o);
+  const qs = [], reservas = [];
+  for (let i = 0; i < 12; i++) {
+    const [a, b] = shuffle(l.slice(Math.floor(i * l.length / 12), Math.floor((i + 1) * l.length / 12)));
+    qs.push(a.p); reservas.push((b || a).p);
+  }
+  return { qs, reservas };
+}
+
+const textoP = p => p.q || (p.p ? 'Que propriedade foi usada?' : 'Quanto dá?');
+const pergunta = p => `<div class="card q"><p>${fmt(textoP(p))}</p>${p.m ? `<div class="math">${fmt(p.m)}</div>` : ''}${p.som ? '<button class="ver" data-a="cx" data-v="ouvir">🔊 Ouvir</button>' : ''}</div>`;
+const respostas = (q, o) => `<div class="answers">${q.opts.map((x, n) => {
+  const fora = (o.cortadas || []).includes(n);
+  const classe = o.feito ? (x.ok ? 'ok' : n === o.sel ? 'no' : '') : n === o.sel ? 'sel' : '';
+  return `<button class="ans ${classe}" data-a="cx" data-v="sel" data-n="${n}" ${o.feito || fora ? 'disabled' : ''}><span class="s" aria-hidden="true">${o.feito && x.ok ? '✓' : SHAPES[n]}</span><span>${fora ? '' : fmt(x.t)}</span></button>`;
+}).join('')}</div>`;
+const botao = (v, t, extra = '', classe = 'go') => `<button class="${classe}" data-a="cx" data-v="${v}" ${extra}>${t}</button>`;
+const chips = (v, lista, atual, n = '') => `<div class="temas">${lista.map(([id, t]) => `<button type="button" data-a="cx" data-v="${v}" data-i="${id}" data-n="${n}" aria-pressed="${String(id) === String(atual)}">${t}</button>`).join('')}</div>`;
+
+function cartoesConcursos() {
+  const rec = save.rec || {};
+  return `<h2>Outros jogos</h2><div class="banners">${Object.entries(CONCURSOS).map(([id, [nome, desc]]) =>
+    `<button class="banner conc ${id}" data-a="cx" data-v="abrir" data-i="${id}"><span class="ico" aria-hidden="true">${{ milhao: '💰', trunfo: '🃏', grupo: '🎉', salto: '🐶' }[id]}</span><span><b>${nome}</b><small>${desc}</small>${rec[id] ? `<small>O teu recorde: ${moedas(rec[id])} moedas</small>` : ''}</span></button>`).join('')}</div>`;
+}
+
+function novoGrupo() {
+  let t; try { t = localStorage.getItem('desafio-tarefas') } catch (e) {}
+  const mat = String(MATERIAS.findIndex(M => materias().includes(M)));
+  return { jogo: 'grupo', fase: 'montar', jogadores: [{ nome: conta.alcunha || '', mat }, { nome: '', mat: 'mix' }], rondas: 5, tarefas: t || TAREFAS.join('\n'), erro: '' };
+}
+
+function verConcurso() {
+  const [nome, desc] = CONCURSOS[S.jogo];
+  let h = topbar() + `<h2>${nome}</h2>`;
+  if (S.jogo === 'grupo') return h + verGrupo();
+  const mil = S.jogo === 'milhao', salto = S.jogo === 'salto';
+  if (salto && S.fase === 'jogar') return h + '<div id="salto"></div>';
+  if (S.fase === 'montar') {
+    const ops = materias().map(M => [MATERIAS.indexOf(M), nomeM(M)]);
+    if (ops.length > 1) ops.push(['mix', 'Tudo misturado']);
+    return h + `<div class="card form"><p>${desc}. Estas moedas são só de brincar e não contam para o ranking das salas.${salto ? ' Salta contra os blocos ? para responder: cada certa dá uma chave e são precisas 3 para abrir a porta.' : ''}</p>
+      <p ${salto ? 'hidden' : ''}>${mil ? 'Podes parar quando quiseres e ficas com o que já ganhaste. Se errares, desces até ao último patamar seguro (500 ou 8000).' : 'Cada trunfo corta uma resposta errada. Um erro custa 3 trunfos; se não os tiveres, cada trunfo em falta faz-te descer um degrau.'}</p>
+      <b>Matéria</b>${chips('materia', ops, S.escolha)}</div>${botao('comecar', 'Começar')}`;
+  }
+  if (S.fase === 'fim') return h + `<div class="center"><h3>${S.titulo}</h3><div class="big">${moedas(S.premio)}</div><p>moedas${S.premio && S.premio >= S.antigo ? ' · é o teu recorde!' : ' · o teu recorde: ' + moedas(Math.max(S.antigo, S.premio))}</p>
+    ${S.falhada ? `<div class="card falhas"><h3>Para rever</h3><div>${fmt(textoP(S.falhada))}<br>${S.falhada.m ? `<b>${fmt(S.falhada.m)}</b><br>` : ''}${fmt(S.falhada.e)}</div></div>` : ''}
+    ${botao('abrir', 'Jogar outra vez', `data-i="${S.jogo}"`)}</div>`;
+  const q = S.q, feito = S.feito;
+  const degraus = (mil ? MILHOES : ARVORE.slice(1)).map((v, i) => {
+    const aqui = mil ? i === S.i : i === S.nivel - 1;
+    return `<li class="${aqui ? 'aqui' : ''} ${mil && SEGUROS.includes(i) ? 'seguro' : ''} ${(mil ? i < S.i : i < S.nivel - 1) ? 'ganho' : ''}">${moedas(v)}</li>`;
+  }).reverse().join('');
+  const ajudas = mil ? `<div class="ctl">
+      ${botao('metade', '✂️ Corta duas', S.ajudas.metade || feito ? 'disabled' : '', '')}
+      ${botao('familia', '📞 Pergunta à família', S.ajudas.familia || feito ? 'disabled' : '', '')}
+      ${botao('trocar', '🔁 Troca a pergunta', S.ajudas.trocar || feito ? 'disabled' : '', '')}</div>`
+    : `<div class="ctl">${botao('trunfo', `🃏 Usar um trunfo (${S.trunfos})`, feito || !S.trunfos || S.cortadas.length > 2 ? 'disabled' : '', '')}
+      ${botao('familia', '⭐ Super Trunfo', S.ajudas.familia || feito ? 'disabled' : '', '')}</div>`;
+  const final = !feito ? (S.sel != null ? botao('final', 'É a minha resposta final') : '') + (mil && S.i ? botao('parar', `Parar e ficar com ${moedas(MILHOES[S.i - 1])}`, '', 'pill') : '')
+    : `<div class="card fb" role="status"><h3>${S.certo ? 'Certo!' : mil ? 'Errado!' : `Errado! −${S.gastos} ${S.gastos === 1 ? 'trunfo' : 'trunfos'}${S.desceu ? ` e desces ${S.desceu} ${S.desceu > 1 ? 'degraus' : 'degrau'}` : ''}`}</h3><div>${fmt(q.p.e)}</div>${botao('seguir', 'Continuar')}</div>`;
+  return h + `<div class="bar"><b>Pergunta ${S.i + 1} de 12</b><b>${mil ? 'Vale ' + moedas(MILHOES[S.i]) : 'Tens ' + moedas(ARVORE[S.nivel])} moedas</b></div>
+    <div class="concurso"><ol class="escada" aria-label="Escada de prémios">${degraus}</ol><div class="missoes">
+    ${S.relogio != null ? `<div class="aviso" id="relogio">Chama alguém! ⏱ ${S.relogio} s</div>` : ''}
+    ${pergunta(q.p)}${ajudas}${respostas(q, S)}${final}</div></div>`;
+}
+
+function verGrupo() {
+  if (S.fase === 'montar') {
+    const ops = [...MATERIAS.map((M, i) => [i, `${nomeM(M)} ${anoDe(M)}.º`]), ['mix', 'Mistura']];
+    return `<form class="card form" onsubmit="return false">${S.jogadores.map((j, i) => `<label for="j${i}">Jogador ${i + 1}</label><input id="j${i}" maxlength="16" value="${esc(j.nome)}">${chips('mat', ops, j.mat, i)}`).join('')}
+      <div class="ctl">${botao('mais', '+ Jogador', S.jogadores.length > 5 ? 'disabled' : '', '')}${botao('menos', '− Jogador', S.jogadores.length < 3 ? 'disabled' : '', '')}</div>
+      <p>Certa vale 3 pontos. Quem falha faz uma tarefa e o Mestre dá 0, 1 ou 2 pontos conforme a atuação.</p>
+      <b>Perguntas a cada um</b>${chips('rondas', [[3, '3'], [5, '5'], [8, '8']], S.rondas)}
+      <label for="tarefas">Tarefas para quem falha (uma por linha, muda à vontade)</label><textarea id="tarefas" rows="8">${esc(S.tarefas)}</textarea>
+      <p class="erro" role="alert">${S.erro}</p></form>${botao('comecar', 'Começar')}`;
+  }
+  const j = S.jogadores[S.vez], ronda = Math.floor(S.turno / S.jogadores.length) + 1;
+  const placar = `<div class="card"><table class="quadro">${[...S.jogadores].sort((a, b) => b.pontos - a.pontos).map(x => `<tr class="${x === j && S.fase !== 'fim' ? 'eu' : ''}"><td>${esc(x.nome)}</td><td>${x.pontos}</td></tr>`).join('')}</table></div>`;
+  if (S.fase === 'fim') {
+    const top = Math.max(...S.jogadores.map(x => x.pontos)), v = S.jogadores.filter(x => x.pontos === top).map(x => esc(x.nome));
+    return `<div class="center"><div class="big">🏆</div><h3>${top ? v.join(' e ') + (v.length > 1 ? ' empataram!' : ' ganhou!') : 'Zero pontos para todos. O Mestre não perdoa!'}</h3></div>${placar}${botao('abrir', 'Jogar outra vez', 'data-i="grupo"')}`;
+  }
+  const cab = `<div class="bar"><b>Volta ${ronda} de ${S.rondas}</b><b>Vez de ${esc(j.nome)}</b></div>`;
+  if (S.fase === 'passa') return cab + `<div class="center card"><h3>Passa o iPad a ${esc(j.nome)}</h3>${botao('ver', 'Ver a minha pergunta')}</div>${placar}`;
+  if (S.fase === 'tarefa') return cab + `<div class="center card tarefa"><h3>${esc(j.nome)}, tarefa!</h3><p class="poema">${esc(S.tarefa)}</p><b>Mestre, quanto vale?</b><div class="ctl">${[0, 1, 2].map(n => botao('feita', `${n} ${n === 1 ? 'ponto' : 'pontos'}`, `data-n="${n}"`, '')).join('')}</div>${botao('outra', 'Outra tarefa (só uma vez por jogo)', j.trocou ? 'disabled' : '', 'ver')}</div>${placar}`;
+  const q = S.q;
+  return cab + pergunta(q.p) + respostas(q, S) + (!S.feito ? (S.sel != null ? botao('final', 'Responder') : '')
+    : `<div class="card fb" role="status"><h3>${S.certo ? 'Certo! +3 pontos' : 'Errado!'}</h3><div>${fmt(q.p.e)}</div>${botao('seguir', S.certo ? 'Próximo jogador' : 'Tirar uma tarefa')}</div>`) + placar;
+}
+
+let tictac = null;
+const limpaPergunta = () => { clearInterval(tictac); Object.assign(S, { sel: null, feito: false, certo: false, cortadas: [], relogio: null }) };
+const nova = p => { limpaPergunta(); S.q = prep(p) };
+function acabar(premio, titulo) {
+  clearInterval(tictac);
+  S.fase = 'fim'; S.premio = premio; S.titulo = titulo;
+  S.antigo = (save.rec || {})[S.jogo] || 0;
+  save.rec = { ...save.rec, [S.jogo]: Math.max(S.antigo, premio) }; persist();
+}
+function tarefaNova(menos) {
+  const l = S.tarefas.split('\n').map(x => x.trim()).filter(Boolean);
+  const outras = l.filter(x => x !== menos);
+  if (!S.monte || !S.monte.length) S.monte = shuffle(outras.length ? outras : l.length ? l : TAREFAS);
+  return S.monte.pop();
+}
+/* guarda o que está escrito antes de redesenhar o ecrã */
+function lerMontagem() {
+  S.jogadores.forEach((j, i) => { const e = document.getElementById('j' + i); if (e) j.nome = e.value });
+  const t = document.getElementById('tarefas'); if (t) S.tarefas = t.value;
+}
+function perguntaDoJogador() {
+  const j = S.jogadores[S.vez];
+  if (!j.monte.length) j.monte = shuffle(banco(indicesDe(j.mat)).map(x => x.p));
+  nova(j.monte.pop()); S.fase = 'jogar';
+}
+
+function concurso(d) {
+  const v = d.v;
+  if (v === 'abrir') {
+    clearInterval(tictac);
+    S = { view: 'conc', ...(d.i === 'grupo' ? novoGrupo() : { jogo: d.i, fase: 'montar', escolha: String(MATERIAS.findIndex(M => materias().includes(M))) }) };
+    render(); return scrollTo(0, 0);
+  }
+  if (S.view !== 'conc') return;
+  const grupo = S.jogo === 'grupo', mil = S.jogo === 'milhao';
+  if (v === 'ouvir') return dizer(`voz/${S.q.p.som}.mp3`, () => {});
+  if (grupo && S.fase === 'montar') lerMontagem();
+  if (v === 'materia') S.escolha = d.i;
+  if (v === 'mat') S.jogadores[+d.n].mat = d.i;
+  if (v === 'rondas') S.rondas = +d.i;
+  if (v === 'mais') S.jogadores.push({ nome: '', mat: 'mix' });
+  if (v === 'menos') S.jogadores.pop();
+  if (v === 'comecar' && grupo) {
+    const nomes = S.jogadores.map(j => esc(j.nome.trim()));
+    if (nomes.some(n => !n) || new Set(nomes.map(n => n.toLowerCase())).size < nomes.length) S.erro = 'Cada jogador precisa de um nome diferente.';
+    else {
+      try { localStorage.setItem('desafio-tarefas', S.tarefas) } catch (e) {}
+      S.jogadores = S.jogadores.map((j, i) => ({ nome: nomes[i], mat: j.mat, pontos: 0, monte: [], trocou: false }));
+      Object.assign(S, { fase: 'passa', turno: 0, vez: 0, erro: '', monte: [] });
+    }
+  } else if (v === 'comecar' && S.jogo === 'salto') {
+    S.fase = 'jogar';
+  } else if (v === 'comecar') {
+    Object.assign(S, { ...escada(S.escolha), fase: 'jogar', i: 0, nivel: 0, trunfos: 7, ajudas: {}, falhada: null });
+    nova(S.qs[0]);
+  }
+  if (v === 'ver') perguntaDoJogador();
+  if (v === 'sel' && !S.feito) S.sel = +d.n;
+  if (v === 'final' && !S.feito && S.sel != null) {
+    clearInterval(tictac); S.relogio = null;
+    S.feito = true; S.certo = S.q.opts[S.sel].ok;
+    if (grupo) { if (S.certo) S.jogadores[S.vez].pontos += 3 }
+    else if (!S.certo) {
+      S.falhada = S.q.p;
+      if (!mil) { S.gastos = Math.min(3, S.trunfos); S.trunfos -= S.gastos; S.desceu = Math.min(3 - S.gastos, S.nivel); S.nivel -= S.desceu }
+    } else if (!mil) S.nivel++;
+    beep(S.certo ? [523, 659, 784] : [220, 165]);
+  }
+  if (v === 'seguir' && S.feito) {
+    if (grupo) {
+      if (S.certo) proximo(); else { S.tarefa = tarefaNova(); S.fase = 'tarefa' }
+    } else if (mil && !S.certo) {
+      const seguro = [...SEGUROS].reverse().find(i => i < S.i);
+      acabar(seguro == null ? 0 : MILHOES[seguro], 'Ficaste pelo caminho');
+    } else if (S.i === 11) {
+      acabar(mil ? MILHOES[11] : ARVORE[S.nivel], mil ? 'MILHÃO! Chegaste ao topo!' : S.nivel === 12 ? 'Topo da árvore!' : 'Fim do jogo');
+      beep([523, 659, 784, 1047]);
+    } else nova(S.qs[++S.i]);
+  }
+  if (v === 'parar' && mil && S.i && !S.feito) acabar(MILHOES[S.i - 1], 'Paraste a tempo');
+  if (v === 'feita') { S.jogadores[S.vez].pontos += +d.n; proximo() }
+  if (v === 'outra' && !S.jogadores[S.vez].trocou) { S.jogadores[S.vez].trocou = true; S.tarefa = tarefaNova(S.tarefa) }
+  if (v === 'metade' && !S.ajudas.metade) {
+    S.ajudas.metade = true;
+    const erradas = shuffle(S.q.opts.map((o, n) => n).filter(n => !S.q.opts[n].ok && !S.cortadas.includes(n)));
+    S.cortadas.push(...erradas.slice(0, 2)); if (S.cortadas.includes(S.sel)) S.sel = null;
+  }
+  if (v === 'trunfo' && S.trunfos && !S.feito) {
+    const n = shuffle(S.q.opts.map((o, n) => n).filter(n => !S.q.opts[n].ok && !S.cortadas.includes(n)))[0];
+    if (n != null) { S.trunfos--; S.cortadas.push(n); if (S.sel === n) S.sel = null }
+  }
+  if (v === 'trocar' && !S.ajudas.trocar) { S.ajudas.trocar = true; S.qs[S.i] = S.reservas[S.i]; nova(S.qs[S.i]) }
+  if (v === 'familia' && !S.ajudas.familia) {
+    S.ajudas.familia = true; S.relogio = 30;
+    const eu = S;
+    tictac = setInterval(() => {
+      if (S !== eu || eu.relogio == null) return clearInterval(tictac);
+      const el = document.getElementById('relogio');
+      if (--eu.relogio <= 0) { clearInterval(tictac); eu.relogio = 0 }
+      if (el) el.textContent = eu.relogio ? `Chama alguém! ⏱ ${eu.relogio} s` : 'Tempo! Agora decides tu.';
+    }, 1000);
+  }
+  render();
+  if (['comecar', 'seguir', 'feita', 'ver', 'parar'].includes(v)) scrollTo(0, 0);
+}
+function proximo() {
+  S.turno++; S.vez = S.turno % S.jogadores.length;
+  S.fase = S.turno >= S.rondas * S.jogadores.length ? 'fim' : 'passa';
+}
