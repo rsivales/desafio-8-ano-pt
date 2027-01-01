@@ -7,7 +7,7 @@ const CEUS = ['#8fd3ff', '#b7e0a8', '#5a4a6a', '#f2c48b', '#8fb0a0', '#3a2f63', 
 const CHAOS = ['#4c9a3f', '#2f6f3a', '#8a7a6a', '#a8762f', '#4f6b3a', '#555a70', '#7d828f', '#5b3f7a', '#6a5a50', '#6b2f3f'];
 const MONSTROS = { borrao: [28, 24, 1], lagarta: [40, 18, 1], porco: [32, 30, 0], soldado: [26, 40, 2], bruxa: [36, 30, 1], vampiro: [24, 38, 1], ogre: [40, 50, 3], fantasma: [28, 30, 0], morcego: [26, 18, 1], robo: [28, 30, 2] };
 const ENTRA = [['borrao'], ['lagarta'], ['porco', 'morcego'], ['soldado'], ['fantasma'], ['bruxa'], ['vampiro'], ['ogre'], ['robo'], []];
-const PODERES = { fogo: ['🔥', 'Fogo', 'Carrega em ✨ para lançar fogo. Destrói fantasmas.'], gigante: ['🍄', 'Gigante', 'Ficas com o dobro do tamanho e aguentas uma pancada.'], gelo: ['❄️', 'Gelo', 'Carrega em ✨ para congelar os vilões.'], raio: ['⚡', 'Eletricidade', 'Carrega em ✨ para eletrificar tudo à tua volta.'], voar: ['🪽', 'Voar', 'Mantém o salto carregado para voar durante 20 segundos.'], escudo: ['🛡️', 'Escudo', 'Ninguém te toca durante 15 segundos.'], iman: ['🧲', 'Íman', 'As moedas vêm ter contigo até ao fim do nível.'] };
+const PODERES = { fogo: ['🔥', 'Fogo', 'Carrega em ✨ para lançar fogo. Destrói fantasmas.'], gigante: ['🍄', 'Gigante', 'Durante 20 segundos ficas enorme: os vilões não te magoam e passas por cima dos buracos estreitos.'], gelo: ['❄️', 'Gelo', 'Carrega em ✨ para congelar os vilões.'], raio: ['⚡', 'Eletricidade', 'Carrega em ✨ para eletrificar tudo à tua volta.'], voar: ['🪽', 'Voar', 'Mantém o salto carregado para voar durante 20 segundos.'], escudo: ['🛡️', 'Escudo', 'Ninguém te toca durante 15 segundos.'], iman: ['🧲', 'Íman', 'As moedas vêm ter contigo até ao fim do nível.'], invisivel: ['👻', 'Invisibilidade', 'Durante 15 segundos os vilões não te veem nem te magoam.'], trovao: ['🌩️', 'Trovão', 'Carrega em ✨: cai um raio do céu e pulveriza os vilões por perto. Tens 3 raios.'], lingua: ['🐸', 'Língua de sapo', 'Carrega em ✨ para apanhar os vilões à tua frente e engoli-los.'] };
 const CHEFES = { 3: ['ogre', 'O Ogre Rei'], 7: ['bruxa', 'A Bruxa Suprema'], 9: ['sombra', 'O Senhor das Sombras'] };
 const LABIRINTOS = [2, 5, 8];
 const SOLO = 270, ALT = 320;
@@ -22,14 +22,14 @@ function criarNivel(n) {
   /* blocos primeiro: nunca ficam por cima de um buraco */
   const blocos = [];
   const bloco = (f, tipo, extra) => blocos.push({ x: Math.round(f * fim), y: 150, w: 32, h: 32, tipo, aberto: false, ...extra });
-  const pod = Object.keys(PODERES);
-  bloco(.14, 'poder', { poder: pod[(n * 2) % 7] }); bloco(.26, 'chave'); bloco(.40, 'vida'); bloco(.52, 'chave'); bloco(.64, 'poder', { poder: pod[(n * 2 + 1) % 7] }); bloco(.76, 'chave');
+  const pod = ['fogo', 'lingua', 'gigante', 'invisivel', 'trovao', 'gelo', 'raio', 'voar', 'escudo', 'iman'];
+  bloco(.14, 'poder', { poder: pod[(n * 2) % pod.length] }); bloco(.26, 'chave'); bloco(.40, 'vida'); bloco(.52, 'chave'); bloco(.64, 'poder', { poder: pod[(n * 2 + 1) % pod.length] }); bloco(.76, 'chave');
   if (n === 2 || n === 6) bloco(.87, 'amuleto', { teto: n === 2 ? 7 : 10 });
   const livre = (x, m) => blocos.every(b => Math.abs(b.x + 16 - x) > m);
   const buracos = [], largura = Math.min(104, 62 + n * 5);
   for (let i = 0; i < 300 && buracos.length < 2 + Math.floor(n * .7); i++) {
-    const a = Math.round(420 + R() * (fim - 750));
-    if (livre(a + largura / 2, largura / 2 + 70) && buracos.every(([p]) => Math.abs(p - a) > 260)) buracos.push([a, a + largura]);
+    const a = Math.round(420 + R() * (fim - 750)), vao = buracos.length % 2 ? largura : 56;
+    if (livre(a + vao / 2, vao / 2 + 70) && buracos.every(([p]) => Math.abs(p - a) > 260)) buracos.push([a, a + vao]);
   }
   buracos.sort((a, b) => a[0] - b[0]);
   const plataformas = [];
@@ -99,8 +99,8 @@ function montarSalto(el, jogo) {
   const botaoP = el.querySelector('.poder'), botaoB = el.querySelector('.baixo'), rotuloS = el.querySelector('.saltar span');
   const quem = jogo.heroi, quemSalvar = jogo.alvo, lendario = !!jogo.lendario, vezes = lendario ? 2 : 1;
   const teclas = {}, banca = banco(indicesDe(jogo.escolha)), usadas = new Set();
-  let n = 0, L, p, lab = null, vidas = 3, teto = 5, chaves = 0, pontos = 0, aoEntrar = 0, ajudas = 3;
-  let pausa = false, cam = 0, t = 0, antes = null, sobra = 0, tiros = [], clarao = 0;
+  let n = 0, L, p, lab = null, vidas = 3, teto = 5, chaves = 0, pontos = 0, aoEntrar = 0, ajudas = 2;
+  let pausa = false, cam = 0, t = 0, antes = null, sobra = 0, tiros = [], clarao = 0, raios = [];
 
   const pergunta_ = dificil => {
     let l = banca.filter(x => (x.nivel >= .6) === dificil && !usadas.has(x.p));
@@ -108,9 +108,9 @@ function montarSalto(el, jogo) {
     if (!l.length) { usadas.clear(); l = banca }
     const x = shuffle(l)[0].p; usadas.add(x); return x;
   };
-  const temAtaque = () => p && ['fogo', 'gelo', 'raio'].includes(p.poder);
+  const temAtaque = () => p && ['fogo', 'gelo', 'raio', 'trovao', 'lingua'].includes(p.poder);
   function placar() {
-    hud.innerHTML = `<b>${n + 1}. ${NOMES[n]}</b><b class="vidas">❤ ${vidas}/${teto}</b><b>${lab ? 'Labirinto' : `🔑 ${chaves}/3`}</b><b>${p && p.poder ? PODERES[p.poder][0] + (p.tempo ? ' ' + Math.ceil(p.tempo / 60) + 's' : '') + ' ' : ''}⭐ ${pontos}</b>`;
+    hud.innerHTML = `<b>${n + 1}. ${NOMES[n]}</b><b class="vidas">❤ ${vidas}/${teto}</b><b>${lab ? 'Labirinto' : `🔑 ${chaves}/3`}</b><b>${p && p.poder ? PODERES[p.poder][0] + (p.tempo ? ' ' + Math.ceil(p.tempo / 60) + 's' : '') + (p.poder === 'trovao' ? ' ×' + p.cargas : '') + ' ' : ''}⭐ ${pontos}</b>`;
     botaoP.hidden = !!lab || !temAtaque(); botaoB.hidden = !lab; rotuloS.textContent = lab ? '' : 'Saltar';
   }
   const largar = () => { for (const k in teclas) teclas[k] = false };
@@ -118,7 +118,7 @@ function montarSalto(el, jogo) {
   function tamanho(grande) { const h = grande ? 56 : 31, w = grande ? 46 : 30; p.y += p.h - h; p.h = h; p.w = w }
   function perderPoder() { if (p.poder === 'gigante') tamanho(false); p.poder = null; p.tempo = 0; placar() }
   function nivel(k) {
-    n = k; L = criarNivel(k); lab = null; chaves = 0; ajudas = 3; p = corpo(40); tiros = []; cam = 0; aoEntrar = pontos; temaAtual = k; placar();
+    n = k; L = criarNivel(k); lab = null; chaves = 0; ajudas = 2; p = corpo(40); tiros = []; raios = []; cam = 0; aoEntrar = pontos; temaAtual = k; placar();
   }
   function janela(html, botoes) {
     pausa = true; largar(); popup.hidden = false;
@@ -133,8 +133,9 @@ function montarSalto(el, jogo) {
   const grava = (k = n) => { save[CHAVE] = { nivel: k, vidas, teto, pontos, heroi: quem, alvo: quemSalvar, escolha: jogo.escolha, lendario }; persist() };
 
   function fimDeVidas() {
+    save.jogou = Date.now(); persist();
     janela(`<h3>Acabaram as vidas</h3><p>${ALVOS[quemSalvar][1]} continua à espera. Recomeças o nível ${n + 1} com 3 vidas.</p><button class="go" data-sq>Tentar outra vez</button>`,
-      [() => { vidas = 3; pontos = aoEntrar; temaAtual = n; nivel(n); grava(); fechar() }]);
+      [() => { vidas = 3; pontos = aoEntrar; temaAtual = n; nivel(n); grava(); if (!avaliar()) fechar() }]);
   }
   /* devolve true se o jogo acabou; um poder serve de escudo a uma pancada */
   function perder(queda) {
@@ -145,7 +146,7 @@ function montarSalto(el, jogo) {
   }
 
   /* pergunta: feito(certa) diz o que acontece a seguir */
-  function perguntar(titulo, dificil, feito, cabeca = '') {
+  function perguntar(titulo, dificil, feito, cabeca = '', gratis = false) {
     dificil = dificil || lendario;
     const valor = (dificil ? 200 : 100) * vezes;
     const prep_ = prep(pergunta_(dificil)), q = prep_.p, fora = new Set();
@@ -155,7 +156,7 @@ function montarSalto(el, jogo) {
       janela(`${cabeca}<p><b>${titulo}</b>${dificil ? ' <span class="aviso">Pergunta difícil: vale o dobro</span>' : ''}</p>
         ${dica}<p class="enunciado"><b>${fmt(textoP(q))}</b></p>${q.m ? `<div class="math">${fmt(q.m)}</div>` : ''}${q.som ? '<button class="ver" data-sq>🔊 Ouvir</button>' : ''}
         <div class="answers">${prep_.opts.map((o, i) => `<button class="ans" data-sq ${fora.has(i) ? 'disabled' : ''}><span class="s" aria-hidden="true">${SHAPES[i]}</span><span>${fora.has(i) ? '' : fmt(o.t)}</span></button>`).join('')}</div>
-        ${dificil && !dica ? `<button class="ver mago" data-sq ${ajudas ? '' : 'disabled'}>🧙 Chamar o Velho Mago (${ajudas})</button>` : ''}`,
+        ${!dica ? `<button class="ver mago" data-sq ${ajudas ? '' : 'disabled'}>🧙 Chamar o Velho Mago (${ajudas})</button>` : ''}`,
         [...(q.som ? [() => dizer(`voz/${q.som}.mp3`, () => {})] : []), ...prep_.opts.map((o, i) => () => { if (!fora.has(i)) responder(o.ok) }),
           () => { if (!ajudas) return; ajudas--; const erradas = shuffle(prep_.opts.map((o, i) => i).filter(i => !prep_.opts[i].ok));
             erradas.slice(0, Math.min(2, erradas.length - 1)).forEach(i => fora.add(i)); /* fica sempre pelo menos uma errada */
@@ -165,10 +166,15 @@ function montarSalto(el, jogo) {
     function responder(ok) {
       calar();
       if (ok) { pontos += valor; beep([523, 659, 784]) }
-      const acabou = !ok && (vidas--, beep([220, 165]), vidas <= 0);
+      if (!ok) beep([220, 165]);
+      const acabou = !ok && !gratis && --vidas <= 0;
       placar();
-      janela(`${cabeca}<h3>${ok ? `Certo! +${valor}` : 'Errado! Perdeste uma vida.'}</h3><p>${ok ? '' : 'Certo: ' + fmt(certaTxt) + '<br>'}${fmt(q.e)}</p><button class="go" data-sq>Continuar</button>`,
-        [() => { if (acabou) return fimDeVidas(); fechar(); feito(ok) }]);
+      resultado(ok, acabou);
+    }
+    function resultado(ok, acabou) {
+      const origem = !ok && licaoDe(q);
+      janela(`${cabeca}<h3>${ok ? `Certo! +${valor}` : gratis ? 'Errado! Não perdes vida, podes tentar outra vez.' : 'Errado! Perdeste uma vida.'}</h3><p>${ok ? '' : 'Certo: ' + fmt(certaTxt) + '<br>'}${fmt(q.e)}</p>${origem ? '<button class="ver" data-sq>📖 Quero aprender isto</button>' : ''}<button class="go" data-sq>Continuar</button>`,
+        [...(origem ? [() => aprender(origem)] : []), () => { if (acabou) return fimDeVidas(); fechar(); feito(ok) }]);
     }
     desenhar_();
   }
@@ -176,8 +182,10 @@ function montarSalto(el, jogo) {
   const ganharVida = () => { if (vidas < teto) { vidas++; return 'Ganhaste uma vida ❤' } pontos += 200; return 'Já tens as vidas todas: +200 pontos.' };
   function baterNoBloco(b) {
     const titulo = { chave: '🔑 Bloco da chave', poder: '★ Bloco de poder', vida: '❤ Bloco da vida', amuleto: '✦ Amuleto das vidas' }[b.tipo];
-    perguntar(titulo, b.tipo === 'amuleto' || n >= 5, ok => {
-      if (!ok) return;
+    const gratis = b.tipo !== 'chave';
+    const pede = (t, feito) => perguntar(t, b.tipo === 'amuleto' || n >= 5, feito, '', gratis);
+    const premio = ok => {
+      if (!ok) { p.vy = 1; return }
       b.aberto = true;
       let msg;
       if (b.tipo === 'chave') { chaves++; msg = '<h3>Uma chave 🔑</h3>' }
@@ -185,12 +193,30 @@ function montarSalto(el, jogo) {
       else if (b.tipo === 'amuleto') { teto = Math.max(teto, b.teto); ganharVida(); msg = `<h3>Amuleto! Agora podes juntar até ${teto} vidas.</h3>` }
       else {
         if (p.poder === 'gigante') tamanho(false);
-        p.poder = b.poder; p.tempo = { voar: 1200, escudo: 900 }[b.poder] || 0; if (b.poder === 'gigante') tamanho(true);
+        p.poder = b.poder; p.cargas = 3; p.tempo = { voar: 1200, escudo: 900, invisivel: 900, gigante: 1200 }[b.poder] || 0; if (b.poder === 'gigante') tamanho(true);
         const [ic, nome, como] = PODERES[b.poder]; msg = `<div class="big">${ic}</div><h3>Poder: ${nome}</h3><p>${como}</p>`;
       }
       placar(); janela(`${msg}<button class="go" data-sq>Vamos</button>`, [fechar]);
-    });
+    };
+    /* o trovão é um poder divino: só com duas respostas certas seguidas */
+    if (b.poder === 'trovao') return pede('🌩️ Poder divino: pergunta 1 de 2', ok => { if (ok) pede('🌩️ Poder divino: pergunta 2 de 2', premio) });
+    pede(titulo, premio);
   }
+  function licaoDe(q) {
+    for (let m = 0; m < MATERIAS.length; m++) for (let k = 0; k < MATERIAS[m].missoes.length; k++) {
+      const s = MATERIAS[m].missoes[k];
+      if (s.perguntas.includes(q) && s.licoes && s.licoes.length) return { m, k, i: q.l ?? Math.max(0, s.licoes.findIndex(l => l[0] && l[0] === q.p)) };
+    }
+    return null;
+  }
+  function aprender({ m, k, i }) {
+    S.m = m; S.k = k; modal.style.zIndex = 20;
+    modal.innerHTML = '<div><div class="ctl"><button class="sair-aula">✕ Voltar ao castelo</button></div><div></div></div>'; modal.style.display = 'block';
+    modal.querySelector('.sair-aula').onclick = e => { e.stopPropagation(); fecharAula(); modal.style.zIndex = ''; delete S.m; delete S.k };
+    abrirAula(modal.firstChild.lastChild, MATERIAS[m].missoes[k].licoes, i);
+  }
+  /* depois do primeiro jogo, a avaliação: o progresso no castelo já ficou guardado */
+  const avaliar = () => { if (!Avaliacao.pendente()) return false; S = { view: 'home' }; render(); scrollTo(0, 0); return true };
 
   function combate() {
     const nome = CHEFES[n][1]; let falta = 5; temaAtual = 10;
@@ -202,10 +228,10 @@ function montarSalto(el, jogo) {
   function vencer() {
     pontos += vidas * 50; const bonus = vidas * 50; beep([523, 659, 784, 1047]);
     if (n < NOMES.length - 1) {
-      vidas = Math.min(teto, vidas + 1); grava(n + 1); placar();
-      return janela(`<h3>Nível ${n + 1} ganho!</h3><p>+${bonus} pelas vidas que sobraram, e levas mais uma: ${vidas}/${teto}.</p><button class="go" data-sq>Nível ${n + 2}</button>`, [() => { nivel(n + 1); fechar() }]);
+      vidas = Math.min(teto, vidas + 1); save.jogou = Date.now(); grava(n + 1); placar();
+      return janela(`<h3>Nível ${n + 1} ganho!</h3><p>+${bonus} pelas vidas que sobraram, e levas mais uma: ${vidas}/${teto}.</p><button class="go" data-sq>Nível ${n + 2}</button>`, [() => { if (!avaliar()) { nivel(n + 1); fechar() } }]);
     }
-    const antigo = (save.rec || {}).salto || 0; save.rec = { ...save.rec, salto: Math.max(antigo, pontos) }; save[CHAVE] = null; persist();
+    save.jogou = Date.now(); const antigo = (save.rec || {}).salto || 0; save.rec = { ...save.rec, salto: Math.max(antigo, pontos) }; save[CHAVE] = null; persist();
     temaAtual = 0;
     janela(`<canvas class="resgate" width="200" height="110"></canvas><h3>Salvaste ${ALVOS[quemSalvar][0]}!</h3><p>${HEROIS[quem]} fez ${pontos} pontos${pontos > antigo ? ', um recorde novo' : ''}.</p><button class="go" data-sq>Jogar outra vez</button>`,
       [() => concurso({ v: 'abrir', i: 'salto' })]);
@@ -220,12 +246,26 @@ function montarSalto(el, jogo) {
   const toca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
   function atacar() {
     if (p.espera || !temAtaque()) return;
-    if (p.poder === 'raio') {
+    if (p.poder === 'trovao') {
+      const perto = L.bichos.filter(m => m.vivo && Math.abs(m.x + m.w / 2 - p.x - p.w / 2) < 340);
+      if (!perto.length) return; /* não gasta o raio sem ninguém por perto */
+      p.espera = 90; clarao = 14; beep([90, 70, 1400, 60]);
+      raios = perto.map(m => ({ x: m.x + m.w / 2, y: m.y + m.h / 2, resta: 24 }));
+      for (const m of perto) ferir(m, 99);
+      if (--p.cargas <= 0) perderPoder(); else placar();
+    } else if (p.poder === 'lingua') {
+      p.espera = 60; beep([300, 500, 200]);
+      for (const m of L.bichos) {
+        const dx = (m.x + m.w / 2 - p.x - p.w / 2) * p.lado;
+        if (m.vivo && !m.puxado && dx > -10 && dx < 200 && Math.abs(m.y + m.h / 2 - p.y - p.h / 2) < 90) m.puxado = 24;
+      }
+      p.lingua = 24;
+    } else if (p.poder === 'raio') {
       p.espera = 80; clarao = 14; beep([1200, 900, 1500]);
       for (const m of L.bichos) if (m.vivo && Math.abs(m.x + m.w / 2 - p.x - p.w / 2) < 230) ferir(m, 2);
     } else { p.espera = 24; tiros.push({ x: p.x + p.w / 2, y: p.y + p.h / 2 - 5, w: 12, h: 12, v: p.lado * 7, tipo: p.poder, resta: 48 }); beep([p.poder === 'fogo' ? 700 : 1000]) }
   }
-  function ferir(m, forca) { m.golpes -= forca; if (m.golpes <= 0) { m.vivo = false; pontos += 20 + m.h; placar() } }
+  function ferir(m, forca) { m.golpes -= forca; if (m.golpes <= 0) { m.vivo = false; pontos += Math.round((20 + m.h) * 1.5); placar() } } /* destruir vale mais meio */
 
   function andarLabirinto() {
     if (lab.t) { lab.t--; }
@@ -265,6 +305,7 @@ function montarSalto(el, jogo) {
       if (toca(p, s) && p.vy >= 0 && pes <= s.y + 1) { p.y = s.y - p.h; p.vy = 0; p.no = true; if (!s.plat) p.seguro = Math.min(Math.max(p.x - p.lado * 40, s.x + 4), s.x + s.w - p.w - 4) }
       else if (!s.plat && toca(p, s) && p.y + p.h > SOLO + 14) p.x = p.vx > 0 ? s.x - p.w : s.x + s.w; /* parede do buraco */
     }
+    if (p.poder === 'gigante' && p.vy >= 0 && pes <= SOLO + 1 && p.y + p.h >= SOLO && L.buracos.some(([a, b]) => b - a <= 60 && p.x + p.w > a && p.x < b)) { p.y = SOLO - p.h; p.vy = 0; p.no = true }
     for (const b of L.blocos) if (toca(p, b)) {
       if (p.vy < 0) { p.y = b.y + b.h; p.vy = 1; if (!b.aberto) return baterNoBloco(b) }
       else if (pes <= b.y + 1) { p.y = b.y - p.h; p.vy = 0; p.no = true }
@@ -283,7 +324,13 @@ function montarSalto(el, jogo) {
     }
     tiros = tiros.filter(b => b.resta > 0);
     for (const m of L.bichos) {
-      if (!m.vivo || m.gelado) continue;
+      if (!m.vivo || (m.gelado && !m.puxado)) continue;
+      if (m.puxado) { /* vem na língua até à boca */
+        m.x += (p.x + p.w / 2 - m.w / 2 - m.x) / m.puxado; m.y += (p.y + p.h / 3 - m.h / 2 - m.y) / m.puxado;
+        if (!--m.puxado) { ferir(m, 99); p.barriga = 90; beep([200, 120]) }
+        continue;
+      }
+      if (m.dorme) { m.dorme--; if (toca(p, m) && p.vy > 0 && pes <= m.y + 14) p.vy = -8; continue }
       m.x += m.v * (lendario ? 1.6 : 1); if (m.x < m.a || m.x > m.b) { m.v = -m.v; m.x = Math.min(Math.max(m.x, m.a), m.b) }
       if (m.tipo === 'lagarta') m.w = 40 + 30 * (1 + Math.sin(t / 22 + m.fase)) / 2;
       if (m.tipo === 'bruxa') m.y = SOLO - 110 + Math.sin(t / 30 + m.fase) * 46;
@@ -292,8 +339,10 @@ function montarSalto(el, jogo) {
       if (m.tipo === 'vampiro') m.y = SOLO - m.h - Math.max(0, Math.sin(t / 24 + m.fase)) * 44;
       if (!toca(p, m)) continue;
       if (p.poder === 'escudo') ferir(m, 9);
-      else if (m.pisa && p.vy > 0 && pes <= m.y + 14) { p.vy = -8; p.imune = Math.max(p.imune, 20); ferir(m, 1); beep([330, 660]) }
-      else if (!p.imune) { p.imune = 90; p.vy = -6; if (perder(false)) return }
+      else if (p.vy > 0 && pes <= m.y + 14) { /* saltar em cima: fracos desaparecem, fortes adormecem */
+        p.vy = -8; p.imune = Math.max(p.imune, 20); beep([330, 660]);
+        if (m.pisa >= 2) { m.dorme = 480; m.y = SOLO - m.h; pontos += 20; placar() } else ferir(m, 99);
+      } else if (p.poder !== 'invisivel' && p.poder !== 'gigante' && !p.imune) { p.imune = 90; p.vy = -6; if (perder(false)) return }
     }
     if (p.x + p.w > L.fim) chegou();
   }
@@ -323,14 +372,19 @@ function montarSalto(el, jogo) {
       c.fillStyle = '#1a1c3a'; c.font = 'bold 22px sans-serif'; c.textAlign = 'center'; c.fillText(b.aberto ? '✓' : ic, b.x + 16, b.y + 24);
     }
     for (const m of L.moedas) if (m.ha) { c.fillStyle = '#ffd23f'; c.beginPath(); c.ellipse(m.x, m.y, 7, 9, 0, 0, 7); c.fill(); c.strokeStyle = '#a66a00'; c.lineWidth = 2; c.stroke() }
-    for (const m of L.bichos) if (m.vivo) vilao(c, m, t);
+    for (const m of L.bichos) if (m.vivo) { vilao(c, m, t); if (m.dorme) { c.fillStyle = '#fff'; c.font = 'bold 18px sans-serif'; c.textAlign = 'center'; c.fillText('z Z z', m.x + m.w / 2, m.y - 6 - (t % 40) / 8) } }
+    for (const r of raios) if (r.resta > 0) { r.resta--; c.strokeStyle = '#fff36b'; c.lineWidth = 6; c.beginPath(); c.moveTo(r.x + 18, 0); for (let k = 1; k <= 6; k++) c.lineTo(r.x + (k === 6 ? 0 : k % 2 ? -16 : 14), r.y * k / 6); c.stroke(); bola(c, r.x, r.y, r.resta, '#ffffffaa') }
     for (const b of tiros) { bola(c, b.x + 6, b.y + 6, 8, b.tipo === 'fogo' ? '#ff7a1a' : '#9fe0ff'); bola(c, b.x + 6, b.y + 6, 4, b.tipo === 'fogo' ? '#ffd23f' : '#fff') }
     const f = L.fim;
     if (n === NOMES.length - 1) { c.fillStyle = '#6b6b80'; c.fillRect(f + 40, 130, 90, 140); for (let i = 0; i < 4; i++) c.fillRect(f + 40 + i * 25, 114, 15, 18); alvo(c, quemSalvar, f + 85, SOLO) }
     c.fillStyle = chaves === 3 ? '#58e07a' : '#5b3a22'; c.fillRect(f, SOLO - 66, 38, 66); c.fillStyle = '#ffd23f'; c.fillRect(f + 28, SOLO - 34, 5, 5);
     if (p.poder === 'escudo') { c.strokeStyle = '#7fe0ff'; c.lineWidth = 3; c.beginPath(); c.arc(p.x + p.w / 2, p.y + p.h / 2, p.h * .8, 0, 7); c.stroke() }
     if (clarao) { clarao--; c.strokeStyle = '#fff36b'; c.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * .8 + t; let x = p.x + p.w / 2, y = p.y + p.h / 2; c.beginPath(); c.moveTo(x, y); for (let k = 1; k < 5; k++) c.lineTo(x + Math.cos(a) * k * 45 + (k % 2 ? 12 : -12), y + Math.sin(a) * k * 25); c.stroke() } }
-    if (!(p.imune % 12 > 6)) heroi(c, quem, p.x, p.y, p.w, p.h, p.lado, p.vx && p.no ? t : 0);
+    if (!(p.imune % 12 > 6)) { c.globalAlpha = p.poder === 'invisivel' ? .3 : 1; heroi(c, quem, p.x, p.y, p.w, p.h, p.lado, p.vx && p.no ? t : 0); c.globalAlpha = 1 }
+    const boca = [p.x + p.w / 2 + p.lado * p.w * .3, p.y + p.h * .4];
+    if (p.lingua > 0) { p.lingua--; const presos = L.bichos.filter(m => m.vivo && m.puxado); c.strokeStyle = '#ff6f91'; c.lineWidth = 9; c.lineCap = 'round';
+      for (const [x, y] of presos.length ? presos.map(m => [m.x + m.w / 2, m.y + m.h / 2]) : [[boca[0] + p.lado * 190 * Math.sin(p.lingua / 24 * Math.PI), boca[1]]]) { c.beginPath(); c.moveTo(...boca); c.lineTo(x, y); c.stroke(); bola(c, x, y, 8, '#ff6f91') } }
+    if (p.barriga > 0) { p.barriga--; const r = 8 + 14 * Math.min(1, p.barriga / 45); bola(c, p.x + p.w / 2 + p.lado * 6, p.y + p.h - r * .7, r, '#7fd66b') }
     c.restore();
   }
 

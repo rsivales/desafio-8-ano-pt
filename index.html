@@ -176,6 +176,18 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
  .tela canvas{max-height:calc(100dvh - 20px)}.salto{scroll-margin-top:4px}
  .comandos{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:10px;z-index:4;pointer-events:none}.comandos button{pointer-events:auto;opacity:.85}
 }
+/* avaliação */
+.av{display:flex;flex-direction:column;gap:12px;--f1:#3fa7a0;--f2:#1f7d78;--f3:#135652}
+.av .card{display:flex;flex-direction:column;gap:12px;text-align:center}.av .item{display:grid;gap:4px;text-align:left;border-bottom:1px solid #1a1c3a22;padding-bottom:8px}.av .item .track{background:#1a1c3a1f}.av .item .track i{background:var(--g)}
+.av .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.av .opts button{background:#e9eaf6;color:var(--ink);min-height:64px;font-weight:700;font-size:20px;overflow-wrap:anywhere}
+.av .big{color:var(--ink);font-size:30px;line-height:1.4}
+.av .cells{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:4px}.av .cells>*{aspect-ratio:5/3;display:grid;place-items:center;font-size:clamp(18px,5vw,28px);border:1px solid #b9bde0;background:none;border-radius:8px;min-width:0}
+.av .cells.plain>*{border:0}.av .cells+.cells{border-top:3px solid var(--b);padding-top:10px}.av .cells button[aria-pressed=true]{background:var(--sun);border-color:var(--ink)}
+.av svg{margin:auto;width:auto;max-width:100%}.av .f1{fill:var(--f1);stroke:#fff}.av .f2{fill:var(--f2);stroke:#fff}.av .f3{fill:var(--f3);stroke:#fff}.av rect.f1{stroke-width:2}.av .dot{fill:#fff}
+.av .c0{fill:var(--f1)}.av .c1{fill:var(--f3)}.av .c2{fill:#e8a33d}.av .c3{fill:#e9e4d4}.av .hole{fill:#fff;stroke:var(--ink);stroke-dasharray:3}
+.av .face{fill:#fff;stroke:var(--ink);stroke-width:3}.av .face~text{font-size:10px;fill:var(--ink)}.av .face~line{stroke:var(--ink);stroke-linecap:round}
+.av .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:100%;max-width:300px;margin:auto}.av .matrix>div{border:1px solid #b9bde0;border-radius:8px;display:grid;place-items:center;aspect-ratio:1;min-width:0}
+.av .s0{fill:none;stroke:currentColor;stroke-width:2.5}.av .s1{fill:currentColor;stroke:currentColor;stroke-width:2.5}.av .s2{fill:#e8a33d;stroke:currentColor;stroke-width:2.5}
 </style>
 </head>
 <body>
@@ -193,6 +205,7 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 <script src="sprites.js"></script>
 <script src="plataforma.js"></script>
 <script src="lendas.js"></script>
+<script src="avaliacao.js"></script>
 <script>
 const app=document.getElementById('app');
 const SHAPES=['▲','◆','●','■'], TEMPO=45, VIDAS=3;
@@ -437,7 +450,7 @@ function prep(p){
   else opts=shuffle(p.o.map((t,i)=>({t,ok:i===0})));
   return {p,opts};
 }
-function start(m,k){S={view:'intro',m,k};S.soro=ehCurie()&&save.vampira;if(S.soro){save.vampira=false;persist()}render()}
+function start(m,k){if(Avaliacao.pendente()){S={view:'home'};return render()}S={view:'intro',m,k};S.soro=ehCurie()&&save.vampira;if(S.soro){save.vampira=false;persist()}render()}
 function play(){
   const ms=mission();
   Object.assign(S,{view:'play',i:0,score:0,right:0,erros:0,antes:0,streak:0,erradas:[],novas:[],qs:sortear(ms).map(prep)});
@@ -521,11 +534,11 @@ function render(){
   if(S.view==='home'){
     h=`<h1>Portal do <span>${conta.ano}.º Ano</span></h1>
     <div class="bar"><span>Olá, <b>${esc(conta.alcunha||'visitante')}</b> · <b>${total()}</b> pontos${ligado?'':' · sem ligação, guardo neste aparelho'}</span><button class="pill" data-a="sair">${conta.token?'Sair':'Mudar de ano'}</button></div>
-    <h2>Escolhe a matéria</h2><div class="banners">${MATERIAS.map((M,m)=>{if(!materias().includes(M))return '';
+    ${Avaliacao.cartao()}${Avaliacao.pendente()?'':`<h2>Escolhe a matéria</h2><div class="banners">${MATERIAS.map((M,m)=>{if(!materias().includes(M))return '';
       const quem={curie:['com a Madame Curie',()=>retratoCurie('ideia',save.vampira?3:0)],camoes:['com o Camões zombie',()=>retratoCamoes('ideia',1)],nunes:['com o Pedro Nunes no gelo',()=>retratoNunes('ideia',1)]}[M.personagem]||['com o Einstein',()=>retrato('ideia')];
       return `<button class="banner ${M.personagem||'einstein'}" data-a="materia" data-m="${m}">${quem[1]()}<span><b>${M.curto||'Matemática'}</b><small>${quem[0]} · ${anoDe(M)}.º ano</small><small>${M.missoes.filter(x=>save.cups[x.id]).length} de ${M.missoes.length} salas · ${pontos(M)} pontos</small></span></button>`}).join('')}</div>
     ${lendaDe()?`<button class="porta-lendas" data-a="lendas"><span aria-hidden="true">🏰</span><b>Sala dos Cavaleiros</b><small>Patamar Lendário aberto</small></button>`:`<p class="porta-fechada">🔒 Ganha todas as salas de todas as matérias para abrires a Sala dos Cavaleiros.</p>`}
-    ${cartoesConcursos()}
+    ${cartoesConcursos()}`}
     <div class="bar"><button class="pill" data-a="pontos">⭐ Pontos</button><button class="pill" data-a="ranking">🥇 Ranking</button><button class="pill" data-a="painel">📈 O meu painel</button><button class="pill" data-a="premios">🏆 Taças e medalhas</button></div>${som()}`;
   }
   if(S.view==='materia'){
@@ -585,6 +598,7 @@ function render(){
      <div class="big">${S.score}</div><p>pontos · ${S.right} cadeados abertos ${S.score>S.antigo?'· novo recorde nesta sala!':'· o teu recorde aqui: '+S.antigo}</p>
      <div class="card" style="width:100%"><h3>Quadro de pontos</h3>${quadroPontos()}<button class="ver" data-a="ranking">🥇 Ver o ranking</button></div>
      ${S.erradas.length?`<div class="card falhas"><h3>Para rever</h3>${S.erradas.map(p=>`<div>${p.q?fmt(p.q)+'<br>':''}${p.m?`<b>${fmt(p.m)}</b><br>`:''}${p.o?'<b>Certo: '+fmt(p.o[0])+'</b><br>':''}${fmt(p.e)}</div>`).join('')}</div>`:''}
+     ${Avaliacao.pendente()?Avaliacao.cartao():''}
      ${lendaDe()&&S.fugiu&&ult?'<button class="go" data-a="lendas">🏰 Abriu-se a Sala dos Cavaleiros</button>':''}
      ${S.fugiu&&!ult?`<button class="go" data-a="start" data-m="${S.m}" data-k="${S.k+1}">Próxima sala</button>`:''}
      <button class="${S.fugiu?'pill':'go'}" data-a="start" data-m="${S.m}" data-k="${S.k}">${S.fugiu?'Repetir esta sala':c?'💉 Dar o soro e recomeçar':'Tentar outra vez'}</button></div>`;

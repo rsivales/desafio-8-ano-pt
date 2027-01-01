@@ -14,7 +14,7 @@ async function rpc(nome, args) {
 
 let conta = ler(SESSAO); /* {token, alcunha}, ou {convidado:true} */
 const chave = () => conta && conta.token ? KEY + ':' + conta.alcunha.toLowerCase() : KEY;
-const novo = () => ({ cups: {}, medals: {}, best: {}, log: [], lost: {}, mode: 'treino', som: true, musica: true, vampira: false, rec: {}, t: 0 });
+const novo = () => ({ cups: {}, medals: {}, best: {}, log: [], lost: {}, mode: 'treino', som: true, musica: true, vampira: false, rec: {}, aval: [], t: 0 });
 
 /* junta dois registos (iPad e servidor) sem perder nada */
 function juntar(a, b) {
@@ -23,5 +23,5 @@ function juntar(a, b) {
   const max = (x, y) => { const o = { ...x }; for (const k in y) o[k] = Math.max(o[k] || 0, y[k]); return o };
   const log = new Map([...(a.log || []), ...(b.log || [])].map(x => [x.d + x.id, x]));
   return { ...velho, ...fresco, cups: max(a.cups, b.cups), best: max(a.best, b.best), medals: { ...a.medals, ...b.medals },
-    lost: { ...a.lost, ...b.lost }, rec: max(a.rec, b.rec), log: [...log.values()].sort((x, y) => x.d - y.d).slice(-300) };
+    lost: { ...a.lost, ...b.lost }, aval: [...new Map([...(a.aval || []), ...(b.aval || [])].map(x => [x.d, x])).values()].sort((x, y) => x.d - y.d), rec: max(a.rec, b.rec), log: [...log.values()].sort((x, y) => x.d - y.d).slice(-300) };
 }

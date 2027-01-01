@@ -68,7 +68,7 @@ function verConcurso() {
     return h + (g ? botao('continuar', `Continuar no nível ${g.nivel + 1} com ${HEROIS[g.heroi]} (❤ ${g.vidas})`) : '')
       + `<div class="card form"><b>Quem joga?</b>${escolhas('heroi', Object.fromEntries(Object.entries(HEROIS).filter(([k]) => k !== 'cavaleiro' || lendaDe())), S.heroi)}<b>Quem vais salvar?</b>${escolhas('alvo', ALVOS, S.alvo)}<b>Matéria das perguntas</b>${chips('materia', ops, S.escolha)}
       ${lendaDe() ? `<b>Patamar</b>${chips('lendario', [['0', 'Normal'], ['1', 'Lendário: só difíceis, pontos a dobrar']], S.lendario ? '1' : '0')}` : ''}
-      <p>Salta por baixo dos blocos para responder. <b>?</b> dá chaves (precisas de 3), <b>★</b> dá poderes, <b>♥</b> dá vidas e <b>✦</b> aumenta o limite de vidas. O Velho Mago ajuda 3 vezes por nível nas perguntas difíceis.</p></div>
+      <p>Salta por baixo dos blocos para responder. <b>?</b> dá chaves (precisas de 3), <b>★</b> dá poderes, <b>♥</b> dá vidas e <b>✦</b> aumenta o limite de vidas. Errar num bloco <b>★</b>, <b>♥</b> ou <b>✦</b> não custa vidas. O Velho Mago ajuda 2 vezes por nível. Salta em cima dos vilões: os fracos desaparecem e os fortes adormecem.</p></div>
       ${botao('comecar', g ? 'Começar de novo no nível 1' : 'Começar', '', g ? 'pill' : 'go')}`;
   }
   if (S.fase === 'montar') {
@@ -129,7 +129,7 @@ const limpaPergunta = () => { clearInterval(tictac); Object.assign(S, { sel: nul
 const nova = p => { limpaPergunta(); S.q = prep(p) };
 function acabar(premio, titulo) {
   clearInterval(tictac);
-  S.fase = 'fim'; S.premio = premio; S.titulo = titulo;
+  S.fase = 'fim'; save.jogou = Date.now(); S.premio = premio; S.titulo = titulo;
   S.antigo = (save.rec || {})[S.jogo] || 0;
   save.rec = { ...save.rec, [S.jogo]: Math.max(S.antigo, premio) }; persist();
 }
@@ -158,6 +158,7 @@ function concurso(d) {
     render(); return scrollTo(0, 0);
   }
   if (S.view !== 'conc') return;
+  if ((v === 'comecar' || v === 'continuar') && Avaliacao.pendente()) { S = { view: 'home' }; render(); return scrollTo(0, 0) }
   const grupo = S.jogo === 'grupo', mil = S.jogo === 'milhao';
   if (v === 'ouvir') return dizer(`voz/${S.q.p.som}.mp3`, () => {});
   if (grupo && S.fase === 'montar') lerMontagem();

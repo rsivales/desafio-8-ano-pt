@@ -28,3 +28,9 @@ Usam as perguntas das salas e não contam para o ranking. As que precisam do tex
 ## Sala dos Cavaleiros
 
 Ganhar todas as salas de todas as matérias do ano abre a Sala dos Cavaleiros (`lendas.js`) e o Patamar Lendário do jogo do castelo.
+
+## Avaliação (`avaliacao.js`)
+
+Aparece à entrada de cada ano letivo (setembro) e abre as salas no fim. Volta a abrir depois de 10 salas diferentes ganhas (`CADA`). Mede Lógica, Números, Linguagem, Visão espacial, Memória e Atenção. Fica no registo da conta (`aval`). Não é um teste de QI validado.
+
+À entrada é opcional; depois do primeiro jogo passa a obrigatória e os jogos ficam fechados até estar feita.
