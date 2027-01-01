@@ -206,6 +206,8 @@ main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env
 <script src="plataforma.js"></script>
 <script src="lendas.js"></script>
 <script src="avaliacao.js"></script>
+<script src="oficina.js"></script>
+<script src="laboratorio.js"></script>
 <script>
 const app=document.getElementById('app');
 const SHAPES=['▲','◆','●','■'], TEMPO=45, VIDAS=3;
@@ -548,10 +550,13 @@ function render(){
       :tira('medo',nome+'socorro! Fiquei fechado numa casa cheia de enigmas!','')+tira('ideia','Cada resposta certa abre um cadeado. Três erros e a guilhotina leva-me o bigode. O MEU bigode!','')}</div>
     ${z?'':`<div class="bar" role="group" aria-label="Modo de jogo"><button class="pill" data-a="mode" data-v="treino" aria-pressed="${save.mode==='treino'}">Treino, sem relógio</button>
     <button class="pill" data-a="mode" data-v="desafio" aria-pressed="${save.mode==='desafio'}">Desafio, ${TEMPO} s (mais pontos)</button></div>`}
+    ${M.id==='fq'?Oficina.botao()+Laboratorio.botao():''}
     <div class="missoes">`+M.missoes.map((s,k)=>{
-      const aberta=k===0||save.cups[M.missoes[k-1].id], cup=save.cups[s.id];
+      const aberta=k===0||save.cups[s.id]||save.cups[M.missoes[k-1].id], cup=save.cups[s.id];
       return `<button class="missao" data-a="start" data-m="${S.m}" data-k="${k}" ${aberta?'':'disabled'}><span class="num">${aberta?k+1:'🔒'}</span><span><b>${s.sala}</b><small>${s.nome} · ${aberta?s.desc:'escapa da sala anterior'}</small></span><span class="stars">${cup?'🏆 '+CUPS[cup][0]:s.vidas?'❤'.repeat(s.vidas):''}</span></button>`}).join('')+'</div>';
   }
+  if(S.view==='oficina')h=topbar()+'<h2>A Oficina de Química</h2><div id="oficina"></div>';
+  if(S.view==='lab')h=topbar()+'<h2>O Laboratório do Dr. Frankenstein</h2><div id="lab"></div>';
   if(S.view==='pontos')h=topbar()+`<h2>O meu quadro de pontos</h2><div class="card">${quadroPontos()}</div>`+materias().map(M=>`<div class="card"><h3>${M.curto||'Matemática'}</h3><table class="quadro">${M.missoes.map(x=>`<tr><td>${x.sala}</td><td>${save.best[x.id]||0}</td></tr>`).join('')}<tr><th>Total</th><th>${pontos(M)}</th></tr></table></div>`).join('')+'<p>Conta a tua melhor pontuação em cada sala.</p>';
   if(S.view==='ranking'){
     const cols=materias().map(M=>[M.id==='fq'?'fq':M.id==='pt'?'pt':'mat',M.curto||'Matemática']);
@@ -605,6 +610,8 @@ function render(){
   }
   if(S.view==='conc')h=verConcurso();
   app.innerHTML=h;
+  if(S.view==='lab')Laboratorio.montar(document.getElementById('lab'));
+  if(S.view==='oficina')Oficina.montar(document.getElementById('oficina'));
   if(S.view==='conc'&&S.jogo==='salto'&&S.fase==='jogar')montarSalto(document.getElementById('salto'),S);
   document.body.classList.toggle('jogar',S.view==='conc'&&S.fase!=='montar');
   /* no telemóvel, a explicação aparece por baixo das respostas: leva o ecrã até lá */
@@ -648,6 +655,8 @@ document.addEventListener('click',e=>{
   fecharAula();
   if(a==='sair')sair();
   if(a==='materia'){clearInterval(timer);S={view:'materia',m:+d.m};render()}
+  if(a==='oficina'){clearInterval(timer);S={view:'oficina'};render();scrollTo(0,0)}
+  if(a==='lab'){clearInterval(timer);S={view:'lab'};render();scrollTo(0,0)}
   if(a==='pontos'){S={view:'pontos'};render()}
   if(a==='ranking'){
     clearInterval(timer);const v=S={view:'ranking'};render();

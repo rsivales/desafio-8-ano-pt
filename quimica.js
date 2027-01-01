@@ -5,8 +5,48 @@
 */
 MATERIAS.push({
   id: "fq", nome: "Físico-Química", curto: "Química", personagem: "curie",
-  info: "Reações químicas · 8.º ano · páginas 24 a 70",
+  info: "Reações químicas · 8.º ano · páginas 9 a 70",
   missoes: [
+  {
+    id: "fq-corpusculos", sala: "A Torre do Nevoeiro", nome: "Corpúsculos e estados físicos", desc: "Agitação, estados e mudanças de estado",
+    historia: [["ola", "O nevoeiro fechou a torre. Só se abre a porta a quem perceber do que é feita a matéria.", ""]],
+    licoes: [["", "De que é feita a matéria", [["*corpúsculos", "Toda a matéria é feita de corpúsculos muito pequenos."], ["corpúsculos → *movimento", "Estão sempre a mexer e há espaço entre eles."], ["*mais °C → mais agitação", "Quanto maior a temperatura, maior a agitação."]]], ["", "Três estados", [["*sólido", "Muito juntos e arrumados: só vibram."], ["*líquido", "Próximos, mas já deslizam uns pelos outros."], ["*gasoso", "Muito afastados e livres."]]]],
+    ajuda: [],
+    perguntas: [
+      {q:"De que é feita toda a matéria?", o:["De corpúsculos", "De uma massa contínua sem espaços", "Só de átomos parados", "De células"], e:"Toda a matéria é feita de corpúsculos."},
+      {q:"Os corpúsculos da matéria estão…", o:["sempre em movimento", "parados", "em movimento só nos gases", "em movimento só se forem aquecidos"], e:"Mexem-se sempre, até nos sólidos."},
+      {q:"Porque é que o chá dispersa o corante mais depressa quando está quente?", o:["Os corpúsculos agitam-se mais", "Os corpúsculos ficam maiores", "Há menos corpúsculos", "A água pesa menos"], e:"Mais temperatura, mais agitação."},
+      {q:"Em que estado os corpúsculos só vibram à volta do mesmo sítio?", o:["Sólido", "Líquido", "Gasoso", "Em nenhum"], e:"Nos sólidos as forças entre eles são fortes."},
+      {q:"Em que estado as forças entre os corpúsculos são muito fracas?", o:["Gasoso", "Sólido", "Líquido", "São iguais nos três"], e:"Por isso os gases se espalham."},
+      {q:"Um material com forma variável e volume próprio está no estado…", o:["líquido", "sólido", "gasoso", "de plasma"], e:"O líquido toma a forma do recipiente."},
+      {q:"A passagem de sólido a líquido chama-se…", o:["fusão", "vaporização", "condensação", "solidificação"], e:"O gelo funde."},
+      {q:"A passagem de gás a líquido chama-se…", o:["condensação", "sublimação", "fusão", "deposição"], e:"É o que embacia o vidro frio."},
+      {q:"A passagem direta de sólido a gás chama-se…", o:["sublimação", "deposição", "vaporização", "fusão"], e:"Não passa por líquido."},
+      {q:"Quando o gelo funde, os corpúsculos de água…", o:["são os mesmos, mas movem-se mais livremente", "transformam-se noutros", "aumentam de tamanho", "desaparecem"], e:"Nas mudanças de estado os corpúsculos não mudam."},
+      {q:"Uma seringa tapada com ar consegue ser comprimida porque…", o:["há espaço entre os corpúsculos", "os corpúsculos encolhem", "o ar não tem corpúsculos", "os corpúsculos saem pelo vidro"], e:"O espaço entre eles diminui."},
+      {q:"Os corpúsculos podem ser…", o:["átomos, moléculas ou iões", "só átomos", "só moléculas", "grãos visíveis"], e:"São os três tipos que vais estudar a seguir."}
+    ]
+  },
+  {
+    id: "fq-gases", sala: "A Sala dos Balões", nome: "O estado gasoso", desc: "Pressão, volume e temperatura",
+    historia: [["ola", "Um balão enorme tapa a saída. Tenho de perceber o que o faz inchar.", ""]],
+    licoes: [["", "A pressão", [["*choques nas paredes", "Os corpúsculos do gás batem nas paredes sem parar."], ["p = *F ÷ A", "A pressão é a força por unidade de área."], ["*Pa", "A unidade é o pascal e mede-se com um manómetro."]]], ["", "Três relações", [["V desce → *p sobe", "Com a temperatura constante."], ["T sobe → *V sobe", "Com a pressão constante."], ["T sobe → *p sobe", "Com o volume constante."]]]],
+    ajuda: [],
+    perguntas: [
+      {q:"A pressão de um gás num recipiente deve-se…", o:["aos choques dos corpúsculos nas paredes", "ao peso do recipiente", "à cor do gás", "ao tamanho dos corpúsculos"], e:"Cada choque faz uma pequena força."},
+      {q:"Qual é a expressão da pressão?", o:["p = F ÷ A", "p = F × A", "p = A ÷ F", "p = F + A"], e:"Força a dividir pela área."},
+      {q:"A unidade SI de pressão é o…", o:["pascal", "newton", "litro", "grau Celsius"], e:"1 Pa = 1 N/m²."},
+      {q:"A pressão de um gás mede-se com um…", o:["manómetro", "termómetro", "dinamómetro", "cronómetro"], e:"O termómetro mede temperatura."},
+      {q:"Uma força de 20 N numa área de 4 m² faz uma pressão de…", o:["5 Pa", "80 Pa", "24 Pa", "16 Pa"], e:"20 ÷ 4 = 5."},
+      {q:"A temperatura constante, se o volume diminui, a pressão…", o:["aumenta", "diminui", "fica igual", "passa a zero"], e:"Há mais choques em menos área."},
+      {q:"A pressão constante, se a temperatura sobe, o volume…", o:["aumenta", "diminui", "não muda", "passa a metade"], e:"O gás expande."},
+      {q:"A volume constante, se a temperatura desce, a pressão…", o:["diminui", "aumenta", "não muda", "duplica"], e:"Choques menos fortes."},
+      {q:"Um balão incha ao sol porque os corpúsculos…", o:["agitam-se mais e o gás ocupa mais espaço", "ficam maiores", "multiplicam-se", "ficam mais pesados"], e:"O tamanho e o número não mudam."},
+      {q:"Também há pressão fora de um balão?", o:["Sim, a pressão atmosférica", "Não, só dentro", "Só no mar", "Só quando há vento"], e:"O ar também bate por fora."},
+      {q:"Dois gases iguais, no mesmo volume, um a 20 °C e outro a 60 °C. Qual tem mais pressão?", o:["O que está a 60 °C", "O que está a 20 °C", "Têm a mesma", "Nenhum tem pressão"], e:"Mais agitação, choques mais fortes."},
+      {q:"Tapas uma lata com vapor de água e metes em gelo. A lata amolga porque…", o:["a pressão dentro fica menor que a de fora", "o gelo é pesado", "a pressão dentro aumenta", "o metal derrete"], e:"Ganha a pressão atmosférica."}
+    ]
+  },
   {
     id: "fq-atomos", sala: "A Cela dos Átomos", nome: "Átomos e elementos", desc: "Protões, neutrões, eletrões e símbolos",
     historia: [["ola", "Fecharam-me numa masmorra. Para abrir esta cela tenho de saber do que são feitos os átomos.", ""]],
@@ -25,6 +65,9 @@ MATERIAS.push({
     ],
     ajuda: [],
     perguntas: [
+      {q:"Um símbolo químico representa…", o:["o elemento e um átomo desse elemento", "só o nome do elemento", "uma molécula", "uma mistura"], e:"Tem significado qualitativo (o elemento) e quantitativo (1 átomo)."},
+      {q:"Qual é o símbolo do potássio?", o:["K", "P", "Po", "Pt"], e:"Vem do latim kalium. O P é o fósforo."},
+      {q:"Átomo C: 5 protões e 5 neutrões. Átomo D: 5 protões e 6 neutrões. São…", o:["átomos diferentes do mesmo elemento", "átomos de elementos diferentes", "átomos iguais", "moléculas"], e:"O que conta para o elemento é o número de protões."},
       {q:"Onde estão os protões?", o:["No núcleo","Na nuvem eletrónica","Fora do átomo","Entre as moléculas"], e:"Protões e neutrões formam o núcleo."},
       {q:"Qual destas partículas não tem carga?", o:["Neutrão","Protão","Eletrão","Ião"], e:"O neutrão é neutro. O protão é positivo e o eletrão negativo."},
       {q:"Porque é que um átomo é eletricamente neutro?", o:["Tem tantos protões como eletrões","Não tem partículas com carga","Tem só neutrões","Tem mais neutrões que protões"], e:"As cargas positivas e negativas anulam-se."},
@@ -55,6 +98,9 @@ MATERIAS.push({
     ],
     ajuda: [],
     perguntas: [
+      {q:"Quantos átomos há ao todo em 2 H_{2}SO_{4}?", o:["14", "7", "9", "12"], e:"Cada molécula tem 2 + 1 + 4 = 7 átomos. São duas."},
+      {q:"Num diagrama, todas as «bolinhas» são pares iguais de oxigénio. Representa…", o:["uma substância elementar", "uma substância composta", "uma mistura", "um átomo isolado"], e:"Corpúsculos todos iguais, feitos de um só elemento."},
+      {q:"A substância elementar hélio, feita de átomos soltos, representa-se por…", o:["He", "He_{2}", "H_{e}", "2H"], e:"Quando a unidade é o átomo, usa-se o símbolo."},
       {q:"Quantos átomos tem a molécula de NH_{3}?", o:["4","3","1","2"], e:"Um de nitrogénio e três de hidrogénio."},
       {q:"Quantos átomos tem a molécula de CH_{4}?", o:["5","4","2","1"], e:"Um de carbono e quatro de hidrogénio."},
       {q:"Qual é a composição do ar, aproximadamente?", o:["78% de N_{2} e 21% de O_{2}","78% de O_{2} e 21% de N_{2}","50% de N_{2} e 50% de O_{2}","78% de CO_{2} e 21% de O_{2}"], e:"O nitrogénio é o gás mais abundante. O resto é 1%."},

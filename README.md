@@ -29,6 +29,29 @@ Usam as perguntas das salas e não contam para o ranking. As que precisam do tex
 
 Ganhar todas as salas de todas as matérias do ano abre a Sala dos Cavaleiros (`lendas.js`) e o Patamar Lendário do jogo do castelo.
 
+## Oficina de Química (`oficina.js`)
+
+As bases antes das salas de Química: nove lições animadas com o Merlin e a Lia e duas perguntas por lição. Abre-se na sala de Química.
+
+## Laboratório do Dr. Frankenstein (`laboratorio.js`)
+
+Seis atividades práticas em simulação (material e segurança, previsão, experiência, conclusão). Abre-se na sala de Química.
+
+## Química: ordem da matéria (volume 1 do manual)
+
+| Secção | Páginas | No site |
+|---|---|---|
+| 1.1 Natureza corpuscular | 8 a 16 | lição, sala, laboratório |
+| 1.2 Estado gasoso | 17 a 23 | lição, sala, laboratório |
+| 1.3 Átomos e moléculas | 24 a 38 | lições e salas |
+| 1.4 Iões e substâncias iónicas | 39 a 48 | lições e salas |
+| 1.5 Reações e equações | 49 a 63 | lições e salas |
+| 2.1 Combustões | 64 a 72 | lição e sala |
+| 2.2 Ácidos e bases | 73 a 84 | por fazer |
+| 2.3 Reações ácido-base | 85 a 91 | por fazer |
+| 2.4 Precipitação | 92 a 103 | por fazer |
+| 3.1 Velocidade das reações | 104 a 125 | por fazer |
+
 ## O Resgate no Castelo (`plataforma.js`)
 
 10 níveis, cada um com história animada e chefe (5 respostas certas). Novidades por nível: patamares e camas elásticas (2), melaço (3), alçapões (4), bolas de fogo (5). Bandeiras são checkpoints; 25 moedas compram uma vida. Errar num bloco de poder, vida ou amuleto obriga a ver a explicação.
